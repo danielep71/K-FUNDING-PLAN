@@ -1,0 +1,61 @@
+{
+  "record": "repository-settings-journal",
+  "tool": "tools/setup_repository.py",
+  "plan_sha256": "a651a85e4026cb2fd80bb93366507c55a4fdcdc98268d62a94895cf5dcbcee47",
+  "repository": "danielep71/K-FUNDING-PLAN",
+  "configuration_sha256": "6fb45f3deecb89899cff1b11c3d100ed61e743ab7cd1496dbdce652085d64fd5",
+  "started_at": "2026-12-23T09:25:53Z",
+  "writes": [
+    {
+      "method": "POST",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN/rulesets",
+      "ruleset": "Prevent release branch deletion",
+      "status": "done",
+      "ruleset_id": 30307355
+    },
+    {
+      "method": "POST",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN/rulesets",
+      "ruleset": "Protect release tags",
+      "status": "done",
+      "ruleset_id": 30307358
+    },
+    {
+      "method": "POST",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN/rulesets",
+      "ruleset": "Protect traffic history",
+      "status": "done",
+      "ruleset_id": 30307360
+    },
+    {
+      "method": "POST",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN/rulesets",
+      "ruleset": "Protect release branches",
+      "status": "done",
+      "ruleset_id": 30307362
+    },
+    {
+      "method": "POST",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN/rulesets",
+      "ruleset": "Protect main",
+      "status": "done",
+      "ruleset_id": 30307363
+    },
+    {
+      "method": "PUT",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN/vulnerability-alerts",
+      "status": "done"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN/automated-security-fixes",
+      "status": "done"
+    },
+    {
+      "method": "PATCH",
+      "endpoint": "repos/danielep71/K-FUNDING-PLAN",
+      "status": "done"
+    }
+  ],
+  "readback": "VERIFIED"
+}
