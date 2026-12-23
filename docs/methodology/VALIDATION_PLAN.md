@@ -192,7 +192,6 @@ measured.
 | Decision | Options | Issue |
 | --- | --- | --- |
 | Whether 12 months is a realistic maturity for the additional repo and the central bank funding | Confirm it with evidence on the lines available; set another maturity for each action; add an explicit renewal | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
-| Which maturities count as within 30 days in a model with month-end dates | Count everything that falls due in the next month of the plan, as the prototype does for bonds and says in its guide; count calendar days, which leaves out a maturity on the last day of a 31-day month; add a daily check | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
 
 ## Differences from the prototype
 
@@ -205,8 +204,8 @@ explains is a defect until its cause is found.
 | ID | Prototype | This workbook | Effect on the figures |
 | --- | --- | --- | --- |
 | `DIFF-01` | The dashboard shows the LCR after the actions only | It shows both ratios; a ratio below the limit before the actions gives at least a warning | None on the ratio after the actions; the outcome can change to a warning |
-| `DIFF-02` | The additional repo adds no 30-day outflow | It adds one in its last 30 days | Lower LCR just before a maturity |
-| `DIFF-03` | The existing repo and interbank stock adds no 30-day outflow | The part that falls due within 30 days adds one | Lower LCR in every scenario, *Base* included |
+| `DIFF-02` | The additional repo adds no 30-day outflow | It adds one at the month-end before its maturity | Lower LCR just before a maturity |
+| `DIFF-03` | The existing repo and interbank stock adds no 30-day outflow | The part that falls due in the next month adds one | Lower LCR in every scenario, *Base* included |
 | `DIFF-04` | The actions stay to the end of the plan | Each has a maturity; the cash is repaid and the collateral released | Lower reserve and LCR, and higher shortfall, after a maturity that is not renewed |
 | `DIFF-05` | After the acute phase the repo stock returns to its planned level at once | It returns in equal monthly steps, over 12 months by default | Lower reserve during the return |
 | `DIFF-06` | The reverse test starts from the reserve after the actions | It starts from the reserve before them | Smaller distance from the target wherever actions are used |
