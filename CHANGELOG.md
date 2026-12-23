@@ -79,4 +79,9 @@ Use only the categories an entry needs.
   from the reserve, and the 36-month horizon. Two questions stay open in the
   validation plan ([#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10)).
 
+### Changed
+
+- The rules for closing an issue: a fixed first line for its Resolution, stale
+  notes, public text and dependent issues.
+
 [Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
