@@ -92,6 +92,10 @@ Use only the categories an entry needs.
 - The certification record asks for `NOT RUN` with the reason when the CodeQL
   analysis was skipped, as on a private repository, never `None`
   ([#5](https://github.com/danielep71/K-FUNDING-PLAN/issues/5)).
+- The guides state the supported host, Microsoft 365 Excel desktop on Windows,
+  64-bit, and that no macro starts a program, creates a shell object or calls a
+  Windows API. No commit has been run in Excel yet
+  ([#8](https://github.com/danielep71/K-FUNDING-PLAN/issues/8)).
 
 ### Fixed
 
