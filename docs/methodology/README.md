@@ -23,11 +23,11 @@ suites run in Excel and what evidence a run leaves.
 
 ## Support matrix
 
-The workbook's scope, feature by feature:
+The workbook's scope, feature by feature. The table is empty until the scope
+is confirmed in [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10):
 
 | Feature | Status | Calculation or input | Notes |
 | --- | --- | --- | --- |
-| *Illustrative:* Example total | Supported | `CALC-01` | Implementation and validation status per rule: [traceability](VALIDATION_PLAN.md#traceability) |
 
 - **Supported:** in scope. The workbook calculates it, as the named
   [calculation contract](CALCULATION_CONTRACTS.md) states, once that
@@ -45,11 +45,24 @@ The workbook's scope, feature by feature:
 
 ## Filling in the guides
 
-The tables of project entries start with entries marked *Illustrative*:
-sources, datasets and their fields, validation rules, calculations, the
-support matrix, the validation matrix and traceability rows, sheets, defined
-names, areas and operations. Replace those entries with the project's own and
-keep the columns. The data contract's datasets and fields are edited in its
+An entry marked *Illustrative* only shows a format: it is neither a decision
+nor a result of this project. The marked entries refer to one another, and the
+checks, the test cases and the harness's example suite read them, so each
+stays until the issue that replaces it:
+
+| Illustrative entry | Where | Replaced in |
+| --- | --- | --- |
+| Source `SRC-01` | [Sources](SOURCES.md#register) | [#11](https://github.com/danielep71/K-FUNDING-PLAN/issues/11) |
+| Dataset `DS-01`, its fields and validation rule `DV-01` | [Data contract](DATA_CONTRACT.md) and `data-contract.json` | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) |
+| Calculation `CALC-01`, with its validation matrix and traceability rows | [Calculation contracts](CALCULATION_CONTRACTS.md#contract-template), [validation plan](VALIDATION_PLAN.md#validation-matrix) | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
+| Cases `illustrative-format-example` and `illustrative-file-import-example`, with their derivation scripts | [Test cases](TEST_CASES.md) | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
+| Accuracy contract `ACC-01` and invariant `INV-01` | `tests/accuracy/contracts.json` | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
+| `CaseIllustrativeResults` and the relation tests | `TEST_Examples.bas` and `TEST_Relations.bas` in `tests/modules/` | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
+| Sheets `Readme` and `Inputs`, with their names, area and operation | [Workbook contract](WORKBOOK_CONTRACT.md#sheets), `tools/devbuild/workbook.json` | [#15](https://github.com/danielep71/K-FUNDING-PLAN/issues/15) |
+
+Replace those entries with the project's own and keep the columns. An entry
+that another one still uses goes in the same change as that one. The data
+contract's datasets and fields are edited in its
 [machine-readable contract](DATA_CONTRACT.md#machine-readable-contract), which
 renders their tables. Tables that define a format or a status, such as the
 traceability statuses, describe the method and have no illustrative entry.
@@ -58,14 +71,13 @@ Record each decision, with the issue where it was taken, in the *Decisions*
 table of the guide it concerns. [Sources](SOURCES.md), the
 [data contract](DATA_CONTRACT.md), the
 [calculation contracts](CALCULATION_CONTRACTS.md) and the
-[workbook contract](WORKBOOK_CONTRACT.md) have one; while it holds only its
-illustrative row, nothing has been decided in that guide. The numerical test
-cases and the VBA test harness define formats and tools, and have none. Two
-tables of the [validation plan](VALIDATION_PLAN.md) differ:
+[workbook contract](WORKBOOK_CONTRACT.md) have one; while it is empty, nothing
+has been decided in that guide. The numerical test cases and the VBA test
+harness define formats and tools, and have none. Two tables of the
+[validation plan](VALIDATION_PLAN.md) differ:
 
 - **Open decisions** lists the questions the plan leaves open, with their
-  options. Replace its illustrative row with the project's questions, and
-  remove each once the plan states the choice.
+  options. Remove each question once the plan states the choice.
 - **Host behaviour** has no illustrative entry: its entries record Excel
   behaviour that the repository's tools rely on. Keep them, and add the
   behaviour that the project's code relies on. Their *Issue* column cites
