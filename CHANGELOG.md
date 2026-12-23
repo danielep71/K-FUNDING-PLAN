@@ -86,6 +86,9 @@ Use only the categories an entry needs.
 - The README, its banner and the social preview describe this project, and say
   that the workbook and its calculations are not in the repository yet
   ([#4](https://github.com/danielep71/K-FUNDING-PLAN/issues/4)).
+- The README no longer shows the traffic badges: they cannot read a private
+  repository. The optional traffic collection stays
+  ([#2](https://github.com/danielep71/K-FUNDING-PLAN/issues/2)).
 
 ### Fixed
 

@@ -129,10 +129,10 @@ value does. Clones include those made by workflow checkouts, so CI activity
 raises the count; for the same reason they never raise a
 [traffic alert](#-traffic-alert).
 
-The README shows the three badges for this repository. **Repository integrity**
-fails while a README badge reads another repository's `traffic-history` branch:
-point the badges at this repository, or remove them if you do not enable
-collection.
+The README shows none while this repository is private: shields.io reads the
+badge files without credentials, so a badge would show an error. **Repository
+integrity** fails while a README badge reads another repository's
+`traffic-history` branch.
 
 ### Merge rules
 
