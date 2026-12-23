@@ -268,4 +268,4 @@ compares neither the password nor protection that VBA sets at run time with
 
 | Date | Decision | Reason | Issue |
 | --- | --- | --- | --- |
-| *Illustrative* | Whether a sheet is hidden | Why | Link |
+| 2026-12-23 | Wherever the workbook shows the liquidity reserve, a note beside it says that the income statement is excluded, and that the reserve can be overstated if actual payments are missing from the cash flows | The reader sees the limit of the figure where the figure is used | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |

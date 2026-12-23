@@ -191,4 +191,6 @@ measured.
 
 | Decision | Options | Issue |
 | --- | --- | --- |
-| *Illustrative:* where the reference values that validate `CALC-01` come from | A worked example of a registered source (`published`); an external implementation by another author (`independent`, `IMPL-`) | Link |
+| Whether 12 months is a realistic maturity for the additional repo and the central bank funding | Confirm it with evidence on the lines available; set another maturity for each action; add an explicit renewal | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
+| Whether the existing repo and interbank stock, renewed every month, enters the 30-day outflows by the same residual maturity rule | Add it by maturity and collateral; show that the other 30-day outflows already include it; exclude it with a stated reason | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
+| Which source sets the 30-day outflow rates of secured funding | Register the LCR regulation in [Sources](SOURCES.md) and cite the provision for each rate; keep a rate as a stated management choice | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |

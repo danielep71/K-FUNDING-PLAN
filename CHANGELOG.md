@@ -63,4 +63,12 @@ Use only the categories an entry needs.
 
 ## [Unreleased]
 
+### Added
+
+- The method decisions of the funding plan model: the LCR before and after the
+  emergency actions, the maturity of those actions and its effect on the 30-day
+  outflows, the return of the repo stock, the exclusion of the income statement
+  from the reserve, and the 36-month horizon. Three questions stay open in the
+  validation plan ([#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10)).
+
 [Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
