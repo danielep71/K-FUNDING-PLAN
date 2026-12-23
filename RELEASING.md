@@ -82,7 +82,7 @@ A version may be published only when:
    [static checks](docs/VBA_HOUSE_STYLE.md#static-checks) of its VBA source,
    and every CodeQL alert
    open on the default branch has been fixed or assessed in the
-   certification record;
+   certification record, which states when the analysis was skipped;
 4. the candidate's VBA is imported, compiled and run in Excel on the
    [supported host](INSTALLATION.md#%EF%B8%8F-host-policy), the run is
    [recorded](INSTALLATION.md#recording-an-excel-run) from a workbook built
