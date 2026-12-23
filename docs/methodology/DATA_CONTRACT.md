@@ -186,4 +186,4 @@ made.
 | Date | Decision | Reason | Issue |
 | --- | --- | --- | --- |
 | 2026-12-23 | The horizon is fixed at 36 months. The start date of the plan is an input, and every date, label and year follows from it | The model is reused for the next plan without rebuilding its calendar | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
-| 2026-12-23 | The maturity of each action, its renewal and the months of the repo's return are inputs | They are assumptions to calibrate, not constants of the calculation | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
+| 2026-12-23 | The maturity of each action, its renewal, its 30-day outflow rate, whether its collateral qualifies as HQLA, and the months of the repo's return are inputs | They are assumptions to calibrate, not constants of the calculation | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
