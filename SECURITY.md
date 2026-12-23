@@ -95,11 +95,12 @@ you can tell intended behaviour from a vulnerability.
   enforces them by name, with the limits the
   [static checks](docs/VBA_HOUSE_STYLE.md#static-checks) list.
 - **Other code.** Those rules do not restrict the facade, the workbook and
-  form code, or the tests. For each entry point of the production workbook,
+  form code, or the tests, but the
+  [host policy](INSTALLATION.md#%EF%B8%8F-host-policy) does: no macro starts a
+  program, creates a shell object or calls a Windows API. For each entry point of the production workbook,
   state in the table above which sheets, defined names and files it reads,
-  what it writes, saves or deletes, and whether it starts a process
-  (`Shell`), creates an external object (`CreateObject`, `GetObject`), calls
-  a native library (`Declare`) or reaches the network, and why.
+  what it writes, saves or deletes, and whether it creates an external object
+  (`CreateObject`, `GetObject`) or reaches the network, and why.
 
 ## 🗝️ Data and secrets
 

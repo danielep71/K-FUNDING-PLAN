@@ -163,7 +163,9 @@ the implementation.
 ## Native declarations
 
 `docs/native-declarations.json` registers each native export that a
-`Declare` imports; it lists none until the project adds a `Declare`.
+`Declare` imports. It lists none, because the
+[host policy](../INSTALLATION.md#%EF%B8%8F-host-policy) admits no `Declare`; the
+format below applies only if a recorded decision changes that.
 `python tools/check_vba_declares.py`, which **Repository integrity** runs,
 reports a `Declare` whose export it does not list or whose signature differs
 from the export's ABI, and holds every call to the error-capture rules of

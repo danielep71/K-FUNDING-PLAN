@@ -12,7 +12,9 @@ The repository's own checks are in the
 
 ## 🖥️ Host policy
 
-Adapt this section to the project and record the decision in an issue.
+The workbook is built for, and tested on, one host. A change to this policy
+needs an issue and a new row in the
+[decision log](docs/repo_governance/DECISIONS.md).
 
 - **Target host:** Microsoft 365 Excel desktop on Windows, 64-bit. Windows
   32-bit, older perpetual versions, Mac and Excel for the web are not
@@ -25,6 +27,12 @@ Adapt this section to the project and record the decision in an issue.
   for entries marked *MISSING*.
 - **Python** is used for repository tooling and for deriving reference values,
   never by the workbook.
+- **What the macros never do:** no macro starts a program, creates a shell
+  object (`Shell`, `WScript.Shell`, `Shell.Application`) or calls a Windows
+  API through a `Declare`. The rule covers production code, tests and
+  examples, so that the workbook can run on a managed computer. The
+  [house style](docs/VBA_HOUSE_STYLE.md#naming-and-visibility) says how it is
+  checked.
 - **Macro security:** follow your organization's policy. Nothing here needs
   a lower security level, or *Trust access to the VBA project object model*.
 
@@ -33,11 +41,14 @@ Record each host on which a commit has been compiled and run:
 | Tested environment | Commit | Evidence |
 | --- | --- | --- |
 
+The table is empty because no commit of this repository has been run in Excel
+yet.
+
 ## 🔖 Start from an exact revision
 
 ```sh
-git clone https://github.com/OWNER/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/danielep71/K-FUNDING-PLAN.git
+cd K-FUNDING-PLAN
 git switch BRANCH
 git rev-parse HEAD
 git status --short

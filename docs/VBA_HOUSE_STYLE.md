@@ -56,6 +56,15 @@ says. Every other `Public` declaration under `src/` is listed under
   changes.
 - Core code has no Excel object model access and no mutable run state.
 
+No VBA component of this project, tests and examples included, starts a
+program, creates a shell object or uses a native `Declare`
+([host policy](../INSTALLATION.md#%EF%B8%8F-host-policy)). The register of native
+declarations stays empty, so `tools/check_vba_declares.py` reports any
+`Declare`. `tools/check_vba_dependencies.py` reports `Shell` and
+`CreateObject` calls in core and classes only; review checks them everywhere
+else.
+
+The rules below apply only if a recorded decision ever admits a native call.
 A native `Declare` needs its own compatibility review: `PtrSafe` alone does not
 make a declaration correct. Use `LongPtr` for pointers and handles, and the
 widths the API defines for every other argument; never replace `Long` with
