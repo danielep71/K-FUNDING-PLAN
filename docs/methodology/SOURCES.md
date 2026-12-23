@@ -10,13 +10,13 @@ documented assumption, and its contract says so.
 | ID | Title | Issuer | Version or date | Locator | Local copy | SHA-256 of the copy | Status | Verified by | Verified on |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | *Illustrative:* `SRC-01` | Example regulation | Example authority | 2026-01-01 | Official publication reference or URL | — | — | `unverified` | — | — |
-| `SRC-02` | Delegated Regulation (EU) 2015/61, liquidity coverage requirement | European Commission | Consolidated text of 2022-07-08, with the changes of Delegated Regulations (EU) 2018/1620 and (EU) 2022/786 | [EUR-Lex, CELEX 02015R0061-20220708](https://eur-lex.europa.eu/eli/reg_del/2015/61/2022-07-08) | — | — | `unverified` | — | — |
-| `SRC-03` | EBA/GL/2019/05, guidelines on harmonised definitions and templates for funding plans | EBA | 2019-12-09, applies from 2020-12-31; English file of 2020-05-12 | [Guidelines, PDF](https://www.eba.europa.eu/sites/default/files/document_library/Regulation%20and%20Policy/Supervisory%20Reporting/Updated%20Guidelines%20on%20harmonised%20definitions%20and%20templates%20for%20funding%20plans%20of%20credit%20institutions/Guidelines%20Translations/883631/GL%20Funding%20Plans_COR_EN_v2.pdf) | — | — | `unverified` | — | — |
-| `SRC-04` | EBA/GL/2019/05, Annex I, instructions | EBA | Version 2, amended on 2020-03-23 | [Annex I, PDF](https://www.eba.europa.eu/sites/default/files/document_library/Regulation%20and%20Policy/Supervisory%20Reporting/Updated%20Guidelines%20on%20harmonised%20definitions%20and%20templates%20for%20funding%20plans%20of%20credit%20institutions/GL%20Funding%20Plans%20_%20Annex%201_%20Draft%20Instruction.pdf) | — | — | `unverified` | — | — |
+| `SRC-02` | Delegated Regulation (EU) 2015/61, liquidity coverage requirement | European Commission | Consolidated text of 2022-07-08, with the changes of Delegated Regulations (EU) 2018/1620 and (EU) 2022/786 | [EUR-Lex, CELEX 02015R0061-20220708](https://eur-lex.europa.eu/eli/reg_del/2015/61/2022-07-08) | — | — | `verified` | Me | 2026-12-23 |
+| `SRC-03` | EBA/GL/2019/05, guidelines on harmonised definitions and templates for funding plans | EBA | 2019-12-09, applies from 2020-12-31; English file of 2020-05-12 | [Guidelines, PDF](https://www.eba.europa.eu/sites/default/files/document_library/Regulation%20and%20Policy/Supervisory%20Reporting/Updated%20Guidelines%20on%20harmonised%20definitions%20and%20templates%20for%20funding%20plans%20of%20credit%20institutions/Guidelines%20Translations/883631/GL%20Funding%20Plans_COR_EN_v2.pdf) | — | — | `verified` | Me | 2026-12-23 |
+| `SRC-04` | EBA/GL/2019/05, Annex I, instructions | EBA | Version 2, amended on 2020-03-23 | [Annex I, PDF](https://www.eba.europa.eu/sites/default/files/document_library/Regulation%20and%20Policy/Supervisory%20Reporting/Updated%20Guidelines%20on%20harmonised%20definitions%20and%20templates%20for%20funding%20plans%20of%20credit%20institutions/GL%20Funding%20Plans%20_%20Annex%201_%20Draft%20Instruction.pdf) | — | — | `verified` | Me | 2026-12-23 |
 | `SRC-05` | EBA/GL/2019/05, Annex II, templates | EBA | 2019-12-09, the version without tracked changes | [Annex II, XLSX](https://www.eba.europa.eu/sites/default/files/document_library//880680/GL%20Funding%20Plans%20_Annex%202_%20Draft%20templates%20cv.xlsx) | — | — | `unverified` | — | — |
-| `SRC-06` | EBA/GL/2018/04, guidelines on institutions' stress testing | EBA | 2018-07-19, applies from 2019-01-01 | [Final report, PDF](https://www.eba.europa.eu/documents/10180/2282644/2b604bc8-fd08-4b17-ac4a-cdd5e662b802/Guidelines%20on%20institutions%20stress%20testing%20%28EBA-GL-2018-04%29.pdf) | — | — | `unverified` | — | — |
-| `SRC-07` | EBA/GL/2022/03, guidelines on the supervisory review and evaluation process (SREP) | EBA | 2022-03-18, applies from 2023-01-01 and is repealed from 2027-01-01 | [Final report, PDF](https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-03%20Revised%20SREP%20Guidelines/1028500/Final%20Report%20on%20Guidelines%20on%20common%20procedures%20and%20methodologies%20for%20SREP%20and%20supervisory%20stress%20testing.pdf) | — | — | `unverified` | — | — |
-| `SRC-08` | EBA/GL/2026/06, revised guidelines on the SREP | EBA | 2026-06-26, applies from 2027-01-01 | [Final report, PDF](https://www.eba.europa.eu/sites/default/files/2026-06/fd5fbfa1-2efb-4122-8e91-4831469d8150/Final%20Report%20on%20revised%20SREP%20and%20supervisory%20stress%20testing%20Guidelines.pdf) | — | — | `unverified` | — | — |
+| `SRC-06` | EBA/GL/2018/04, guidelines on institutions' stress testing | EBA | 2018-07-19, applies from 2019-01-01 | [Final report, PDF](https://www.eba.europa.eu/documents/10180/2282644/2b604bc8-fd08-4b17-ac4a-cdd5e662b802/Guidelines%20on%20institutions%20stress%20testing%20%28EBA-GL-2018-04%29.pdf) | — | — | `verified` | Me | 2026-12-23 |
+| `SRC-07` | EBA/GL/2022/03, guidelines on the supervisory review and evaluation process (SREP) | EBA | 2022-03-18, applies from 2023-01-01 and is repealed from 2027-01-01 | [Final report, PDF](https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-03%20Revised%20SREP%20Guidelines/1028500/Final%20Report%20on%20Guidelines%20on%20common%20procedures%20and%20methodologies%20for%20SREP%20and%20supervisory%20stress%20testing.pdf) | — | — | `verified` | Me | 2026-12-23 |
+| `SRC-08` | EBA/GL/2026/06, revised guidelines on the SREP | EBA | 2026-06-26, applies from 2027-01-01 | [Final report, PDF](https://www.eba.europa.eu/sites/default/files/2026-06/fd5fbfa1-2efb-4122-8e91-4831469d8150/Final%20Report%20on%20revised%20SREP%20and%20supervisory%20stress%20testing%20Guidelines.pdf) | — | — | `verified` | Me | 2026-12-23 |
 
 - **ID:** `SRC-` followed by a number, never reused. An independent
   implementation used to compute reference values, such as another author's
@@ -31,15 +31,16 @@ documented assumption, and its contract says so.
 ## Text check of the entries
 
 On 2026-12-23 each paragraph below was compared with the file its issuer
-publishes. This is step 4 of [verifying an entry](#verifying-an-entry): the
-status stays `unverified` until I confirm the entry.
+publishes, as step 4 of [verifying an entry](#verifying-an-entry) asks, and I
+confirmed the entries. `SRC-05` stays `unverified` until
+[#44](https://github.com/danielep71/K-FUNDING-PLAN/issues/44) compares its rows.
 
 | Source | Paragraphs compared | Applicability | SHA-256 of the file read |
 | --- | --- | --- | --- |
 | `SRC-02` | Articles 4, 22, 25, 28 and 31a | Credit institutions. The latest consolidated text on that date | — (web page) |
 | `SRC-03` | §§5–20 | Credit institutions that report a funding plan. Yearly, by 15 March, at 31 December of the year before | `86ea13607edaa56d424c3a72b0bbbf647472fe1d631b4616b247bf235fa06323` |
 | `SRC-04` | §§1–14 and 45–49 | As `SRC-03` | `5f09d7c387b05f2b89fc234afdfdfed85215cf866aa34b1de3436706682660b3` |
-| `SRC-05` | Not compared here: [#44](https://github.com/danielep71/K-FUNDING-PLAN/issues/44) maps its rows | As `SRC-03` | `315e213694a2742c647453bf4df2b9254b6b4319503939877e66e4e2f01cebf9` |
+| `SRC-05` | None yet | As `SRC-03` | `315e213694a2742c647453bf4df2b9254b6b4319503939877e66e4e2f01cebf9` |
 | `SRC-06` | §§87–95 and 149–169 | Institutions, for their own stress testing | `1fd3906b7efa55da6359e999eda52cb1aa2321e5f812393e7a61c60944cfc209` |
 | `SRC-07` | §§14–15, 477 and 497–503 | Competent authorities, for assessments until 2026-12-31 | `b81c2b58595d0339332e93eb97122e2096ab8ea8112a01cf9c22bc0b3142c960` |
 | `SRC-08` | §§10–11, 392 and 415–421 | Competent authorities, for assessments from 2027-01-01. §10 sets later dates for some provisions, none of them cited here | `5d6a789dcf32f3ec7db69e5af27a17180cd0b48bf23bdafe2cd8cd65f1f21804` |
