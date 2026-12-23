@@ -105,9 +105,9 @@ apply.
   there would close every named issue, including one whose acceptance criteria
   still wait for evidence.
 - The **Closing keywords** workflow runs `tools/check_closing_keywords.py` on
-  each pull request. Each finding names the commit, the keyword as written and
-  the issue. Into a release branch, any keyword in a
-  commit between the base and the head, in the title or in the body fails; a
+  each open pull request; an edit of a closed one is skipped. Each finding
+  names the commit, the keyword as written and the issue. Into a release
+  branch, any keyword in a commit between the base and the head, in the title or in the body fails; a
   sync pull request has only its title and body read, because its commits are
   already on the default branch. Into the default branch from a release branch,
   a keyword that names an open issue fails, and one that names a closed issue

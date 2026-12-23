@@ -84,4 +84,10 @@ Use only the categories an entry needs.
 - The rules for closing an issue: a fixed first line for its Resolution, stale
   notes, public text and dependent issues.
 
+### Fixed
+
+- **Closing keywords** skips a closed pull request: editing one whose branch
+  was deleted no longer leaves a failed check on it
+  ([#28](https://github.com/danielep71/K-FUNDING-PLAN/issues/28)).
+
 [Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
