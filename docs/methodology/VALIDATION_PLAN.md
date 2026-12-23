@@ -192,3 +192,34 @@ measured.
 | Decision | Options | Issue |
 | --- | --- | --- |
 | Whether 12 months is a realistic maturity for the additional repo and the central bank funding | Confirm it with evidence on the lines available; set another maturity for each action; add an explicit renewal | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
+| Which maturities count as within 30 days in a model with month-end dates | Count everything that falls due in the next month of the plan, as the prototype does for bonds and says in its guide; count calendar days, which leaves out a maturity on the last day of a 31-day month; add a daily check | [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10) |
+
+## Differences from the prototype
+
+My prototype workbook, edition 2.1, is kept outside the repository. Its
+results are a comparison, not a reference: each expected value follows the
+calculation contracts. These differences are deliberate, and a comparison
+explains each gap in the figures with one of them. A gap that none of them
+explains is a defect until its cause is found.
+
+| ID | Prototype | This workbook | Effect on the figures |
+| --- | --- | --- | --- |
+| `DIFF-01` | The dashboard shows the LCR after the actions only | It shows both ratios; a ratio below the limit before the actions gives at least a warning | None on the ratio after the actions; the outcome can change to a warning |
+| `DIFF-02` | The additional repo adds no 30-day outflow | It adds one in its last 30 days | Lower LCR just before a maturity |
+| `DIFF-03` | The existing repo and interbank stock adds no 30-day outflow | The part that falls due within 30 days adds one | Lower LCR in every scenario, *Base* included |
+| `DIFF-04` | The actions stay to the end of the plan | Each has a maturity; the cash is repaid and the collateral released | Lower reserve and LCR, and higher shortfall, after a maturity that is not renewed |
+| `DIFF-05` | After the acute phase the repo stock returns to its planned level at once | It returns in equal monthly steps, over 12 months by default | Lower reserve during the return |
+| `DIFF-06` | The reverse test starts from the reserve after the actions | It starts from the reserve before them | Smaller distance from the target wherever actions are used |
+| `DIFF-07` | Total assets are estimated, with no balance against liabilities and equity | Every month balances, and the effect of the income statement outside the reserve is a visible line | Total assets, and so encumbrance, can change |
+| `DIFF-08` | A retained issuance has no place of its own | It adds collateral and no cash | None while the retained amount is zero |
+| `DIFF-09` | Dates are fixed on 2027–2029 | The start date is an input | None with the same start date |
+| `DIFF-10` | The reserve has no note on the income statement | A note beside it says what it leaves out | None |
+| `DIFF-11` | There is no official plan apart from the monthly inputs, and no EBA tables | S00 is kept apart from *Base*, and the EBA tables show each scenario | None on the engine's results |
+| `DIFF-12` | *START.HERE* is a guide sheet, and no sheet has a navigation panel | A front page and a home page replace it, with the visual standard of [#22](https://github.com/danielep71/K-FUNDING-PLAN/issues/22) | None |
+
+The decisions behind `DIFF-01` to `DIFF-05`, `DIFF-09` and `DIFF-11` are in the
+*Decisions* tables of the [calculation contracts](CALCULATION_CONTRACTS.md#decisions)
+and the [data contract](DATA_CONTRACT.md#decisions), and the one behind
+`DIFF-10` in the [workbook contract](WORKBOOK_CONTRACT.md#decisions).
+[#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) defines `DIFF-06`, [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) `DIFF-07` and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) `DIFF-08`. Add a row
+for each new deliberate difference, in the change that decides it.

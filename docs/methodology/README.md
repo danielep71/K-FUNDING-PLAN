@@ -23,11 +23,43 @@ suites run in Excel and what evidence a run leaves.
 
 ## Support matrix
 
-The workbook's scope, feature by feature. The table is empty until the scope
-is confirmed in [#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10):
+The workbook's scope, feature by feature. No calculation is implemented yet.
+Until a contract or a dataset exists, the third column links the issue that
+defines it; that issue replaces the link with the name of the contract or
+dataset:
 
 | Feature | Status | Calculation or input | Notes |
 | --- | --- | --- | --- |
+| Choice of one of five scenarios: Base, Idiosincratico, Sistemico, Combinato, Personalizzato | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | One scenario at a time; its factors are entered |
+| Import of a funding plan in the EBA structure, kept as the official plan S00 | Supported | [#44](https://github.com/danielep71/K-FUNDING-PLAN/issues/44), [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) | Annual and frozen: the engine never simulates or changes it |
+| Monthly values from annual ones | Supported | [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) | Linear, contractual schedule or a profile given by the bank; an estimated profile is declared |
+| Flows, projected balances and funding gap for 36 months | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13), [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) | Every month of every scenario balances |
+| Issuance limits: market closure, ticket, annual ceiling, market share, cover pool | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Retained issuance adds collateral and no cash |
+| Emergency actions, with shared collateral, maturity and repayment | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Additional repo, central bank, term deposits, institutional loan |
+| Liquidity reserve before and after the actions, and shortfall against the target | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | The income statement is excluded |
+| LCR and NSFR, as management ratios | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Aggregated projections, before and after the actions; they do not replace the regulatory calculation |
+| Survival days, loan to deposit, wholesale share, encumbrance, top 10 depositors, MREL on TREA | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Management indicators |
+| Funding cost, FTP, NII, ΔNII, ΔEVE and result before tax | Supported | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) | ΔEVE is a linear estimate on two aggregates |
+| Ladder: daily for the first month, then month ends | Supported | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) | A peak inside a later month is not seen |
+| LCR and NSFR with prudential adjustments, CET1, MREL on TREA and on leverage | Supported | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) | The adjustments are entered |
+| Reverse test on the target reserve | Supported | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) | Calculated before the actions |
+| Backtest of the past plan against actuals | Supported | [#40](https://github.com/danielep71/K-FUNDING-PLAN/issues/40) | Needs 12 valid pairs |
+| Intraday peak shortfall and currency deficit | Supported | [#40](https://github.com/danielep71/K-FUNDING-PLAN/issues/40) | Separate analyses, never added to the monthly gap |
+| Differences from budget and reporting data | Supported | [#40](https://github.com/danielep71/K-FUNDING-PLAN/issues/40) | Both are entered |
+| Dashboard with ten limits, and fourteen further checks | Supported | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | No weighted total score |
+| State of the opinion: draft, complete, or on another scenario | Supported | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | A complete form is neither a signature nor a check of the judgement |
+| Annual tables in the EBA structure by scenario, and differences from S00 | Supported | [#46](https://github.com/danielep71/K-FUNDING-PLAN/issues/46) | Labelled as simulated; a row that is not covered is shown as not available |
+| Opening balances, monthly plan, maturities and renewal rates | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | A missing value is reported and never read as zero |
+| Stress factors, coefficients, outflow rates, limits and warnings | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Management choices to calibrate, not regulatory coefficients, except a rate that cites a registered source |
+| Issuance capacity, market size and bank's market share | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Demand does not react to the price |
+| Amount, start, maturity, renewal and cost of each action | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | The access to each line needs evidence outside the workbook |
+| Judgements, reasons and conditions of the opinion | Entered by the user | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | No macro fills them in |
+| Regulatory reporting, and import or export in the supervisory format | Not supported | — | The EBA tables are for analysis only |
+| Regulatory calculation of LCR, NSFR, own funds and MREL | Not supported | — | Eligibility, caps and filters stay in the bank's official systems |
+| Horizon other than 36 months | Not supported | — | The start date is an input |
+| Complete projection of income statement and capital | Not supported | — | Result before tax and the CET1 bridge are simplified |
+| Curve, basis and option effects on EVE | Not supported | — | Only a parallel shock |
+| Probability of a scenario | Not supported | — | Scenarios are assumptions, not forecasts |
 
 - **Supported:** in scope. The workbook calculates it, as the named
   [calculation contract](CALCULATION_CONTRACTS.md) states, once that
