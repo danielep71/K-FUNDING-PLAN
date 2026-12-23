@@ -63,4 +63,15 @@ Use only the categories an entry needs.
 
 ## [Unreleased]
 
+### Added
+
+- The repository settings baseline is applied and recorded in
+  [SETTINGS_EVIDENCE.md](docs/repo_governance/SETTINGS_EVIDENCE.md): `main`
+  accepts changes only through a pull request merged with a merge commit,
+  `release/**` only through a pull request squashed or merged, and both require
+  **Repository integrity**; release branches and `v*` tags cannot be deleted or
+  rewritten; Dependabot alerts and security updates are on
+  ([#3](https://github.com/danielep71/K-FUNDING-PLAN/issues/3),
+  [#24](https://github.com/danielep71/K-FUNDING-PLAN/pull/24)).
+
 [Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
