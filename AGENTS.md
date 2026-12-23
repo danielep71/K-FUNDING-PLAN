@@ -33,6 +33,19 @@ When a review of this repository finds something to fix, record each finding, or
 
 Describe the finding with its file and line, the evidence, why it matters, and the proposed fix, so the issue can be resolved without the review that found it.
 
+## Proactive suggestions
+
+Offer these without waiting for me to ask:
+
+- **Integration into the default branch.** Say when it is a good moment, with a one-line reason: every issue of the release's milestone is closed, the checks are green on the final head, the [final-head review](docs/repo_governance/PULL_REQUESTS.md#-final-head-review) covers that head, and the changelog section is dated. When something is missing, say what. An early integration, for a file that GitHub reads only from the default branch, needs only the checks and the review. Never merge without my explicit go-ahead.
+- **Context compaction.** Say when it is a good moment: after a merge, at the end of an issue, before a change of topic, or when the context is nearly full. Propose the full command, ready to paste, with what to keep (repository state, open issues and pull requests, version, decisions, conventions, next step) and what to drop (drafts, resolved conflicts, command output, closed explorations). Base it on the current session.
+- **Model for an issue.** Analyse each new issue before implementing it, and suggest the model that suits it, with a one-line reason.
+- **Model for the session.** Choose the model of delegated agents without asking. When another model would suit the main session better, ask me one short question with the model and the reason; I make the change.
+
+## Closing issues
+
+Close an issue only as [Closing issues](docs/repo_governance/ISSUE_LABELS.md#-closing-issues) says. Apply the same steps when you find an issue closed without its Resolution.
+
 ## Domain defaults
 
 This repository holds, or provides the starting point for, a regulatory risk calculation workbook such as SA-CCR, SFT, FRTB, LCR, or NSFR. Excel workbooks, exported VBA source, regulatory source copies under `docs/methodology/sources/`, the P1 definition for confirmed calculation bugs, the `traffic-history` branch, and related reserved paths are intended defaults. Do not report them as leftovers from another project.

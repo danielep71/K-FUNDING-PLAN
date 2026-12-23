@@ -63,4 +63,9 @@ Use only the categories an entry needs.
 
 ## [Unreleased]
 
+### Changed
+
+- The rules for closing an issue: a fixed first line for its Resolution, stale
+  notes, public text and dependent issues.
+
 [Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
