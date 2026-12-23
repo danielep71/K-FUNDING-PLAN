@@ -52,6 +52,7 @@ entry, and update every contract that cites it in the same change.
 
 ## Decisions
 
+No decision has been taken on a source yet.
+
 | Date | Decision | Reason | Issue |
 | --- | --- | --- | --- |
-| *Illustrative* | Which version of a source the workbook implements | Why that version | Link |

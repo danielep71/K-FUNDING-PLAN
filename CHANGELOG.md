@@ -96,6 +96,10 @@ Use only the categories an entry needs.
   64-bit, and that no macro starts a program, creates a shell object or calls a
   Windows API. No commit has been run in Excel yet
   ([#8](https://github.com/danielep71/K-FUNDING-PLAN/issues/8)).
+- The methodology guides list each entry that only shows a format, with the
+  issue that replaces it, and no longer present an example as a supported
+  feature or a decision
+  ([#6](https://github.com/danielep71/K-FUNDING-PLAN/issues/6)).
 
 ### Fixed
 
