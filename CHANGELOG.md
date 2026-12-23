@@ -77,7 +77,12 @@ Use only the categories an entry needs.
   emergency actions, the maturity of those actions and its effect on the 30-day
   outflows, the same rule for the existing repo and interbank stock, the return
   of the repo stock, the exclusion of the income statement from the reserve, and
-  the 36-month horizon. One question stays open in the validation plan
+  the 36-month horizon. Within 30 days means the next month of the plan. One
+  question stays open in the validation plan
+  ([#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10)).
+- The scope of the workbook: the support matrix, the bank's official plan S00
+  kept apart from the *Base* scenario, and the list of deliberate differences
+  from the prototype
   ([#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10)).
 
 ### Changed
