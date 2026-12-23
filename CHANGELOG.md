@@ -100,6 +100,11 @@ Use only the categories an entry needs.
   issue that replaces it, and no longer present an example as a supported
   feature or a decision
   ([#6](https://github.com/danielep71/K-FUNDING-PLAN/issues/6)).
+- The contribution, security, pull request and distribution guides match this
+  project: task pull requests are squashed, commit subjects carry no type
+  prefix, the synthetic-data rules name balance sheet, funding and liquidity
+  data, and the distribution review has tested search patterns. The license
+  stays MPL-2.0 ([#7](https://github.com/danielep71/K-FUNDING-PLAN/issues/7)).
 
 ### Fixed
 

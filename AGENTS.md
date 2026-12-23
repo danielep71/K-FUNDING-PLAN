@@ -48,7 +48,7 @@ Close an issue only as [Closing issues](docs/repo_governance/ISSUE_LABELS.md#-cl
 
 ## Domain defaults
 
-This repository holds, or provides the starting point for, a regulatory risk calculation workbook such as SA-CCR, SFT, FRTB, LCR, or NSFR. Excel workbooks, exported VBA source, regulatory source copies under `docs/methodology/sources/`, the P1 definition for confirmed calculation bugs, the `traffic-history` branch, and related reserved paths are intended defaults. Do not report them as leftovers from another project.
+This repository holds the starting point for an Excel VBA workbook that builds a 36-month bank funding plan under stress: the liquidity reserve, the LCR, the NSFR and the emergency funding actions. The [README](README.md) says what exists so far. Excel workbooks, exported VBA source, regulatory source copies under `docs/methodology/sources/`, the P1 definition for confirmed calculation bugs, the `traffic-history` branch, and related reserved paths are intended defaults. Do not report them as leftovers from another project.
 
 The repository is licensed under MPL-2.0 through the root `LICENSE` unless that file says otherwise. Keep `docs/licenses/` for the files listed in its third-party notice.
 

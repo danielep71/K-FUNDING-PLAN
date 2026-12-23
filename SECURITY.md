@@ -18,8 +18,8 @@ Report it privately through **Security → Report a vulnerability** on this
 repository's GitHub page. The report stays visible only to you and the people
 who manage the repository's security until an advisory is published.
 
-If the page has no **Report a vulnerability** button, for example because the
-repository is private, open an issue with the **🔒 Private security contact**
+If the page has no **Report a vulnerability** button, because the repository
+is private or private vulnerability reporting is off, open an issue with the **🔒 Private security contact**
 form. It asks only how to reach you; I reply with a private channel. Never put
 vulnerability details in the issue.
 
@@ -105,7 +105,8 @@ you can tell intended behaviour from a vulnerability.
 ## 🗝️ Data and secrets
 
 - Use synthetic data only, in reports as everywhere else. Never attach a
-  workbook or file that holds real portfolio, client or counterparty data.
+  workbook or file that holds real balance sheet, funding, liquidity,
+  collateral, client or counterparty data.
 - A workbook holds more than its visible cells: hidden and very hidden
   sheets, defined names, comments and their authors, links to other workbooks
   and data connections, document properties, cached pivot data and the VBA

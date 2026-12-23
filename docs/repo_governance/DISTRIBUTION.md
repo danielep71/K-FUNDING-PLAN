@@ -76,8 +76,40 @@ Search for at least:
 - people: names, email addresses and user names other than your own;
 - organizations: employer, client, counterparty and vendor names, internal
   host names, paths and system identifiers;
-- real data: portfolio, trade, account or position identifiers, real
-  amounts, and any file that is not synthetic.
+- real data: balance sheet and funding figures, liquidity reserve positions,
+  reported LCR or NSFR values, security, account or trade identifiers, and any
+  file that is not synthetic.
+
+These patterns cover what has a recognizable form. Use each one as `PATTERN`
+in the last command above. They find candidates, not proof: read every match,
+and expect some in this guide and in the tests of the privacy checks.
+
+| Category | Pattern |
+| --- | --- |
+| Tokens and private keys | `gh[pousr]_[A-Za-z0-9]{36}\|github_pat_[A-Za-z0-9_]{22,}\|AKIA[0-9A-Z]{16}\|BEGIN [A-Z ]*PRIVATE KEY` |
+| Passwords and connection strings | `(password\|passwd\|pwd\|secret\|api[_-]?key)[[:space:]]*[=:]\|data source=\|initial catalog=` |
+| Email addresses | `[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}` |
+| User folders and network shares | `[A-Z]:\\Users\\\|/Users/[a-z]\|\\\\[a-z0-9._-]+\\` |
+| Cloud folders | `sharepoint\.com\|onedrive\|1drv\.ms` |
+| Security, account and entity identifiers (ISIN, IBAN, LEI) | `\b[A-Z]{2}[A-Z0-9]{9}[0-9]\b\|\b[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\b\|\b[A-Z0-9]{18}[0-9]{2}\b` |
+
+In the Markdown source of this table, `\|` stands for `|`: copy each pattern
+from the rendered page. For the identifiers, leave `-i` out of the command,
+because these codes are in capitals.
+
+Names have no such form. Before the scan, write the names of the employers,
+clients, counterparties, vendors, colleagues, internal systems and add-ins
+that could appear, one per line, in a file outside the clone, and pass it to
+the same search:
+
+```sh
+git rev-list --all | xargs git grep -n -I -i -F -f ../private-terms.txt
+```
+
+`git grep -I` skips binary files, so inspect workbooks as described below.
+Search the commit messages, the issue and pull request text and the workflow
+logs for the same patterns and names. Never commit that file, or quote one of
+its terms in an issue.
 
 The review issue becomes public with the repository, so it must not become
 another copy of what the scan looks for. Record in it the scanned commit range,
