@@ -89,6 +89,9 @@ Use only the categories an entry needs.
 - The README no longer shows the traffic badges: they cannot read a private
   repository. The optional traffic collection stays
   ([#2](https://github.com/danielep71/K-FUNDING-PLAN/issues/2)).
+- The README says that CodeQL, OpenSSF Scorecard and the release attestations are
+  skipped while the repository is private, so a green run of theirs is not
+  evidence ([#5](https://github.com/danielep71/K-FUNDING-PLAN/issues/5)).
 
 ### Fixed
 

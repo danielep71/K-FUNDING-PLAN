@@ -75,8 +75,8 @@ reporting tool.
 | Links | Relative links, anchors and HTTPS on every change; external links weekly |
 | Issues and pull requests | Issue labels, issue forms, triage automation, a pull request template with a final-head review, and a workflow that keeps milestones on issues only |
 | GitHub settings | A documented settings baseline (general settings, security features, rulesets, Actions settings) that a script previews, applies and verifies, writing a dated evidence record |
-| Security | A security policy, a review to record before distribution, CodeQL scanning of the Python, JavaScript and workflow code, an OpenSSF Scorecard measure, and Dependabot updates for the pinned Actions and the hash-locked Python dependencies |
-| Releases | A release process with a changelog, a certification record, a milestone closeout and a reproducible, attested source bundle |
+| Security | A security policy, a review to record before distribution, CodeQL scanning of the Python, JavaScript and workflow code and an OpenSSF Scorecard measure, both skipped while the repository is private, and Dependabot updates for the pinned Actions and the hash-locked Python dependencies |
+| Releases | A release process with a changelog, a certification record, a milestone closeout and a reproducible source bundle, attested once the repository is public |
 | Traffic | Daily collection of clones and visitors on a separate branch, [while a repository variable enables it](docs/repo_governance/TRAFFIC.md#-enabling) |
 
 ## 📍 Find your way
@@ -102,7 +102,7 @@ flowchart LR
     B --> C["Build the workbook<br/>from one commit"]
     C --> D["Excel run<br/>harness certification"]
     D --> E["Evidence checked<br/>against the commit"]
-    E --> F["Release<br/>certified and attested"]
+    E --> F["Release<br/>certified and published"]
 ```
 
 | Step | Tool or record | What it proves |
@@ -120,15 +120,15 @@ flowchart LR
 | --- | --- |
 | **Repository integrity** | The required check: Python, VBA, workflow, link, changelog, test-case and governance checks, with the unit tests |
 | **Minimum Python** | The unit tests on the minimum supported Python |
-| **CodeQL** | Code scanning of the Python, JavaScript and workflow code |
-| **OpenSSF Scorecard** | The supply-chain posture of the default branch; a run on any other branch skips the analysis |
+| **CodeQL** | Code scanning of the Python, JavaScript and workflow code. **Skipped while the repository is private:** a green run then analyzed nothing |
+| **OpenSSF Scorecard** | The supply-chain posture of the default branch; a run on any other branch skips the analysis. **Skipped while the repository is private** |
 | **Link check** | External links |
 | **Sync issue labels** · **Detect issue-label drift** | The live labels against `.github/labels.json`, never deleting one in use |
 | **Detect settings drift** | The live rulesets and the other settings a read-only token can read against `docs/setup/repository-settings.json`; the rest is listed as not checked |
 | **Issue triage** | Every open issue against the [triage rules](docs/repo_governance/ISSUE_LABELS.md#triage-rules) |
 | **Closing keywords** | The closing keywords a pull request would carry to the default branch: none into a release branch, none for an open issue in an integration |
 | **Keep milestones issue-only** | Removes any milestone set on a pull request, lists each removal, and fails when its daily scan is missing, late or unsuccessful |
-| **Release** | Verifies the tag, builds a reproducible source bundle, attests it where the repository allows it and drafts the release; a manual run rehearses a commit before its tag |
+| **Release** | Verifies the tag, builds a reproducible source bundle, attests it and drafts the release; a manual run rehearses a commit before its tag. **No attestation while the repository is private:** the release notes say so |
 | **Traffic history** | Collects clones and visitors daily while a repository variable enables it; badges can show them on a public repository |
 
 Each workflow runs on the events of its `on:` block:
