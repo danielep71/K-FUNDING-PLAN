@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="docs/assets/social-preview.png" alt="K-TEMPLATE: the starting point for regulatory risk calculation workbooks in Excel VBA, across market, credit, operational, counterparty, IRRBB and liquidity risk" width="100%">
+<img src="docs/assets/social-preview.png" alt="K-FUNDING-PLAN: a 36-month bank funding plan under stress, as an Excel VBA workbook, in development" width="100%">
 
-# 🧰 K-TEMPLATE
+# 💧 K-FUNDING-PLAN
 
-### The starting point for regulatory risk calculation workbooks in Excel VBA
+### A 36-month bank funding plan under stress, as an Excel VBA workbook
 
-**SA-CCR · SFT · FRTB · LCR · NSFR · Exported VBA source · Reproducible builds · Excel-run evidence · Governed releases**
+**Funding plan · Liquidity reserve · LCR · NSFR · Stress scenarios · Exported VBA source · Excel-run evidence**
+
+**In development: the workbook and its calculations are not here yet**
 
 <br>
 
@@ -23,9 +25,9 @@
 
 **Text-first and reviewable: exported VBA, JSON contracts and Markdown evidence, every change through a pull request**
 
-[What it is](#-what-this-template-is)
+[What it is](#-what-this-project-is)
 &nbsp;·&nbsp;
-[What you get](#-what-you-get)
+[What is here today](#-what-is-here-today)
 &nbsp;·&nbsp;
 [Find your way](#-find-your-way)
 &nbsp;·&nbsp;
@@ -41,29 +43,37 @@
 
 </div>
 
-## ✨ What this template is
+## ✨ What this project is
 
-I use this template to start repositories for regulatory risk calculation
-workbooks, such as SA-CCR, SFT, FRTB, LCR and NSFR. A workbook built from it
-is not stored as a macro-enabled file: it is built from exported VBA source and
-an optional macro-free template, so every line of calculation code is
-reviewable in a pull request, and every Excel run leaves evidence that a check
-binds to one commit.
+I use this repository to build a funding plan workbook for a bank: how its
+liquidity reserve and its LCR and NSFR ratios move over 36 months, in a base
+case and under stress, before and after emergency funding actions.
 
-The template holds no calculation of its own. It provides the repository around
-one: the source layout and house style, the methodology guides to fill in, the
-test harness and its evidence, the release process, and the GitHub governance
-that keeps them honest.
+The workbook is not here yet. The repository holds no VBA source under `src/`,
+no workbook and no validated result. What exists for the model is its first
+method decisions, in the [methodology guides](docs/methodology/README.md),
+where entries marked *Illustrative* only show a format. The
+[milestones](https://github.com/danielep71/K-FUNDING-PLAN/milestones) say what
+comes next.
 
-## 🎯 What you get
+The workbook will not be stored as a macro-enabled file. It is to be built
+from exported VBA source and a macro-free template, so that every line of
+calculation code can be reviewed in a pull request, and every Excel run leaves
+evidence that a check binds to one commit.
 
-| Area | What the template provides |
+Limits, weights and shocks that do not cite a registered regulatory source are
+management choices, not regulatory coefficients. The model is not a regulatory
+reporting tool.
+
+## 🎯 What is here today
+
+| Area | What the repository provides |
 | --- | --- |
 | Source control for Excel | Editing and Git policies for workbooks, exported VBA source and byte-preserved regulatory source copies |
 | VBA quality | Static checks of exported VBA (layout, names, `#If` structure, jump targets, visibility, dependency direction, identifiers, `Err` copies, native declarations, calls) and a layout formatter, run on every change |
 | Reproducible builds | A macro-enabled workbook built from the source of one commit, without *Trust access to the VBA project object model*, with the export bound to the workbook it came from |
 | Testing and evidence | A VBA test harness with a certification entry point, numerical test cases and accuracy contracts, and an offline check that the evidence of an Excel run matches one commit |
-| Methodology | Guides for the sources, the data contract, the calculation and workbook contracts and the validation plan, with a traceability table from each rule to its tests |
+| Methodology | The first method decisions of the funding plan, and guides for the sources, the data contract, the calculation and workbook contracts and the validation plan, with a traceability table from each rule to its tests |
 | Python quality gates | Ruff, strict mypy and actionlint, plus tests that hold the workflows to pinned actions, explicit permissions and the required check |
 | Links | Relative links, anchors and HTTPS on every change; external links weekly |
 | Issues and pull requests | Issue labels, issue forms, triage automation, a pull request template with a final-head review, and a workflow that keeps milestones on issues only |
@@ -162,7 +172,7 @@ Each workflow runs on the events of its `on:` block:
 docs/      methodology, release records, governance, setup, house style, licenses
 tests/     VBA harness and example suite, test cases, accuracy contracts, Python tests
 tools/     static checks, workbook build and Excel run, release and setup
-src/       the workbook's VBA source and macro-free template (reserved: added by a project)
+src/       the workbook's VBA source and macro-free template (reserved: not here yet)
 ```
 
 The full layout and its rules are in
@@ -212,7 +222,6 @@ To take part, read the [contributing guide](CONTRIBUTING.md) and the
 
 ## 📄 License
 
-Repositories created from this template default to the [Mozilla Public License 2.0](LICENSE).
-If you choose a different license for a new repository, replace `LICENSE` and keep
-[`docs/licenses/`](docs/licenses/THIRD_PARTY_NOTICES.txt): the files listed there keep
+This project is licensed under the [Mozilla Public License 2.0](LICENSE). The
+files listed in [`docs/licenses/`](docs/licenses/THIRD_PARTY_NOTICES.txt) keep
 the license the notice states for them, MPL-2.0 or MIT.
