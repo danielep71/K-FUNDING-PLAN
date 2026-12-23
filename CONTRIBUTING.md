@@ -39,8 +39,8 @@ section.
 
 ## ✍️ Commit messages
 
-- The subject says what changed, after a type prefix such as `feat:`, `fix:`,
-  `docs:`, `ci:` or `chore:`.
+- The subject says what changed, in the imperative and without a type prefix,
+  such as "State the supported Excel host and the limits on macros".
 - The body says why, and what was validated: the checks you ran, and what was
   not run, such as an Excel run.
 - The last line references the issue with `Refs #N`.
@@ -229,8 +229,9 @@ and strict mypy on their own, see the
 
 ## 📄 Data and licensing
 
-- Use synthetic data only: no real portfolio, client, counterparty or
-  credential data in code, tests, issues, screenshots or workbooks.
+- Use synthetic data only: no real balance sheet, funding, liquidity,
+  collateral, client or counterparty data, and no credentials, in code, tests,
+  issues, screenshots or workbooks.
 - Contributions are licensed under the repository's [LICENSE](LICENSE). Files
   listed in the [third-party notice](docs/licenses/THIRD_PARTY_NOTICES.txt) keep
   the license the notice states for them.
