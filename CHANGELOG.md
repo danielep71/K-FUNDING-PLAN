@@ -83,6 +83,9 @@ Use only the categories an entry needs.
 
 - The rules for closing an issue: a fixed first line for its Resolution, stale
   notes, public text and dependent issues.
+- The README, its banner and the social preview describe this project, and say
+  that the workbook and its calculations are not in the repository yet
+  ([#4](https://github.com/danielep71/K-FUNDING-PLAN/issues/4)).
 
 ### Fixed
 
