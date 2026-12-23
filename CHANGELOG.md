@@ -86,12 +86,12 @@ Use only the categories an entry needs.
 - The README, its banner and the social preview describe this project, and say
   that the workbook and its calculations are not in the repository yet
   ([#4](https://github.com/danielep71/K-FUNDING-PLAN/issues/4)).
-- The README no longer shows the traffic badges: they cannot read a private
-  repository. The optional traffic collection stays
+- The README no longer shows the traffic badges, which have no data before the
+  first collection. The optional traffic collection stays
   ([#2](https://github.com/danielep71/K-FUNDING-PLAN/issues/2)).
-- The README says that CodeQL, OpenSSF Scorecard and the release attestations are
-  skipped while the repository is private, so a green run of theirs is not
-  evidence ([#5](https://github.com/danielep71/K-FUNDING-PLAN/issues/5)).
+- The certification record asks for `NOT RUN` with the reason when the CodeQL
+  analysis was skipped, as on a private repository, never `None`
+  ([#5](https://github.com/danielep71/K-FUNDING-PLAN/issues/5)).
 
 ### Fixed
 
