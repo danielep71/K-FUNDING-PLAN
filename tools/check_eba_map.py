@@ -15,6 +15,7 @@ twice or not in the templates fails the check. The check also requires:
   more items and a named assumption; for a row not covered, a named reason;
 - for each covered row, items of a kind that its annual rule can aggregate;
 - no item, assumption or reason that no row uses;
+- for each aggregate, a name of its own and two or more items of one kind;
 - the guideline's source, with its SHA-256, in docs/methodology/SOURCES.md.
 
 With --annex FILE the check also reads the official file, requires the SHA-256
@@ -106,9 +107,9 @@ PERIODS = frozenset({"reference_date", "year_1", "year_2", "year_3", "comment"})
 COVERAGES = {"direct": "Direct", "aggregated": "Aggregated", "split": "Split",
              "not_covered": "Not covered"}
 KINDS = frozenset().union(*(kinds for _, kinds in ANNUAL_RULES.values()))
-MAP_KEYS = frozenset({"schema_version", "kind", "guideline", "items", "assumptions", "reasons",
-                      "templates"})
-GUIDELINE_KEYS = frozenset({"title", "version", "source", "sha256"})
+MAP_KEYS = frozenset({"schema_version", "kind", "guideline", "items", "aggregates",
+                      "assumptions", "reasons", "templates"})
+GUIDELINE_KEYS = frozenset({"title", "version", "file_date", "source", "sha256"})
 TEMPLATE_KEYS = frozenset({"code", "title", "applies_to", "columns", "unit", "sign",
                            "annual_rule", "rows"})
 ROW_KEYS = frozenset({"row", "label", "coverage"})
@@ -147,6 +148,29 @@ def texts_problems(data: Mapping[str, Any], key: str) -> list[str]:
     return []
 
 
+def aggregates_problems(aggregates: object, items: Mapping[str, Any]) -> list[str]:
+    """The problems of the named groups of items."""
+    if not isinstance(aggregates, dict):
+        return ["aggregates: not an object"]
+    problems = []
+    for name, group in aggregates.items():
+        if (not isinstance(group, dict) or group.keys() != {"description", "items"}
+                or not is_text(group["description"]) or not isinstance(group["items"], list)):
+            problems.append(f"aggregate {name}: needs a description and a list of items")
+            continue
+        members = [str(member) for member in group["items"]]
+        unknown = [member for member in members if member not in items]
+        if name in items:
+            problems.append(f"aggregate {name}: an item has the same name")
+        if len(members) < 2 or len(set(members)) != len(members):
+            problems.append(f"aggregate {name}: needs two or more different items")
+        if unknown:
+            problems.append(f"aggregate {name}: unknown item {', '.join(unknown)}")
+        elif len({items[member]["kind"] for member in members}) > 1:
+            problems.append(f"aggregate {name}: its items are not of one kind")
+    return problems
+
+
 def top_problems(data: object) -> list[str]:
     """The problems of everything except the rows; empty when the rows can be read."""
     if not isinstance(data, dict):
@@ -169,6 +193,8 @@ def top_problems(data: object) -> list[str]:
                 or item["kind"] not in KINDS or not is_text(item["description"])):
             problems.append(f"item {name}: needs a description and a kind among "
                             f"{', '.join(sorted(KINDS))}")
+    if not problems:
+        problems += aggregates_problems(data["aggregates"], items)
     templates = data["templates"]
     if not isinstance(templates, list) or not all(isinstance(t, dict) for t in templates):
         return [*problems, "templates: not a list of objects"]

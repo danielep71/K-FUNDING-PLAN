@@ -36,6 +36,10 @@ def row(data: dict[str, Any], code: str, number: str) -> dict[str, Any]:
     return next(r for r in template(data, code)["rows"] if r["row"] == number)
 
 
+def group(*items: str) -> dict[str, Any]:
+    return {"description": "A group", "items": list(items)}
+
+
 def current() -> dict[str, Any]:
     data = json.loads((ROOT / check_eba_map.MAP).read_text(encoding="utf-8"))
     assert isinstance(data, dict)
@@ -100,7 +104,7 @@ class MapTest(unittest.TestCase):
             ("P01.01", "030", {"reason": "country"}, "only a row not covered has a reason"),
             ("P01.01", "030", {"terms": None}, "needs its items in terms"),
             ("P01.01", "030", {"terms": {"gold": 1}}, "unknown item gold"),
-            ("P01.01", "030", {"terms": {"customer_loans": 2}}, "is not 1 or -1"),
+            ("P01.01", "030", {"terms": {"household_loans": 2}}, "is not 1 or -1"),
             ("P01.01", "030", {"terms": {"lcr": 1}}, "which year_end does not aggregate"),
             ("P01.01", "030", {"coverage": "partial"}, "coverage is not one of"),
             ("P01.01", "030", {"unit": "EUR"}, "unit is not one of"),
@@ -130,6 +134,16 @@ class MapTest(unittest.TestCase):
             (lambda d: d.update(items=[]), "items: not an object"),
             (lambda d: d["reasons"].update(country=""), "reasons: not an object"),
             (lambda d: d.update(templates={}), "templates: not a list"),
+            (lambda d: d.update(aggregates=[]), "aggregates: not an object"),
+            (lambda d: d["aggregates"].update(loans={}), "aggregate loans: needs a description"),
+            (lambda d: d["aggregates"].update(cash=group("equity", "other_assets")),
+             "aggregate cash: an item has the same name"),
+            (lambda d: d["aggregates"].update(one=group("cash", "cash")),
+             "aggregate one: needs two or more different items"),
+            (lambda d: d["aggregates"].update(gold=group("cash", "gold")),
+             "aggregate gold: unknown item gold"),
+            (lambda d: d["aggregates"].update(mixed=group("cash", "lcr")),
+             "aggregate mixed: its items are not of one kind"),
             (lambda d: d["templates"][0].pop("sign"), "P01.01: "),
             (lambda d: d["templates"][0].update(applies_to="nobody"), "applies_to is not"),
             (lambda d: d["templates"][0].update(columns=["010"]), "columns is not an object"),
@@ -156,6 +170,19 @@ class MapTest(unittest.TestCase):
                        for name in r.get("terms", {})}
             with self.subTest(code=code):
                 self.assertEqual(set(total["terms"]), details)
+
+    def test_each_instrument_of_the_templates_has_an_item_of_its_own(self) -> None:
+        """The deposits, loans and debt securities that the templates tell apart stay apart."""
+        data = current()
+        for code, numbers in (
+                ("P01.01", "030 100 180 190 195 197"),
+                ("P01.02", "020 060 130 140 145 147 160 170 191 192 193 194 195 196 250 280 310"),
+                ("P05.00", "0030 0050 0070 0090 0110 0130 0180 0210 0240"),
+                ("P05.00", "0040 0060 0080 0100 0120 0140 0190 0220 0250"),
+                ("P02.05", "120 130 140 150 160 170 190 200 210")):
+            for number in numbers.split():
+                with self.subTest(code=code, row=number):
+                    self.assertEqual(row(data, code, number)["coverage"], "direct")
 
     def test_the_command_fails_on_a_problem(self) -> None:
         output = io.StringIO()

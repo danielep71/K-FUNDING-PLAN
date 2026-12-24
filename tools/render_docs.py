@@ -21,8 +21,9 @@ Each NAME has a renderer here that computes the block from the repository:
   per dataset, read from docs/methodology/data-contract.json by the code that
   validates input files against it (tools/check_data_contract.py);
 - data-contract-codes, in the same guide: the finding codes of that validator;
-- eba-map-templates, eba-map-items and eba-map-rows, in
-  docs/methodology/EBA_MAP.md: the templates, the model items and the rows of
+- eba-map-templates, eba-map-items, eba-map-aggregates and eba-map-rows, in
+  docs/methodology/EBA_MAP.md: the templates, the model items, their aggregates
+  and the rows of
   docs/methodology/eba-map.json, read by the code that checks it
   (tools/check_eba_map.py);
 - triage-rules, in docs/repo_governance/ISSUE_LABELS.md: the rules of the
@@ -271,6 +272,14 @@ def eba_map_items(root: Path) -> str:
     return "\n".join(["| Item | Kind | Content |", "| --- | --- | --- |", *rows])
 
 
+def eba_map_aggregates(root: Path) -> str:
+    """The default groups of the model items."""
+    rows = [f"| `{name}` | {', '.join(f'`{item}`' for item in group['items'])} | "
+            f"{group['description']} |"
+            for name, group in eba_map(root).data["aggregates"].items()]
+    return "\n".join(["| Aggregate | Items | Content |", "| --- | --- | --- |", *rows])
+
+
 def eba_map_rows(root: Path) -> str:
     """One table per template: each row's place in the model, or why it has none."""
     loaded = eba_map(root)
@@ -400,6 +409,7 @@ BLOCKS: dict[str, Block] = {
     "data-contract-codes": Block(CONTRACT_GUIDE, data_contract_codes),
     "eba-map-templates": Block(EBA_GUIDE, eba_map_templates),
     "eba-map-items": Block(EBA_GUIDE, eba_map_items),
+    "eba-map-aggregates": Block(EBA_GUIDE, eba_map_aggregates),
     "eba-map-rows": Block(EBA_GUIDE, eba_map_rows),
     "triage-rules": Block("docs/repo_governance/ISSUE_LABELS.md", triage_rules),
     "workflow-triggers": Block("README.md", workflow_triggers),
