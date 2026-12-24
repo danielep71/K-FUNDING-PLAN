@@ -215,8 +215,9 @@ explains is a defect until its cause is found.
 | `DIFF-10` | The reserve has no note on the income statement | A note beside it says what it leaves out | None |
 | `DIFF-11` | There is no official plan apart from the monthly inputs, and no EBA tables | S00 is kept apart from *Base*, and the EBA tables show each scenario | None on the engine's results |
 | `DIFF-12` | *START.HERE* is a guide sheet, and no sheet has a navigation panel | A front page and a home page replace it, with the visual standard of [#22](https://github.com/danielep71/K-FUNDING-PLAN/issues/22) | None |
+| `DIFF-13` | Three issuance channels, and grouped loans and deposits | Nine channels and one item for each instrument and type of counterparty of the EBA templates | None when the added channels are disabled and the items of a group have the same rates |
 
-The decisions behind `DIFF-01` to `DIFF-05`, `DIFF-09` and `DIFF-11` are in the
+The decisions behind `DIFF-01` to `DIFF-05`, `DIFF-09`, `DIFF-11` and `DIFF-13` are in the
 *Decisions* tables of the [calculation contracts](CALCULATION_CONTRACTS.md#decisions)
 and the [data contract](DATA_CONTRACT.md#decisions), and the one behind
 `DIFF-10` in the [workbook contract](WORKBOOK_CONTRACT.md#decisions).

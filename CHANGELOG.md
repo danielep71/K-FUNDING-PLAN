@@ -86,9 +86,16 @@ Use only the categories an entry needs.
   ([#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10)).
 - The source register: seven official sources with their version and link, the
   table that tells regulatory rules from management choices, the SREP paragraphs
-  linked to the sheets, and the reuse terms. Six entries are verified; the
-  EBA templates wait for the map of their rows
+  linked to the sheets, and the reuse terms. The seven entries are verified
   ([#11](https://github.com/danielep71/K-FUNDING-PLAN/issues/11)).
+- The EBA map: each row of the funding plan templates has its item in the model,
+  with sign, unit and annual rule, or the reason why the model does not cover
+  it. Each loan, deposit and debt instrument of the templates is an item of its
+  own, with default aggregates and nine issuance channels, and the guide lists
+  the inputs that the templates do not hold.
+  **Repository integrity** fails on a missing, repeated or unknown code, and
+  `python tools/check_eba_map.py --annex FILE` compares the map with the
+  official file ([#44](https://github.com/danielep71/K-FUNDING-PLAN/issues/44)).
 
 ### Changed
 

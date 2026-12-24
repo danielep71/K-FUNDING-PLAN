@@ -192,6 +192,7 @@ It runs these checks, in this order. `OWNER/REPOSITORY` is the repository that
 | `vba-declares` | `python tools/check_vba_declares.py` |
 | `vba-calls` | `python tools/check_vba_calls.py` (advisory: findings warn, never fail the run) |
 | `data-contract` | `python tools/check_data_contract.py` |
+| `eba-map` | `python tools/check_eba_map.py` |
 | `test-cases` | `python tools/check_test_cases.py` |
 | `derivations` | `python tools/check_derivations.py` |
 | `independent-implementations` | `python tools/check_independent.py` |

@@ -179,7 +179,7 @@ The full layout and its rules are in
 
 | Document | Covers |
 | --- | --- |
-| [`docs/methodology/`](docs/methodology/README.md) | Sources, data contract, calculation and workbook contracts, test cases, test harness, validation plan |
+| [`docs/methodology/`](docs/methodology/README.md) | Sources, EBA map, data contract, calculation and workbook contracts, test cases, test harness, validation plan |
 | [`INSTALLATION.md`](INSTALLATION.md) | Moving source between the repository and Excel, recording an Excel run, upgrades, troubleshooting and removal |
 | [`docs/REPOSITORY_STRUCTURE.md`](docs/REPOSITORY_STRUCTURE.md) | Source layout, reserved paths, dependency direction |
 | [`docs/VBA_HOUSE_STYLE.md`](docs/VBA_HOUSE_STYLE.md) | VBA naming, contracts, errors, cleanup and static checks |
@@ -221,4 +221,6 @@ To take part, read the [contributing guide](CONTRIBUTING.md) and the
 
 This project is licensed under the [Mozilla Public License 2.0](LICENSE). The
 files listed in [`docs/licenses/`](docs/licenses/THIRD_PARTY_NOTICES.txt) keep
-the license the notice states for them, MPL-2.0 or MIT.
+the license the notice states for them, MPL-2.0 or MIT. The codes and labels of
+the EBA templates in the [EBA map](docs/methodology/EBA_MAP.md) keep the EBA's
+own terms.

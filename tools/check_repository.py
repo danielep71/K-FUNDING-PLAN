@@ -484,6 +484,7 @@ def checks(context: Context) -> list[Check]:
                        "dependencies", "identifiers", "errors", "declares")],
         Check("vba-calls", [python, "tools/check_vba_calls.py"], advisory=True),
         Check("data-contract", [python, "tools/check_data_contract.py"]),
+        Check("eba-map", [python, "tools/check_eba_map.py"]),
         Check("test-cases", [python, "tools/check_test_cases.py"]),
         Check("derivations", [python, "tools/check_derivations.py"]),
         Check("independent-implementations", [python, "tools/check_independent.py"]),
