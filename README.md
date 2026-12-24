@@ -47,9 +47,11 @@ liquidity reserve and its LCR and NSFR ratios move over 36 months, in a base
 case and under stress, before and after emergency funding actions.
 
 The workbook is not here yet. The repository holds no VBA source under `src/`,
-no workbook and no validated result. What exists for the model is its first
-method decisions, in the [methodology guides](docs/methodology/README.md),
-where entries marked *Illustrative* only show a format. The
+no workbook and no validated result. What exists for the model is on paper, in
+the [methodology guides](docs/methodology/README.md): the method decisions, the
+register of the official sources, the map of the EBA funding plan templates and
+the contract of the monthly balance projection, which no code implements yet.
+Entries marked *Illustrative* only show a format. The
 [milestones](https://github.com/danielep71/K-FUNDING-PLAN/milestones) say what
 comes next.
 
@@ -70,7 +72,7 @@ reporting tool.
 | VBA quality | Static checks of exported VBA (layout, names, `#If` structure, jump targets, visibility, dependency direction, identifiers, `Err` copies, native declarations, calls) and a layout formatter, run on every change |
 | Reproducible builds | A macro-enabled workbook built from the source of one commit, without *Trust access to the VBA project object model*, with the export bound to the workbook it came from |
 | Testing and evidence | A VBA test harness with a certification entry point, numerical test cases and accuracy contracts, and an offline check that the evidence of an Excel run matches one commit |
-| Methodology | The first method decisions of the funding plan, and guides for the sources, the data contract, the calculation and workbook contracts and the validation plan, with a traceability table from each rule to its tests |
+| Methodology | The method decisions, the source register, the EBA map and the first calculation contract of the funding plan, and guides for the data contract, the workbook contract and the validation plan, with a traceability table from each rule to its source, code and tests |
 | Python quality gates | Ruff, strict mypy and actionlint, plus tests that hold the workflows to pinned actions, explicit permissions and the required check |
 | Links | Relative links, anchors and HTTPS on every change; external links weekly |
 | Issues and pull requests | Issue labels, issue forms, triage automation, a pull request template with a final-head review, and a workflow that keeps milestones on issues only |
@@ -202,11 +204,11 @@ pull requests; only a release is versioned and tagged.
 
 ## 🔐 Data and security
 
-No real portfolio data: never commit or attach real trades, positions,
-counterparty data, or any client or employer material. VBA runs with the
-user's Office permissions: review the source and follow your organisation's
-macro policy. Report suspected vulnerabilities privately as described in
-[`SECURITY.md`](SECURITY.md).
+No real bank data: never commit or attach real balance sheets, funding,
+liquidity, collateral or counterparty data, or any client or employer
+material. VBA runs with the user's Office permissions: review the source and
+follow your organisation's macro policy. Report suspected vulnerabilities
+privately as described in [`SECURITY.md`](SECURITY.md).
 
 ## 🧭 Contributing
 
