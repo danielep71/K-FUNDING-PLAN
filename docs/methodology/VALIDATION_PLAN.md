@@ -43,7 +43,7 @@ its derivation and its tolerance
 | Calculation | Reference values | Evidence | Status |
 | --- | --- | --- | --- |
 | *Illustrative:* `CALC-01` | `illustrative` cross-checks only: two `nominal` cases, a JSON fixture and a file-based case, whose total of two synthetic notional amounts a derivation script computes; empty input and invalid input rejected are still to cover; no `published` or `independent` value yet | Evidence record per release candidate | Not implemented |
-| `CALC-02` | None yet. To cover: a roll-forward of each group of items; a renewal in full and in part; an action that starts and matures; negative cash; the result included and not available; the zero and the limit of each tolerance; each text of the status. The balance and reserve checks of step 16 run in every case | Evidence record per release candidate | Not implemented |
+| `CALC-02` | None yet. To cover: a roll-forward of each group of items; a renewal in full and in part; an action that starts and matures; negative cash with a positive reserve; charges, net reversals, a write-off and a recovery; a result of 50 after net impairment of 30, which adds 50 to equity and not 20; the same plan in two cash flow modes; the result not available; two classes of securities, with a pledge, a class not eligible and one too slow; the zero and the limit of each tolerance, with figures in euro, thousands and millions; an error after an accepted opening difference; each text of the status. The checks of step 20 run in every case | Evidence record per release candidate | Not implemented |
 
 The *Status* of a calculation is the least advanced
 [traceability](#traceability) status of its rules: *Validated* only when every
@@ -83,14 +83,18 @@ and to the test cases that test it, with its validation status:
 | — | Identity | `CALC-02.6` | — | — | Not implemented |
 | — | Identity | `CALC-02.7` | — | — | Not implemented |
 | — | Identity | `CALC-02.8` | — | — | Not implemented |
-| — | Management choice | `CALC-02.9` | — | — | Not implemented |
+| — | Identity | `CALC-02.9` | — | — | Not implemented |
 | — | Management choice | `CALC-02.10` | — | — | Not implemented |
-| — | Management choice | `CALC-02.11` | — | — | Not implemented |
-| — | Identity | `CALC-02.12` | — | — | Not implemented |
+| — | Identity | `CALC-02.11` | — | — | Not implemented |
+| — | Management choice | `CALC-02.12` | — | — | Not implemented |
 | — | Identity | `CALC-02.13` | — | — | Not implemented |
 | — | Management choice | `CALC-02.14` | — | — | Not implemented |
 | — | Identity | `CALC-02.15` | — | — | Not implemented |
-| — | Management choice | `CALC-02.16` | — | — | Not implemented |
+| — | Identity | `CALC-02.16` | — | — | Not implemented |
+| — | Management choice | `CALC-02.17` | — | — | Not implemented |
+| — | Management choice | `CALC-02.18` | — | — | Not implemented |
+| — | Identity | `CALC-02.19` | — | — | Not implemented |
+| — | Management choice | `CALC-02.20` | — | — | Not implemented |
 
 - **Source and paragraph:** a `SRC-` ID of the [source register](SOURCES.md)
   and the exact paragraph, as in the step's *Source* column. A rule that no
@@ -231,15 +235,15 @@ explains is a defect until its cause is found.
 | `DIFF-04` | The actions stay to the end of the plan | Each has a maturity; the cash is repaid and the collateral released | Lower reserve and LCR, and higher shortfall, after a maturity that is not renewed |
 | `DIFF-05` | After the acute phase the repo stock returns to its planned level at once | It returns in equal monthly steps, over 12 months by default | Lower reserve during the return |
 | `DIFF-06` | The reverse test starts from the reserve after the actions | It starts from the reserve before them | Smaller distance from the target wherever actions are used |
-| `DIFF-07` | Total assets are estimated, with no balance against liabilities and equity | Every month balances, and the effect of the income statement outside the reserve is a visible line, *result outside cash* | Total assets, and so encumbrance, can change |
+| `DIFF-07` | Total assets are estimated, with no balance against liabilities and equity | Every month balances, and the cash of the income statement either enters the reserve or is a visible line, *result outside cash*, by the cash flow mode | Total assets, and so encumbrance, can change. In `SIMPLIFIED` mode the reserve and the LCR change too |
 | `DIFF-08` | A retained issuance has no place of its own | It adds collateral and no cash | None while the retained amount is zero |
 | `DIFF-09` | Dates are fixed on 2027–2029 | The start date is an input | None with the same start date |
 | `DIFF-10` | The reserve has no note on the income statement | A note beside it says what it leaves out | None |
 | `DIFF-11` | There is no official plan apart from the monthly inputs, and no EBA tables | S00 is kept apart from *Base*, and the EBA tables show each scenario | None on the engine's results |
 | `DIFF-12` | *START.HERE* is a guide sheet, and no sheet has a navigation panel | A front page and a home page replace it, with the visual standard of [#22](https://github.com/danielep71/K-FUNDING-PLAN/issues/22) | None |
 | `DIFF-13` | Three issuance channels, and grouped loans and deposits | Nine channels and one item for each instrument and type of counterparty of the EBA templates | None when the added channels are disabled and the items of a group have the same rates |
-| `DIFF-14` | Loans do not fall by impairment | Impairment lowers loans and equity each month | Slightly lower loans, loan to deposit and required stable funding; none on cash and on the reserve |
-| `DIFF-15` | The reserve is one amount, already after haircuts | It is cash, less the cash outside the reserve, plus reserve securities after their haircut | None while the bank neither trades reserve securities nor changes their haircut or its cash outside the reserve |
+| `DIFF-14` | Loans do not fall by impairment | Loans have a loss allowance, and net impairment lowers loans and equity each month | Slightly lower loans, loan to deposit and required stable funding; none on cash and on the reserve in `LIQUIDITY ONLY` mode |
+| `DIFF-15` | The reserve is one amount, already after haircuts | It is the cash position, less the cash outside the reserve, plus the free and eligible securities of each class after their haircut | None while the bank does not trade or pledge reserve securities, and their value, haircut and eligibility and the cash outside the reserve do not change |
 
 The decisions behind `DIFF-01` to `DIFF-05`, `DIFF-09`, `DIFF-11` and `DIFF-13` are in the
 *Decisions* tables of the [calculation contracts](CALCULATION_CONTRACTS.md#decisions)
