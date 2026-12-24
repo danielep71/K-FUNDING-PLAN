@@ -53,11 +53,12 @@ something, fix it as *Handling a finding* describes and review again.
 
 ## 🔍 History scan
 
-Scan every blob reachable from any branch or tag, not only the current tree.
+Scan every blob reachable from any branch, tag or pull request, not only the
+current tree.
 From a fresh clone:
 
 ```sh
-git fetch origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+git fetch origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*' '+refs/pull/*/head:refs/remotes/pull/*'
 # Every reachable blob, with the path it was committed under.
 git rev-list --objects --all
 # Every binary file ever committed: inspect each one.
@@ -92,10 +93,13 @@ and expect some in this guide and in the tests of the privacy checks.
 | User folders and network shares | `[A-Z]:\\Users\\\|/Users/[a-z]\|\\\\[a-z0-9._-]+\\` |
 | Cloud folders | `sharepoint\.com\|onedrive\|1drv\.ms` |
 | Security, account and entity identifiers (ISIN, IBAN, LEI) | `\b[A-Z]{2}[A-Z0-9]{9}[0-9]\b\|\b[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\b\|\b[A-Z0-9]{18}[0-9]{2}\b` |
+| Bank identifiers of Italian banks (BIC, ABI code) | `\b[A-Z]{4}IT[A-Z0-9]{2}([A-Z0-9]{3})?\b\|\bABI[ :]*[0-9]{5}\b` |
+| Machine names and private addresses | `\b(DESKTOP\|LAPTOP)-[A-Z0-9]{5,}\b\|\b(10\.[0-9]+\|192\.168\|172\.(1[6-9]\|2[0-9]\|3[01]))\.[0-9]+\.[0-9]+\b` |
+| Home folders of a session or a runner | `/home/[a-z][a-z0-9_-]+/` |
 
 In the Markdown source of this table, `\|` stands for `|`: copy each pattern
-from the rendered page. For the identifiers, leave `-i` out of the command,
-because these codes are in capitals.
+from the rendered page. For the identifiers, bank identifiers included, and the
+machine names, leave `-i` out of the command, because they are in capitals.
 
 Names have no such form. Before the scan, write the names of the employers,
 clients, counterparties, vendors, colleagues, internal systems and add-ins
@@ -107,8 +111,11 @@ git rev-list --all | xargs git grep -n -I -i -F -f ../private-terms.txt
 ```
 
 `git grep -I` skips binary files, so inspect workbooks as described below.
-Search the commit messages, the issue and pull request text and the workflow
-logs for the same patterns and names. Never commit that file, or quote one of
+Search the commit messages, the text of issues, pull requests and milestones,
+the wiki, which is a Git repository of its own, and the workflow logs and
+artifacts for the same patterns and names. The branch of a pull request stays
+readable after it is deleted, under `refs/pull/<number>/head`: fetch those
+references too. Never commit that file, or quote one of
 its terms in an issue.
 
 The review issue becomes public with the repository, so it must not become

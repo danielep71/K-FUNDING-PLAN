@@ -130,6 +130,11 @@ Use only the categories an entry needs.
   prefix, the synthetic-data rules name balance sheet, funding and liquidity
   data, and the distribution review has tested search patterns. The license
   stays MPL-2.0 ([#7](https://github.com/danielep71/K-FUNDING-PLAN/issues/7)).
+- The history scan of the distribution review also covers pull request
+  branches, milestones, the wiki and workflow artifacts, with patterns for bank
+  identifiers, machine names, private addresses and home folders. The decision
+  to stay public is recorded
+  ([#31](https://github.com/danielep71/K-FUNDING-PLAN/issues/31)).
 
 ### Fixed
 
