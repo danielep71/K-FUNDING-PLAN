@@ -439,6 +439,7 @@ class TraceabilityTest(FindingTest):
                 ("Source", "`SRC-09`", "is not one SRC- ID of the register"),
                 ("Source", "`IMPL-01`", "is not one SRC- ID of the register"),
                 ("Paragraph", "", "names no paragraph"),
+                ("Source", "\u2014", "a rule without a source is Identity or Management choice"),
                 ("Calculation step", "`CALC-09.1`", "is not a step of a declared calculation"),
                 ("Calculation step", "`CALC-02`", "is not a step of a declared calculation"),
                 ("Calculation step", "`CALC-02.9`",
@@ -447,6 +448,13 @@ class TraceabilityTest(FindingTest):
                                                     "CALC-01")):
             with self.subTest(column=column, value=value):
                 self.assertFinding(run(extra=plan(traced(column, value))), text)
+
+    def test_a_rule_without_a_source_says_what_it_is(self) -> None:
+        for kind in ("Identity", "Management choice"):
+            with self.subTest(kind=kind):
+                row = traced("Source", "\u2014").replace("| Article 1(1) |", f"| {kind} |")
+                self.assertIn(kind, row)
+                self.assertEqual(run(extra=plan(row)), [])
 
     def test_the_status_agrees_with_the_row(self) -> None:
         def illustrative(f: dict[str, Any], e: dict[str, Any]) -> None:

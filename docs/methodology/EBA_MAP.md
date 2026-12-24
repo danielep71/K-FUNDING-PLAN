@@ -172,7 +172,7 @@ unlimited capacity. The three secured channels never use the same asset twice.
 
 The prototype starts from the liquidity reserve, with three issuance channels,
 and not from a full balance sheet. Most of the model items are therefore new.
-[#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) gives each one its roll-forward, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
+[`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection) gives each one its roll-forward, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
 limits of its channel. A bank that does not use an instrument enters zero or
 disables the channel: a missing value is not zero.
 
