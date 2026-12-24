@@ -21,6 +21,10 @@ Each NAME has a renderer here that computes the block from the repository:
   per dataset, read from docs/methodology/data-contract.json by the code that
   validates input files against it (tools/check_data_contract.py);
 - data-contract-codes, in the same guide: the finding codes of that validator;
+- eba-map-templates, eba-map-items and eba-map-rows, in
+  docs/methodology/EBA_MAP.md: the templates, the model items and the rows of
+  docs/methodology/eba-map.json, read by the code that checks it
+  (tools/check_eba_map.py);
 - triage-rules, in docs/repo_governance/ISSUE_LABELS.md: the rules of the
   issue triage check, by the code each finding names, from the registry of
   tools/check_issues.py;
@@ -48,6 +52,7 @@ from pathlib import Path, PureWindowsPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_data_contract  # noqa: E402
+import check_eba_map  # noqa: E402
 import check_excel_run  # noqa: E402
 import check_issues  # noqa: E402
 import check_repository  # noqa: E402
@@ -231,6 +236,68 @@ def data_contract_codes(root: Path) -> str:
     return "\n".join(["| Code | Finding |", "| --- | --- |", *rows])
 
 
+def eba_map(root: Path) -> check_eba_map.EbaMap:
+    loaded = check_eba_map.load(root)
+    if loaded.problems:
+        raise ValueError(f"{check_eba_map.MAP.as_posix()}: {loaded.problems[0]}; python "
+                         "tools/check_eba_map.py lists every problem")
+    return loaded
+
+
+def eba_map_templates(root: Path) -> str:
+    """The templates of the EBA map, with the rows of each coverage."""
+    templates = eba_map(root).templates
+    names = check_eba_map.COVERAGES
+    totals = dict.fromkeys(names, 0)
+    rows = []
+    for template in templates:
+        counts = {name: sum(row["coverage"] == name for row in template["rows"])
+                  for name in names}
+        totals = {name: totals[name] + count for name, count in counts.items()}
+        rows.append(f"| `{template['code']}` | {template['title']} | "
+                    f"{check_eba_map.APPLIES_TO[template['applies_to']]} | "
+                    f"{len(template['rows'])} | "
+                    f"{' | '.join(str(count) for count in counts.values())} |")
+    rows.append(f"| **Total** | | | {sum(totals.values())} | "
+                f"{' | '.join(str(count) for count in totals.values())} |")
+    return "\n".join([f"| Template | Content | Applies to | Rows | {' | '.join(names.values())} |",
+                      "| --- | --- | --- |" + " ---: |" * (len(names) + 1), *rows])
+
+
+def eba_map_items(root: Path) -> str:
+    """The model items that the EBA map names."""
+    rows = [f"| `{name}` | {item['kind'].capitalize()} | {item['description']} |"
+            for name, item in eba_map(root).data["items"].items()]
+    return "\n".join(["| Item | Kind | Content |", "| --- | --- | --- |", *rows])
+
+
+def eba_map_rows(root: Path) -> str:
+    """One table per template: each row's place in the model, or why it has none."""
+    loaded = eba_map(root)
+    notes = {**loaded.data["assumptions"], **loaded.data["reasons"]}
+    parts = []
+    for template in loaded.templates:
+        parts += [f"### `{template['code']}` {template['title']}", "",
+                  "| Row | Label | Coverage | Model items | Unit and sign | Annual value | Note |",
+                  "| --- | --- | --- | --- | --- | --- | --- |"]
+        for row in template["rows"]:
+            unit, sign, rule = (check_eba_map.setting(template, row, key)
+                                for key in ("unit", "sign", "annual_rule"))
+            terms = "".join(f" {'+' if factor == 1 else '−'} `{name}`"
+                            for name, factor in row.get("terms", {}).items())
+            heading = f"{row['heading']}: " if "heading" in row else ""
+            covered = row["coverage"] != "not_covered"
+            parts.append(
+                f"| `{row['row']}` | {heading}{row['label']} | "
+                f"{check_eba_map.COVERAGES[row['coverage']]} | "
+                f"{terms.removeprefix(' + ').strip() or '—'} | "
+                f"{check_eba_map.UNITS[unit]}, {check_eba_map.SIGNS[sign].lower()} | "
+                f"{check_eba_map.ANNUAL_RULES[rule][0] if covered else '—'} | "
+                f"{notes.get(row.get('assumption') or row.get('reason'), '')} |")
+        parts.append("")
+    return "\n".join(parts[:-1])
+
+
 def triage_rules(root: Path) -> str:
     """The rules of the issue triage check, by the code each finding names."""
     rows = [f"| `{code}` | {rule} |" for code, rule in check_issues.RULES.items()]
@@ -324,12 +391,16 @@ def workflow_triggers(root: Path) -> str:
 
 
 CONTRACT_GUIDE = "docs/methodology/DATA_CONTRACT.md"
+EBA_GUIDE = "docs/methodology/EBA_MAP.md"
 BLOCKS: dict[str, Block] = {
     "example-suite-results": Block("INSTALLATION.md", example_suite_results),
     "integrity-checks": Block("CONTRIBUTING.md", integrity_checks),
     "data-contract-datasets": Block(CONTRACT_GUIDE, data_contract_datasets),
     "data-contract-fields": Block(CONTRACT_GUIDE, data_contract_fields),
     "data-contract-codes": Block(CONTRACT_GUIDE, data_contract_codes),
+    "eba-map-templates": Block(EBA_GUIDE, eba_map_templates),
+    "eba-map-items": Block(EBA_GUIDE, eba_map_items),
+    "eba-map-rows": Block(EBA_GUIDE, eba_map_rows),
     "triage-rules": Block("docs/repo_governance/ISSUE_LABELS.md", triage_rules),
     "workflow-triggers": Block("README.md", workflow_triggers),
 }

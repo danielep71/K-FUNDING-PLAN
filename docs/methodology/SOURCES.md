@@ -32,15 +32,17 @@ documented assumption, and its contract says so.
 
 On 2026-12-23 each paragraph below was compared with the file its issuer
 publishes, as step 4 of [verifying an entry](#verifying-an-entry) asks, and I
-confirmed the entries. `SRC-05` stays `unverified` until
-[#44](https://github.com/danielep71/K-FUNDING-PLAN/issues/44) compares its rows.
+confirmed the entries. On 2026-12-24 every template, column code, row code and
+label of `SRC-05` was compared with the [EBA map](EBA_MAP.md) by
+`python tools/check_eba_map.py --annex FILE`; the entry stays `unverified`
+until I confirm it.
 
 | Source | Paragraphs compared | Applicability | SHA-256 of the file read |
 | --- | --- | --- | --- |
 | `SRC-02` | Articles 4, 22, 25, 28 and 31a | Credit institutions. The latest consolidated text on that date | — (web page) |
 | `SRC-03` | §§5–20 | Credit institutions that report a funding plan. Yearly, by 15 March, at 31 December of the year before | `86ea13607edaa56d424c3a72b0bbbf647472fe1d631b4616b247bf235fa06323` |
-| `SRC-04` | §§1–14 and 45–49 | As `SRC-03` | `5f09d7c387b05f2b89fc234afdfdfed85215cf866aa34b1de3436706682660b3` |
-| `SRC-05` | None yet | As `SRC-03` | `315e213694a2742c647453bf4df2b9254b6b4319503939877e66e4e2f01cebf9` |
+| `SRC-04` | §§1–14 and 45–49; on 2026-12-24 also §§22–44, for the EBA map | As `SRC-03` | `5f09d7c387b05f2b89fc234afdfdfed85215cf866aa34b1de3436706682660b3` |
+| `SRC-05` | All templates, with their row and column codes and labels | As `SRC-03` | `315e213694a2742c647453bf4df2b9254b6b4319503939877e66e4e2f01cebf9` |
 | `SRC-06` | §§87–95 and 149–169 | Institutions, for their own stress testing | `1fd3906b7efa55da6359e999eda52cb1aa2321e5f812393e7a61c60944cfc209` |
 | `SRC-07` | §§14–15, 477 and 497–503 | Competent authorities, for assessments until 2026-12-31 | `b81c2b58595d0339332e93eb97122e2096ab8ea8112a01cf9c22bc0b3142c960` |
 | `SRC-08` | §§10–11, 392 and 415–421 | Competent authorities, for assessments from 2027-01-01. §10 sets later dates for some provisions, none of them cited here | `5d6a789dcf32f3ec7db69e5af27a17180cd0b48bf23bdafe2cd8cd65f1f21804` |

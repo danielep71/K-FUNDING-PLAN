@@ -8,6 +8,7 @@ and the evidence they require, show that the figures are right.
 | Guide | States |
 | --- | --- |
 | [📚 Sources](SOURCES.md) | Every regulatory and technical source a rule relies on, the version used, and whether it has been verified. |
+| [🗺️ EBA map](EBA_MAP.md) | For each row of the EBA funding plan templates, its item in the model or why the model does not cover it, and the inputs that the templates do not hold. |
 | [🧾 Data contract](DATA_CONTRACT.md) | The input datasets, their layout, units and validation, and how an import is traced. |
 | [🧮 Calculation contracts](CALCULATION_CONTRACTS.md) | For each calculation: inputs, rules with their sources, outputs, limits and failure behaviour. |
 | [✅ Validation plan](VALIDATION_PLAN.md) | Who checks what, the reference values and cross-checks for each calculation, how each rule traces to its procedure, cases and status, what an evidence record contains, and which Excel host behaviour has been measured. |
@@ -15,9 +16,9 @@ and the evidence they require, show that the figures are right.
 | [📊 Workbook contract](WORKBOOK_CONTRACT.md) | The workbook's sheets, code names, defined names and areas, what each operation writes, and how a failure marks earlier results. |
 | [🧪 VBA test harness](TEST_HARNESS.md) | The harness that runs the VBA suites in Excel, its outcomes, the log and certification formats, and the evidence an Excel run leaves. |
 
-Read the first five in that order: a rule cites a source, consumes the data
-contract's fields, and is validated as the plan describes, with test cases in
-the format the fifth guide defines. The workbook contract then places those
+Read the first six in that order: a rule cites a source, consumes the data
+contract's fields, which cite the EBA map, and is validated as the plan
+describes, with test cases in the format the sixth guide defines. The workbook contract then places those
 inputs and results in the workbook, and the harness guide says how the VBA
 suites run in Excel and what evidence a run leaves.
 
@@ -31,7 +32,7 @@ dataset:
 | Feature | Status | Calculation or input | Notes |
 | --- | --- | --- | --- |
 | Choice of one of five scenarios: Base, Idiosincratico, Sistemico, Combinato, Personalizzato | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | One scenario at a time; its factors are entered |
-| Import of a funding plan in the EBA structure, kept as the official plan S00 | Supported | [#44](https://github.com/danielep71/K-FUNDING-PLAN/issues/44), [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) | Annual and frozen: the engine never simulates or changes it |
+| Import of a funding plan in the EBA structure, kept as the official plan S00 | Supported | [EBA map](EBA_MAP.md), [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) | Annual and frozen: the engine never simulates or changes it. The bank gives apart [what the templates do not hold](EBA_MAP.md#what-the-templates-do-not-hold) |
 | Monthly values from annual ones | Supported | [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) | Linear, contractual schedule or a profile given by the bank; an estimated profile is declared |
 | Flows, projected balances and funding gap for 36 months | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13), [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) | Every month of every scenario balances |
 | Issuance limits: market closure, ticket, annual ceiling, market share, cover pool | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Retained issuance adds collateral and no cash |
