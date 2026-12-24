@@ -84,7 +84,7 @@ stays until the issue that replaces it:
 
 | Illustrative entry | Where | Replaced in |
 | --- | --- | --- |
-| Source `SRC-01` | [Sources](SOURCES.md#register) | [#11](https://github.com/danielep71/K-FUNDING-PLAN/issues/11) |
+| Source `SRC-01`, which `CALC-01` cites | [Sources](SOURCES.md#register) | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
 | Dataset `DS-01`, its fields and validation rule `DV-01` | [Data contract](DATA_CONTRACT.md) and `data-contract.json` | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) |
 | Calculation `CALC-01`, with its validation matrix and traceability rows | [Calculation contracts](CALCULATION_CONTRACTS.md#contract-template), [validation plan](VALIDATION_PLAN.md#validation-matrix) | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
 | Cases `illustrative-format-example` and `illustrative-file-import-example`, with their derivation scripts | [Test cases](TEST_CASES.md) | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |

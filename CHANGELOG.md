@@ -84,6 +84,11 @@ Use only the categories an entry needs.
   kept apart from the *Base* scenario, and the list of deliberate differences
   from the prototype
   ([#10](https://github.com/danielep71/K-FUNDING-PLAN/issues/10)).
+- The source register: seven official sources with their version and link, the
+  table that tells regulatory rules from management choices, the SREP paragraphs
+  linked to the sheets, and the reuse terms. Six entries are verified; the
+  EBA templates wait for the map of their rows
+  ([#11](https://github.com/danielep71/K-FUNDING-PLAN/issues/11)).
 
 ### Changed
 
