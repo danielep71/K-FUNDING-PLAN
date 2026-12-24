@@ -18,7 +18,7 @@
     "central_bank_loans": {"kind": "stock", "description": "Loans to central banks, other than balances in cash"},
     "government_loans": {"kind": "stock", "description": "Loans to general governments, net of impairment"},
     "derivative_assets": {"kind": "stock", "description": "Derivatives with a positive value"},
-    "reserve_securities": {"kind": "stock", "description": "Debt securities that count in the liquidity reserve, before haircuts"},
+    "reserve_securities": {"kind": "stock", "description": "Debt securities of the liquidity reserve, by class of asset, pledged ones included, before haircuts"},
     "other_securities": {"kind": "stock", "description": "Debt securities outside the liquidity reserve"},
     "equity_instruments": {"kind": "stock", "description": "Equity instruments held"},
     "other_assets": {"kind": "stock", "description": "Every other asset"},

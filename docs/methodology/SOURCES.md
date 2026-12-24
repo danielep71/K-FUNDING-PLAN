@@ -64,6 +64,7 @@ same day, with the SHA-256 of both annexes and the added paragraphs of
 | 0% when the counterparty is the domestic central bank; at most 25% when it is an eligible counterparty | Rule | `SRC-02`, Article 28(3), second and third subparagraphs, and 28(8)–(9) |
 | 100% for the liabilities due within 30 calendar days that no other article covers, such as an unsecured interbank or institutional loan | Rule; which article covers a contract is to be checked for each contract | `SRC-02`, Article 31a(1) |
 | 25% for an operational deposit, and 5% for its part covered by a deposit guarantee scheme | Rule; that a deposit is operational is to be shown for each relationship | `SRC-02`, Article 27(1)(a) and (2) |
+| Buybacks and cancellations count with the maturities of a debt security, a retained issuance is a memo item, and an instrument that changes category leaves one row and enters another | Instructions of the EBA templates, for the annual tables | `SRC-04`, §§46–49 |
 | LCR of at least 100% | Rule for the regulatory ratio. The warning levels of the workbook are management choices | `SRC-02`, Article 4(2) |
 | Within 30 days read as the next month of the plan | Management choice: the regulation counts 30 calendar days | [Decision](CALCULATION_CONTRACTS.md#decisions) |
 | An idiosyncratic scenario, a market-wide one and a combination of the two | Guideline. The severity and the length of each scenario are management choices | `SRC-06`, §154 |

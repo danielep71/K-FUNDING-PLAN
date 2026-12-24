@@ -96,6 +96,13 @@ Use only the categories an entry needs.
   **Repository integrity** fails on a missing, repeated or unknown code, and
   `python tools/check_eba_map.py --annex FILE` compares the map with the
   official file ([#44](https://github.com/danielep71/K-FUNDING-PLAN/issues/44)).
+- The contract of the monthly balance projection, `CALC-02`: how each item moves
+  from one month to the next, the balance and reserve checks with their
+  tolerances and outcomes, the loss allowance of the loans, the reserve
+  securities by class of asset, and the cash flow mode, which says whether the
+  cash of the result enters the reserve. No code implements it yet ([#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37)).
+- A traceability row can hold a rule that no source states, as an identity or a
+  management choice ([#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37)).
 
 ### Changed
 

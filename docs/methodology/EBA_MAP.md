@@ -172,7 +172,7 @@ unlimited capacity. The three secured channels never use the same asset twice.
 
 The prototype starts from the liquidity reserve, with three issuance channels,
 and not from a full balance sheet. Most of the model items are therefore new.
-[#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) gives each one its roll-forward, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
+[`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection) gives each one its roll-forward, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
 limits of its channel. A bank that does not use an instrument enters zero or
 disables the channel: a missing value is not zero.
 
@@ -199,10 +199,13 @@ returns *incomplete data*:
 | --- | --- |
 | Contractual maturities by month of term deposits, repo, interbank funding and debt, with the first call date of each debt security | Monthly flows, 30-day outflows of the LCR, ladder |
 | Monthly profile of the flows inside each year | Liquidity reserve by month, and its minimum |
-| Composition of the reserve, with haircuts and free or pledged status | Liquidity reserve, LCR, survival days |
+| Composition of the reserve by class of asset: market value, pledged part, eligibility, haircut and days to cash | Liquidity reserve, LCR, survival days |
 | Central bank part of the repurchase agreements | 30-day outflows of the LCR, collateral |
 | Operational share of the deposits of financial counterparties | LCR |
 | Available collateral, cover pool, assets available for securitisation, and pledged assets | Emergency actions, issuance limits, encumbrance |
+| Gross carrying amount and loss allowance of the loans, with charges, reversals and write-offs | Loans net of impairment, by month |
+| Depreciation, non-cash gains, and changes of accrued income and expenses | Cash of the result |
+| Smallest step of the bank's figures | Tolerance of the opening balance |
 | Largest depositors | Concentration of the ten largest |
 | Renewal, outflow and inflow rates, stable funding coefficients | Scenarios, LCR, NSFR |
 | Ceiling and status of each issuance channel, past issuance, market size, market share and investor shares | Issuance limits |
@@ -253,7 +256,7 @@ for the same quantity.
 | `central_bank_loans` | Stock | Loans to central banks, other than balances in cash |
 | `government_loans` | Stock | Loans to general governments, net of impairment |
 | `derivative_assets` | Stock | Derivatives with a positive value |
-| `reserve_securities` | Stock | Debt securities that count in the liquidity reserve, before haircuts |
+| `reserve_securities` | Stock | Debt securities of the liquidity reserve, by class of asset, pledged ones included, before haircuts |
 | `other_securities` | Stock | Debt securities outside the liquidity reserve |
 | `equity_instruments` | Stock | Equity instruments held |
 | `other_assets` | Stock | Every other asset |

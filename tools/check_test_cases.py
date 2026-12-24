@@ -79,6 +79,8 @@ NOTHING = "\u2014"  # an em dash: the row names no procedure or no case
 ILLUSTRATIVE = re.compile(r"^\*Illustrative:\*\s*")
 SEPARATOR = re.compile(r"^:?-+:?$")
 SOURCE_ID = re.compile(r"SRC-[0-9]+")
+# What a rule that no source states has in the Paragraph column, with an em dash as source.
+UNSOURCED = frozenset({"Identity", "Management choice"})
 PROCEDURE_NAME = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\.([A-Za-z][A-Za-z0-9_]*)")
 VBA_HOME = "src"
 VBA_DECLARATION = re.compile(r"^[ \t]*(?:(?:Public|Private|Friend)[ \t]+)?(?:Static[ \t]+)?"
@@ -853,9 +855,12 @@ def guide_problems(row: TraceRow, method: Methodology) -> tuple[list[str], str |
     """What is wrong with a row's source, paragraph and step, and its calculation."""
     problems = []
     source = CODE_SPAN.findall(ILLUSTRATIVE.sub("", row.cells["Source"]))
-    if len(source) != 1 or not SOURCE_ID.fullmatch(source[0]) or source[0] not in method.sources:
+    if row.cells["Source"] == NOTHING:
+        if row.cells["Paragraph"] not in UNSOURCED:
+            problems.append(f"a rule without a source is {' or '.join(sorted(UNSOURCED))}")
+    elif len(source) != 1 or not SOURCE_ID.fullmatch(source[0]) or source[0] not in method.sources:
         problems.append(f"source {row.cells['Source']!r} is not one SRC- ID of the register")
-    if not row.cells["Paragraph"]:
+    elif not row.cells["Paragraph"]:
         problems.append("names no paragraph of its source")
     step = CODE_SPAN.findall(row.cells["Calculation step"])
     rule = RULE.fullmatch(step[0]) if len(step) == 1 else None
