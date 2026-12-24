@@ -209,6 +209,7 @@ returns *incomplete data*:
 | Own funds, risk exposure, eligible liabilities and leverage exposure | CET1 and MREL |
 | Rate sensitivity and duration of loans and funding | NII, ΔNII, ΔEVE |
 | Yields and costs after year 1 | Funding cost and result of years 2 and 3 |
+| Interest on the assets with no yield in the model, on the liabilities with no cost, and on hedges | Interest rows of `P04.01` and `P04.02`, result before tax |
 | Flows by currency, and transferable share | Currency deficit |
 | Payments and receipts by hour | Intraday peak shortfall |
 | Past plan with its actuals, and budget | Backtest, reconciliation |
@@ -313,7 +314,9 @@ for the same quantity.
 | `other_secured_debt_cost` | Rate | Average cost of the other long-term secured debt securities, on the amount outstanding |
 | `loan_interest_income` | Flow | Interest on the loans that have a yield in the model |
 | `funding_interest_expense` | Flow | Interest on the deposits and debt securities that have a cost in the model |
-| `other_net_income` | Flow | Net income other than the two interest items, entered as one amount |
+| `other_interest_income` | Flow | Interest on the assets that have no yield in the model |
+| `other_interest_expense` | Flow | Interest on the liabilities that have no cost in the model, and the cost of hedges |
+| `other_net_income` | Flow | Net operating income other than interest, entered as one amount |
 | `operating_costs` | Flow | Administrative expenses and depreciation |
 | `cost_of_risk` | Flow | Impairment on financial assets |
 | `result_before_tax` | Flow | Simplified result before tax |
@@ -641,8 +644,8 @@ them too.
 
 | Row | Label | Coverage | Model items | Unit and sign | Annual value | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `010` | Interest income | Split | `loan_interest_income` + `other_net_income` | Amount, can be negative | Sum of the months of the year | Interest on reverse repurchase loans, debt securities and the other assets with no yield in the model is given by the bank and belongs to other net income. |
-| `090` | (Interest expenses) | Split | `funding_interest_expense` − `other_net_income` | Amount, can be negative | Sum of the months of the year | Interest on liabilities with no cost in the model, and the cost of hedges, are given by the bank and lower other net income. |
+| `010` | Interest income | Split | `loan_interest_income` + `other_interest_income` | Amount, can be negative | Sum of the months of the year | Interest on reverse repurchase loans, debt securities and the other assets with no yield in the model is given by the bank as other interest income. |
+| `090` | (Interest expenses) | Split | `funding_interest_expense` + `other_interest_expense` | Amount, can be negative | Sum of the months of the year | Interest on liabilities with no cost in the model, and the cost of hedges, are given by the bank as other interest expense. |
 | `160` | Dividend income | Aggregated | `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `200` | Fee and commission income | Aggregated | `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `210` | (Fee and commission expenses) | Aggregated | − `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
@@ -655,7 +658,7 @@ them too.
 | `340` | Other operating income | Aggregated | `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `350` | (Other operating expenses) | Aggregated | − `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `354` | Other items (+/-) contributing to total net operating income, net | Aggregated | `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
-| `355` | TOTAL OPERATING INCOME, NET | Aggregated | `loan_interest_income` − `funding_interest_expense` + `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
+| `355` | TOTAL OPERATING INCOME, NET | Aggregated | `loan_interest_income` + `other_interest_income` − `funding_interest_expense` − `other_interest_expense` + `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `360` | (Administrative expenses) | Aggregated | `operating_costs` | Amount, can be negative | Sum of the months of the year |  |
 | `370` | (Staff expenses) | Not covered | — | Amount, can be negative | — | The model holds operating costs as one amount. |
 | `380` | (Other administrative expenses) | Not covered | — | Amount, can be negative | — | The model holds operating costs as one amount. |
@@ -678,13 +681,13 @@ them too.
 
 | Row | Label | Coverage | Model items | Unit and sign | Annual value | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `010` | Interest income | Split | `loan_interest_income` + `other_net_income` | Amount, can be negative | Sum of the months of the year | Interest on reverse repurchase loans, debt securities and the other assets with no yield in the model is given by the bank and belongs to other net income. |
-| `090` | (Interest expenses) | Split | `funding_interest_expense` − `other_net_income` | Amount, can be negative | Sum of the months of the year | Interest on liabilities with no cost in the model, and the cost of hedges, are given by the bank and lower other net income. |
+| `010` | Interest income | Split | `loan_interest_income` + `other_interest_income` | Amount, can be negative | Sum of the months of the year | Interest on reverse repurchase loans, debt securities and the other assets with no yield in the model is given by the bank as other interest income. |
+| `090` | (Interest expenses) | Split | `funding_interest_expense` + `other_interest_expense` | Amount, can be negative | Sum of the months of the year | Interest on liabilities with no cost in the model, and the cost of hedges, are given by the bank as other interest expense. |
 | `200` | Fee and commission income | Aggregated | `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `210` | (Fee and commission expenses) | Aggregated | − `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `297` | Operating gains or (-) losses from financial assets and liabilities | Aggregated | `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `354` | Other items (+/-) contributing to total net operating income for small and non-complex institutions | Aggregated | `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
-| `355` | TOTAL OPERATING INCOME, NET | Aggregated | `loan_interest_income` − `funding_interest_expense` + `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
+| `355` | TOTAL OPERATING INCOME, NET | Aggregated | `loan_interest_income` + `other_interest_income` − `funding_interest_expense` − `other_interest_expense` + `other_net_income` | Amount, can be negative | Sum of the months of the year |  |
 | `360` | (Administrative expenses) | Aggregated | `operating_costs` | Amount, can be negative | Sum of the months of the year |  |
 | `390` | (Depreciation) | Aggregated | `operating_costs` | Amount, can be negative | Sum of the months of the year |  |
 | `455` | (Increases or (-) decreases of the fund for general banking risks, net) | Not covered | — | Amount, can be negative | — | Between operating costs and the result before tax the model has only the cost of risk. The amount appears as a difference on row 610. |

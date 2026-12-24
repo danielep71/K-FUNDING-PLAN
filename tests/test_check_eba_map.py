@@ -184,6 +184,18 @@ class MapTest(unittest.TestCase):
                 with self.subTest(code=code, row=number):
                     self.assertEqual(row(data, code, number)["coverage"], "direct")
 
+    def test_operating_income_adds_up_and_interest_stays_apart(self) -> None:
+        """The interest rows share no item with the other income, and the total holds them all."""
+        data = current()
+        for code in ("P04.01", "P04.02"):
+            income, expense, total = (row(data, code, n)["terms"] for n in ("010", "090", "355"))
+            other = {name for number in ("200", "210", "354")
+                     for name in row(data, code, number)["terms"]}
+            with self.subTest(code=code):
+                self.assertFalse(other & {*income, *expense})
+                self.assertEqual(total, {**income, **{name: -1 for name in expense},
+                                         **dict.fromkeys(other, 1)})
+
     def test_the_command_fails_on_a_problem(self) -> None:
         output = io.StringIO()
         with tempfile.TemporaryDirectory(prefix="eba-map-") as empty, \

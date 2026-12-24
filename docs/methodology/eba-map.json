@@ -79,7 +79,9 @@
     "other_secured_debt_cost": {"kind": "rate", "description": "Average cost of the other long-term secured debt securities, on the amount outstanding"},
     "loan_interest_income": {"kind": "flow", "description": "Interest on the loans that have a yield in the model"},
     "funding_interest_expense": {"kind": "flow", "description": "Interest on the deposits and debt securities that have a cost in the model"},
-    "other_net_income": {"kind": "flow", "description": "Net income other than the two interest items, entered as one amount"},
+    "other_interest_income": {"kind": "flow", "description": "Interest on the assets that have no yield in the model"},
+    "other_interest_expense": {"kind": "flow", "description": "Interest on the liabilities that have no cost in the model, and the cost of hedges"},
+    "other_net_income": {"kind": "flow", "description": "Net operating income other than interest, entered as one amount"},
     "operating_costs": {"kind": "flow", "description": "Administrative expenses and depreciation"},
     "cost_of_risk": {"kind": "flow", "description": "Impairment on financial assets"},
     "result_before_tax": {"kind": "flow", "description": "Simplified result before tax"},
@@ -118,8 +120,8 @@
   "assumptions": {
     "reserve-share": "The share of debt securities that counts in the liquidity reserve is given by the bank: the template does not hold the composition of the reserve.",
     "central-bank-repo": "The bank gives the central bank part of its repurchase agreements; the rest is repo with market counterparties. The template P02.02 only checks that amount: it is not an accounting identity.",
-    "interest-outside-loans": "Interest on reverse repurchase loans, debt securities and the other assets with no yield in the model is given by the bank and belongs to other net income.",
-    "interest-outside-model": "Interest on liabilities with no cost in the model, and the cost of hedges, are given by the bank and lower other net income."
+    "interest-outside-loans": "Interest on reverse repurchase loans, debt securities and the other assets with no yield in the model is given by the bank as other interest income.",
+    "interest-outside-model": "Interest on liabilities with no cost in the model, and the cost of hedges, are given by the bank as other interest expense."
   },
   "reasons": {
     "country": "The model has no breakdown by country.",
@@ -487,8 +489,8 @@
       "sign": "signed",
       "annual_rule": "year_sum",
       "rows": [
-        {"row": "010", "label": "Interest income", "coverage": "split", "terms": {"loan_interest_income": 1, "other_net_income": 1}, "assumption": "interest-outside-loans"},
-        {"row": "090", "label": "(Interest expenses)", "coverage": "split", "terms": {"funding_interest_expense": 1, "other_net_income": -1}, "assumption": "interest-outside-model"},
+        {"row": "010", "label": "Interest income", "coverage": "split", "terms": {"loan_interest_income": 1, "other_interest_income": 1}, "assumption": "interest-outside-loans"},
+        {"row": "090", "label": "(Interest expenses)", "coverage": "split", "terms": {"funding_interest_expense": 1, "other_interest_expense": 1}, "assumption": "interest-outside-model"},
         {"row": "160", "label": "Dividend income", "coverage": "aggregated", "terms": {"other_net_income": 1}},
         {"row": "200", "label": "Fee and commission income", "coverage": "aggregated", "terms": {"other_net_income": 1}},
         {"row": "210", "label": "(Fee and commission expenses)", "coverage": "aggregated", "terms": {"other_net_income": -1}},
@@ -501,7 +503,7 @@
         {"row": "340", "label": "Other operating income", "coverage": "aggregated", "terms": {"other_net_income": 1}},
         {"row": "350", "label": "(Other operating expenses)", "coverage": "aggregated", "terms": {"other_net_income": -1}},
         {"row": "354", "label": "Other items (+/-) contributing to total net operating income, net", "coverage": "aggregated", "terms": {"other_net_income": 1}},
-        {"row": "355", "label": "TOTAL OPERATING INCOME, NET", "coverage": "aggregated", "terms": {"loan_interest_income": 1, "funding_interest_expense": -1, "other_net_income": 1}},
+        {"row": "355", "label": "TOTAL OPERATING INCOME, NET", "coverage": "aggregated", "terms": {"loan_interest_income": 1, "other_interest_income": 1, "funding_interest_expense": -1, "other_interest_expense": -1, "other_net_income": 1}},
         {"row": "360", "label": "(Administrative expenses)", "coverage": "aggregated", "terms": {"operating_costs": 1}},
         {"row": "370", "label": "(Staff expenses)", "coverage": "not_covered", "reason": "expense-detail"},
         {"row": "380", "label": "(Other administrative expenses)", "coverage": "not_covered", "reason": "expense-detail"},
@@ -530,13 +532,13 @@
       "sign": "signed",
       "annual_rule": "year_sum",
       "rows": [
-        {"row": "010", "label": "Interest income", "coverage": "split", "terms": {"loan_interest_income": 1, "other_net_income": 1}, "assumption": "interest-outside-loans"},
-        {"row": "090", "label": "(Interest expenses)", "coverage": "split", "terms": {"funding_interest_expense": 1, "other_net_income": -1}, "assumption": "interest-outside-model"},
+        {"row": "010", "label": "Interest income", "coverage": "split", "terms": {"loan_interest_income": 1, "other_interest_income": 1}, "assumption": "interest-outside-loans"},
+        {"row": "090", "label": "(Interest expenses)", "coverage": "split", "terms": {"funding_interest_expense": 1, "other_interest_expense": 1}, "assumption": "interest-outside-model"},
         {"row": "200", "label": "Fee and commission income", "coverage": "aggregated", "terms": {"other_net_income": 1}},
         {"row": "210", "label": "(Fee and commission expenses)", "coverage": "aggregated", "terms": {"other_net_income": -1}},
         {"row": "297", "label": "Operating gains or (-) losses from financial assets and liabilities", "coverage": "aggregated", "terms": {"other_net_income": 1}},
         {"row": "354", "label": "Other items (+/-) contributing to total net operating income for small and non-complex institutions", "coverage": "aggregated", "terms": {"other_net_income": 1}},
-        {"row": "355", "label": "TOTAL OPERATING INCOME, NET", "coverage": "aggregated", "terms": {"loan_interest_income": 1, "funding_interest_expense": -1, "other_net_income": 1}},
+        {"row": "355", "label": "TOTAL OPERATING INCOME, NET", "coverage": "aggregated", "terms": {"loan_interest_income": 1, "other_interest_income": 1, "funding_interest_expense": -1, "other_interest_expense": -1, "other_net_income": 1}},
         {"row": "360", "label": "(Administrative expenses)", "coverage": "aggregated", "terms": {"operating_costs": 1}},
         {"row": "390", "label": "(Depreciation)", "coverage": "aggregated", "terms": {"operating_costs": 1}},
         {"row": "455", "label": "(Increases or (-) decreases of the fund for general banking risks, net)", "coverage": "not_covered", "reason": "below-operating-income"},
