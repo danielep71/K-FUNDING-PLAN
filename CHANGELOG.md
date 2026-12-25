@@ -3,7 +3,7 @@
 Notable changes to this repository, from a user's point of view. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). It is
-neither a commit log nor release evidence. **No version has been released.**
+neither a commit log nor release evidence.
 
 ## 🧭 Maintenance policy
 
@@ -62,6 +62,11 @@ in review.
 Use only the categories an entry needs.
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-26
+
+The repository is configured for the funding plan project, and its method has
+a first agreed base. It holds no workbook and no calculation code.
 
 ### Added
 
@@ -146,4 +151,18 @@ Use only the categories an entry needs.
   configuration. The security policy links the private reporting form
   ([#55](https://github.com/danielep71/K-FUNDING-PLAN/issues/55)).
 
-[Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
+### Known limitations
+
+- No code calculates a funding plan: the balance projection and the EBA map are
+  documents, and the calculation contracts of the core engine are still to be
+  written ([#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13)).
+- The entries marked *Illustrative* in the methodology guides, the test cases
+  and the example suite only show a format. The
+  [methodology index](docs/methodology/README.md#filling-in-the-guides) names
+  the issue that replaces each one.
+- No commit has been run in Excel. The VBA in the repository is the test
+  harness and its examples.
+- The effect of the Scorecard change shows only after its first run on `main`.
+
+[Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/danielep71/K-FUNDING-PLAN/releases/tag/v0.1.0
