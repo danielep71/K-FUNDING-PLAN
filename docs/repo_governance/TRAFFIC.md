@@ -129,7 +129,7 @@ value does. Clones include those made by workflow checkouts, so CI activity
 raises the count; for the same reason they never raise a
 [traffic alert](#-traffic-alert).
 
-The README shows none until the first collection has written the badge files.
+The README shows the three badges since the first collection, of 2026-12-25.
 On a private repository a badge would show an error, because shields.io reads
 the files without credentials. **Repository integrity** fails while a README badge reads another repository's
 `traffic-history` branch.

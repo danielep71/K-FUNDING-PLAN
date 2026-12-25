@@ -17,6 +17,9 @@
 [![Python](https://img.shields.io/badge/Tooling-Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quality-gates)
 [![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](#-quality-gates)
 [![License](https://img.shields.io/badge/License-MPL_2.0-2ea44f?style=for-the-badge)](#-license)
+<br>[![Clones, including CI](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/danielep71/K-FUNDING-PLAN/traffic-history/data/badges/clones.json&style=flat-square)](docs/repo_governance/TRAFFIC.md#badges)
+[![Unique visitors, last 14 days](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/danielep71/K-FUNDING-PLAN/traffic-history/data/badges/visitors.json&style=flat-square)](docs/repo_governance/TRAFFIC.md#badges)
+[![Daily unique visitors since tracking began](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/danielep71/K-FUNDING-PLAN/traffic-history/data/badges/visits.json&style=flat-square)](docs/repo_governance/TRAFFIC.md#badges)
 
 <br>
 
@@ -131,7 +134,7 @@ flowchart LR
 | **Closing keywords** | The closing keywords a pull request would carry to the default branch: none into a release branch, none for an open issue in an integration |
 | **Keep milestones issue-only** | Removes any milestone set on a pull request, lists each removal, and fails when its daily scan is missing, late or unsuccessful |
 | **Release** | Verifies the tag, builds a reproducible source bundle, attests it where the repository allows it and drafts the release; a manual run rehearses a commit before its tag |
-| **Traffic history** | Collects clones and visitors daily while a repository variable enables it; badges can show them on a public repository |
+| **Traffic history** | Collects clones and visitors daily while a repository variable enables it; the badges at the top of this page show them |
 
 Each workflow runs on the events of its `on:` block:
 
