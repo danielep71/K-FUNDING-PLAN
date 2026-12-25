@@ -590,6 +590,9 @@ class WorkflowControlTests(unittest.TestCase):
                          ['actions/checkout', 'ossf/scorecard-action', 'actions/upload-artifact',
                           'github/codeql-action/upload-sarif'])
         self.assertIs(job['steps'][1]['with']['publish_results'], True)
+        # The default file mode reads the source archive, and .gitattributes
+        # leaves .github/ out of it.
+        self.assertEqual(job['steps'][1]['with']['file_mode'], 'git')
 
     def test_code_scanning_covers_each_language_and_skips_when_unavailable(self):
         document = workflows()['codeql.yml']

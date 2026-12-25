@@ -141,5 +141,9 @@ Use only the categories an entry needs.
 - **Closing keywords** skips a closed pull request: editing one whose branch
   was deleted no longer leaves a failed check on it
   ([#28](https://github.com/danielep71/K-FUNDING-PLAN/issues/28)).
+- **OpenSSF Scorecard** reads a clone instead of the source archive, which
+  leaves out `.github`, so its checks see the workflows and the Dependabot
+  configuration. The security policy links the private reporting form
+  ([#55](https://github.com/danielep71/K-FUNDING-PLAN/issues/55)).
 
 [Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
