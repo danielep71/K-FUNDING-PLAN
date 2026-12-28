@@ -15,11 +15,13 @@ Do **not** disclose a suspected vulnerability in an issue, pull request,
 commit message, sample file or screenshot.
 
 Report it privately through **Security → Report a vulnerability** on this
-repository's GitHub page. The report stays visible only to you and the people
+repository's GitHub page, or directly on the
+[private reporting form](https://github.com/danielep71/K-FUNDING-PLAN/security/advisories/new).
+The report stays visible only to you and the people
 who manage the repository's security until an advisory is published.
 
-If the page has no **Report a vulnerability** button, for example because the
-repository is private, open an issue with the **🔒 Private security contact**
+If the page has no **Report a vulnerability** button, because the repository
+is private or private vulnerability reporting is off, open an issue with the **🔒 Private security contact**
 form. It asks only how to reach you; I reply with a private channel. Never put
 vulnerability details in the issue.
 
@@ -95,16 +97,18 @@ you can tell intended behaviour from a vulnerability.
   enforces them by name, with the limits the
   [static checks](docs/VBA_HOUSE_STYLE.md#static-checks) list.
 - **Other code.** Those rules do not restrict the facade, the workbook and
-  form code, or the tests. For each entry point of the production workbook,
+  form code, or the tests, but the
+  [host policy](INSTALLATION.md#%EF%B8%8F-host-policy) does: no macro starts a
+  program, creates a shell object or calls a Windows API. For each entry point of the production workbook,
   state in the table above which sheets, defined names and files it reads,
-  what it writes, saves or deletes, and whether it starts a process
-  (`Shell`), creates an external object (`CreateObject`, `GetObject`), calls
-  a native library (`Declare`) or reaches the network, and why.
+  what it writes, saves or deletes, and whether it creates an external object
+  (`CreateObject`, `GetObject`) or reaches the network, and why.
 
 ## 🗝️ Data and secrets
 
 - Use synthetic data only, in reports as everywhere else. Never attach a
-  workbook or file that holds real portfolio, client or counterparty data.
+  workbook or file that holds real balance sheet, funding, liquidity,
+  collateral, client or counterparty data.
 - A workbook holds more than its visible cells: hidden and very hidden
   sheets, defined names, comments and their authors, links to other workbooks
   and data connections, document properties, cached pivot data and the VBA

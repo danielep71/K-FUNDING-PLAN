@@ -32,7 +32,7 @@ empty or marked `NOT RUN` is never a pass.
 | Item | Value |
 | --- | --- |
 | Excel | Product, version and build, from **File → Account → About Excel** |
-| Bitness | 64-bit or 32-bit |
+| Bitness | 64-bit, the [supported host](../../INSTALLATION.md#%EF%B8%8F-host-policy); a run on another bitness is a deviation |
 | Windows | Edition, version and build, from `winver` |
 | References | The boxes ticked in **Tools → References** for a run by hand, or the `references` line of `host.txt` for a run of `tools/devbuild/excel_run.py` |
 | Python, Git | Versions used for the repository checks |
@@ -43,7 +43,7 @@ empty or marked `NOT RUN` is never a pass.
 | --- | --- | --- |
 | Repository integrity on the candidate | PASS or FAIL | Run link, and its `integrity-<sha>-…` artifact |
 | Repository checks from a clean clone (RELEASING.md step 3) | PASS or FAIL | `report.json`: commit, `dirty: false`, status |
-| CodeQL alerts open on the default branch | None, or each with its assessment | Alert links |
+| CodeQL alerts open on the default branch | None, or each with its assessment; if the analysis was skipped, NOT RUN with the reason, never None | Alert links |
 
 ### Regression evidence
 

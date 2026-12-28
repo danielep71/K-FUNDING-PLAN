@@ -125,15 +125,25 @@ A blocked issue, for example:
 
 ## ✅ Closing issues
 
-Close an issue as completed only when linked evidence meets its acceptance criteria, and check an acceptance box only when that evidence demonstrates it. When the issue is closed, add a **Resolution** section to its body with:
+Close an issue as completed only when linked evidence meets its acceptance criteria. Before closing it, or when an issue is found closed without this record:
 
-- the change: the pull request and the merge commit;
-- the checks actually run, with their results, including the Excel run and its case and assertion counts when the change touched VBA source, a workbook layout or a test case that runs in Excel ([Excel run](PULL_REQUESTS.md#-excel-run));
-- what was not validated, any deviation from the proposed fix, and any accepted limitation.
+1. **Acceptance criteria:** check each one against the merged result: the merge commit, the checks on that commit and the [review of the final head](PULL_REQUESTS.md#-final-head-review). Check its box only when that evidence demonstrates it. When a criterion does not hold, leave it unchecked and say why, or keep the issue open.
+2. **Resolution:** add a **Resolution** section right after the acceptance criteria. It starts with this line, with one such line for each pull request when several did the work:
+
+   ```text
+   Done in #PR, <squash-merged into release/X.Y.Z | merged into main> as <short SHA>; reached main with #PR (<short SHA>); <checks run, with results>; Repository integrity green on <short SHA>; review of head <short SHA>: <no findings | findings fixed, answered and resolved>.
+   ```
+
+   Until the release branch is integrated, write `not in main yet` and complete the line after the integration. For a change to VBA source, a workbook layout or a test case that runs in Excel, include the Excel run with its case and assertion counts ([Excel run](PULL_REQUESTS.md#-excel-run)).
+3. **Differences:** say in the Resolution what was not validated, what the result does beyond or short of the written scope, and any accepted limitation. Link a later issue that changed or replaced part of it.
+4. **Stale notes:** remove or update each sentence that is no longer true, such as "still to do", with the date and the evidence of when it became true.
+5. **Metadata:** the labels, assignee and milestone match the work done. The planned dates stay as they are; the Resolution gives the actual ones.
+6. **Public text:** the title, body and comments name no other project, employer, client, machine, user path or personal data.
+7. **Dependent issues:** in the same pass, check off the prerequisite in each issue that depends on this one, and remove its `blocked` label once every prerequisite is closed.
 
 An issue closed after its change merged into a release branch `release/X.Y.Z` goes into milestone `vX.Y.Z`, the version that contains it, whatever milestone it was planned in; say so in the Resolution when you move it.
 
-Close for another reason (duplicate, not planned, or superseded) only with an explicit explanation; the `duplicate`, `invalid`, and `wontfix` rows above say which label applies. Record material scope or policy decisions in the issue, pull request, or commit description, and add a row to the [decision log](DECISIONS.md) when one will still matter after the change has merged.
+Close for another reason (duplicate, not planned, or superseded) as `not planned`, with an explicit explanation; the `duplicate`, `invalid`, and `wontfix` rows above say which label applies. Record material scope or policy decisions in the issue, pull request, or commit description, and add a row to the [decision log](DECISIONS.md) when one will still matter after the change has merged.
 
 ## 🎨 Catalogue
 

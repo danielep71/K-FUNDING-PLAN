@@ -200,3 +200,12 @@ instead of a fixed list, compare each entry with what its check runs, accept
 unittest ids or the check's probe as proofs and require each test to be
 collected by the tests check instead of listed in a runner, and are tested
 with unit tests on fixtures.
+
+Row and column codes and row labels of the funding plan templates, in
+docs/methodology/eba-map.json, docs/methodology/EBA_MAP.md and
+tools/check_eba_map.py, are reproduced from EBA/GL/2019/05, Annex II
+(https://www.eba.europa.eu). Source: European Banking Authority. Its legal
+notice (https://www.eba.europa.eu/legal-notice) authorises the reproduction
+when the source is acknowledged. They keep those terms and are not licensed
+under the MPL-2.0. The rest of the three files, which places each row in the
+model, is this project's work and is not endorsed by the EBA.

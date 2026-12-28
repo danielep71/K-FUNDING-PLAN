@@ -523,10 +523,11 @@ class WorkflowControlTests(unittest.TestCase):
         self.assertEqual(document['permissions'], {'contents': 'read'})
         self.assertEqual(list(document['jobs']), ['check'])
         job = document['jobs']['check']
-        # Read-only, and no condition: every pull request reports a result.
+        # Read-only, and one condition: every open pull request reports a
+        # result, and an edit of a closed one is skipped.
         self.assertEqual(job['permissions'],
                          {'contents': 'read', 'issues': 'read', 'pull-requests': 'read'})
-        self.assertNotIn('if', job)
+        self.assertEqual(job.get('if'), "github.event.pull_request.state != 'closed'")
         checkout = next(step for step in job['steps']
                         if str(step.get('uses', '')).startswith('actions/checkout@'))
         self.assertEqual(checkout['with']['fetch-depth'], 0)
@@ -589,6 +590,9 @@ class WorkflowControlTests(unittest.TestCase):
                          ['actions/checkout', 'ossf/scorecard-action', 'actions/upload-artifact',
                           'github/codeql-action/upload-sarif'])
         self.assertIs(job['steps'][1]['with']['publish_results'], True)
+        # The default file mode reads the source archive, and .gitattributes
+        # leaves .github/ out of it.
+        self.assertEqual(job['steps'][1]['with']['file_mode'], 'git')
 
     def test_code_scanning_covers_each_language_and_skips_when_unavailable(self):
         document = workflows()['codeql.yml']

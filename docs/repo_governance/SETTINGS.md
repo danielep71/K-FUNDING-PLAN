@@ -201,7 +201,10 @@ publishes the results to the Scorecard service and to code scanning, and it is
 skipped on a private repository; it reads the visibility from the API, because
 a scheduled run carries no repository in its event. A low check there, such as branch protection
 or signed releases, points to a setting of this baseline or of the release
-process; it is not a required check.
+process; it is not a required check. The workflow sets `file_mode: git`, so
+that Scorecard reads a clone: the source archive it reads by default leaves out
+`.github`, `tests` and `tools`, as `.gitattributes` asks, and without the
+workflows their checks are inconclusive or score 0.
 The **Release** workflow (`.github/workflows/release.yml`) attests the build
 provenance of its source bundle on a public repository. A private one needs
 GitHub Enterprise Cloud for attestations and the repository variable

@@ -39,8 +39,8 @@ section.
 
 ## ✍️ Commit messages
 
-- The subject says what changed, after a type prefix such as `feat:`, `fix:`,
-  `docs:`, `ci:` or `chore:`.
+- The subject says what changed, in the imperative and without a type prefix,
+  such as "State the supported Excel host and the limits on macros".
 - The body says why, and what was validated: the checks you ran, and what was
   not run, such as an Excel run.
 - The last line references the issue with `Refs #N`.
@@ -192,6 +192,7 @@ It runs these checks, in this order. `OWNER/REPOSITORY` is the repository that
 | `vba-declares` | `python tools/check_vba_declares.py` |
 | `vba-calls` | `python tools/check_vba_calls.py` (advisory: findings warn, never fail the run) |
 | `data-contract` | `python tools/check_data_contract.py` |
+| `eba-map` | `python tools/check_eba_map.py` |
 | `test-cases` | `python tools/check_test_cases.py` |
 | `derivations` | `python tools/check_derivations.py` |
 | `independent-implementations` | `python tools/check_independent.py` |
@@ -229,8 +230,9 @@ and strict mypy on their own, see the
 
 ## 📄 Data and licensing
 
-- Use synthetic data only: no real portfolio, client, counterparty or
-  credential data in code, tests, issues, screenshots or workbooks.
+- Use synthetic data only: no real balance sheet, funding, liquidity,
+  collateral, client or counterparty data, and no credentials, in code, tests,
+  issues, screenshots or workbooks.
 - Contributions are licensed under the repository's [LICENSE](LICENSE). Files
   listed in the [third-party notice](docs/licenses/THIRD_PARTY_NOTICES.txt) keep
   the license the notice states for them.

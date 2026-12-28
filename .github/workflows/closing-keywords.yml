@@ -32,6 +32,9 @@ defaults:
 jobs:
   check:
     name: Closing keywords
+    # Editing a closed pull request changes nothing that a merge would carry,
+    # and its head commit may be gone with its branch.
+    if: github.event.pull_request.state != 'closed'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

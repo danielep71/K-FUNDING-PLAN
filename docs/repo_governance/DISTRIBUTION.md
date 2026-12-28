@@ -53,11 +53,12 @@ something, fix it as *Handling a finding* describes and review again.
 
 ## 🔍 History scan
 
-Scan every blob reachable from any branch or tag, not only the current tree.
+Scan every blob reachable from any branch, tag or pull request, not only the
+current tree.
 From a fresh clone:
 
 ```sh
-git fetch origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+git fetch origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*' '+refs/pull/*/head:refs/remotes/pull/*'
 # Every reachable blob, with the path it was committed under.
 git rev-list --objects --all
 # Every binary file ever committed: inspect each one.
@@ -76,8 +77,46 @@ Search for at least:
 - people: names, email addresses and user names other than your own;
 - organizations: employer, client, counterparty and vendor names, internal
   host names, paths and system identifiers;
-- real data: portfolio, trade, account or position identifiers, real
-  amounts, and any file that is not synthetic.
+- real data: balance sheet and funding figures, liquidity reserve positions,
+  reported LCR or NSFR values, security, account or trade identifiers, and any
+  file that is not synthetic.
+
+These patterns cover what has a recognizable form. Use each one as `PATTERN`
+in the last command above. They find candidates, not proof: read every match,
+and expect some in this guide and in the tests of the privacy checks.
+
+| Category | Pattern |
+| --- | --- |
+| Tokens and private keys | `gh[pousr]_[A-Za-z0-9]{36}\|github_pat_[A-Za-z0-9_]{22,}\|AKIA[0-9A-Z]{16}\|BEGIN [A-Z ]*PRIVATE KEY` |
+| Passwords and connection strings | `(password\|passwd\|pwd\|secret\|api[_-]?key)[[:space:]]*[=:]\|data source=\|initial catalog=` |
+| Email addresses | `[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}` |
+| User folders and network shares | `[A-Z]:\\Users\\\|/Users/[a-z]\|\\\\[a-z0-9._-]+\\` |
+| Cloud folders | `sharepoint\.com\|onedrive\|1drv\.ms` |
+| Security, account and entity identifiers (ISIN, IBAN, LEI) | `\b[A-Z]{2}[A-Z0-9]{9}[0-9]\b\|\b[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\b\|\b[A-Z0-9]{18}[0-9]{2}\b` |
+| Bank identifiers of Italian banks (BIC, ABI code) | `\b[A-Z]{4}IT[A-Z0-9]{2}([A-Z0-9]{3})?\b\|\bABI[ :]*[0-9]{5}\b` |
+| Machine names and private addresses | `\b(DESKTOP\|LAPTOP)-[A-Z0-9]{5,}\b\|\b(10\.[0-9]+\|192\.168\|172\.(1[6-9]\|2[0-9]\|3[01]))\.[0-9]+\.[0-9]+\b` |
+| Home folders of a session or a runner | `/home/[a-z][a-z0-9_-]+/` |
+
+In the Markdown source of this table, `\|` stands for `|`: copy each pattern
+from the rendered page. For the identifiers, bank identifiers included, and the
+machine names, leave `-i` out of the command, because they are in capitals.
+
+Names have no such form. Before the scan, write the names of the employers,
+clients, counterparties, vendors, colleagues, internal systems and add-ins
+that could appear, one per line, in a file outside the clone, and pass it to
+the same search:
+
+```sh
+git rev-list --all | xargs git grep -n -I -i -F -f ../private-terms.txt
+```
+
+`git grep -I` skips binary files, so inspect workbooks as described below.
+Search the commit messages, the text of issues, pull requests and milestones,
+the wiki, which is a Git repository of its own, and the workflow logs and
+artifacts for the same patterns and names. The branch of a pull request stays
+readable after it is deleted, under `refs/pull/<number>/head`: fetch those
+references too. Never commit that file, or quote one of
+its terms in an issue.
 
 The review issue becomes public with the repository, so it must not become
 another copy of what the scan looks for. Record in it the scanned commit range,

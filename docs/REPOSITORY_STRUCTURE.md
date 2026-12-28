@@ -19,7 +19,7 @@ them are already set in `.gitattributes`, `.editorconfig` and `.gitignore`.
 | `docs/` | Governance, setup, structure, style and the API inventory; the templates of the release certification and milestone closeout records and the pre-release maintenance audit (`docs/release/`); and the license texts, the third-party notice and its machine-readable provenance (`docs/licenses/`) | Present |
 | `docs/assets/` | The repository's social preview image, `social-preview.png`, shown at the top of the README, and its editable source `social-preview.svg` | Present |
 | `docs/native-declarations.json` | The [register of native declarations](#native-declarations): each export a `Declare` imports, with its library, whether its zero result is ambiguous and, optionally, its ABI | Present, with no declaration |
-| `docs/methodology/` | The [index](methodology/README.md) of the guides: sources, data contract and its machine-readable form `data-contract.json`, calculation contracts, validation plan, test-case format, [workbook contract](methodology/WORKBOOK_CONTRACT.md) and [VBA test harness](methodology/TEST_HARNESS.md) | Present, as guides to fill in, with the illustrative dataset `DS-01` |
+| `docs/methodology/` | The [index](methodology/README.md) of the guides: sources, [EBA map](methodology/EBA_MAP.md) and its machine-readable form `eba-map.json`, data contract and its machine-readable form `data-contract.json`, calculation contracts, validation plan, test-case format, [workbook contract](methodology/WORKBOOK_CONTRACT.md) and [VBA test harness](methodology/TEST_HARNESS.md) | Present, as guides to fill in, with the illustrative dataset `DS-01` |
 | `docs/methodology/sources/` | Byte-preserved copies of regulatory sources | Reserved |
 | `docs/methodology/workbook-protection.json` | The [protection matrix](methodology/WORKBOOK_CONTRACT.md#protection) of `src/workbook/Template.xlsx`, added with the template | Reserved |
 | `docs/user-manual/` | Optional manual for workbook recipients, one folder per released version (`docs/user-manual/X.Y.Z/MANUAL.md`), built to the PDF attached to the release ([user manual](../RELEASING.md#user-manual)) | Reserved |
@@ -163,7 +163,9 @@ the implementation.
 ## Native declarations
 
 `docs/native-declarations.json` registers each native export that a
-`Declare` imports; it lists none until the project adds a `Declare`.
+`Declare` imports. It lists none, because the
+[host policy](../INSTALLATION.md#%EF%B8%8F-host-policy) admits no `Declare`; the
+format below applies only if a recorded decision changes that.
 `python tools/check_vba_declares.py`, which **Repository integrity** runs,
 reports a `Declare` whose export it does not list or whose signature differs
 from the export's ABI, and holds every call to the error-capture rules of

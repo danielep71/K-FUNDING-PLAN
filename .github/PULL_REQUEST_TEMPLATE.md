@@ -5,7 +5,7 @@
   was not produced. Synthetic data only; no secrets or vulnerability details.
 -->
 
-Base: <!-- the default branch, merged with a merge commit; or `release/X.Y.Z`: a task PR squashed or merged with a merge commit, a sync PR merged with a merge commit -->
+Base: <!-- the default branch, merged with a merge commit; or `release/X.Y.Z`: a task PR squashed, a sync PR merged with a merge commit -->
 
 ## 🔗 Linked issues
 
@@ -90,4 +90,4 @@ comment on the pull request. -->
 - [ ] Scope is focused: no unrelated changes, local artifacts or generated output.
 - [ ] Documentation affected by the change is updated.
 - [ ] `CHANGELOG.md` has an entry under `[Unreleased]` for this change (in the dated section being released, for a fix of a failed release gate before the tag), or the change is one its maintenance policy says needs none.
-- [ ] No tokens, credentials, real portfolio or client data.
+- [ ] No tokens or credentials, and no real balance sheet, funding, liquidity, collateral, client or counterparty data.

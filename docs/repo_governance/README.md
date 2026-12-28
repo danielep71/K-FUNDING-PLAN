@@ -8,6 +8,7 @@ Ongoing repository rules and maintenance guidance live here. One-time initializa
 | Guide | Purpose |
 | --- | --- |
 | [⚙️ Settings](SETTINGS.md) | Repository settings and branch/tag protection baseline. |
+| [🧪 Settings evidence](SETTINGS_EVIDENCE.md) | The recorded comparison of the live settings with the baseline, with its date. |
 | [🏷️ Issue labels](ISSUE_LABELS.md) | Label catalogue, synchronization, drift detection, and issue triage. |
 | [🔎 Pull request review](PULL_REQUESTS.md) | Final-head review before merging, and the exceptions to record. |
 | [🧷 Milestone workflow](MILESTONE_WORKFLOW.md) | The standard for keeping milestones on issues only: triggers, permissions, expected errors, the daily scan and its monitoring. |

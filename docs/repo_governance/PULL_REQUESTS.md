@@ -83,7 +83,7 @@ apply.
 
 | Pull request | Base ← head | Issue links | Merge method |
 | --- | --- | --- | --- |
-| Task | release branch ← task branch created from it | `Refs #N` | merge commit or squash |
+| Task | release branch ← task branch created from it | `Refs #N` | squash |
 | Integration | default branch ← release branch | `Refs #` for the issues and pull requests it carries | merge commit |
 | Sync | release branch ← default branch | `Refs #` for the integration pull request | merge commit |
 
@@ -97,6 +97,10 @@ apply.
   `Refs #N` in commit messages, squash messages, and the titles and bodies of
   task pull requests. `Resolves #N` stays for a pull request into the default
   branch while no release branch is active, for an issue that it completes.
+- The **Protect release branches** ruleset also accepts a merge commit into a
+  release branch, because a sync pull request needs one. Squash every task
+  pull request, with its title and number as the subject and `Refs #N` in the
+  message.
 - After a task pull request merges into the release branch, close its issue by
   hand with the *Resolution* that
   [ISSUE_LABELS.md](ISSUE_LABELS.md#-closing-issues) requires, and move it to
@@ -105,9 +109,9 @@ apply.
   there would close every named issue, including one whose acceptance criteria
   still wait for evidence.
 - The **Closing keywords** workflow runs `tools/check_closing_keywords.py` on
-  each pull request. Each finding names the commit, the keyword as written and
-  the issue. Into a release branch, any keyword in a
-  commit between the base and the head, in the title or in the body fails; a
+  each open pull request; an edit of a closed one is skipped. Each finding
+  names the commit, the keyword as written and the issue. Into a release
+  branch, any keyword in a commit between the base and the head, in the title or in the body fails; a
   sync pull request has only its title and body read, because its commits are
   already on the default branch. Into the default branch from a release branch,
   a keyword that names an open issue fails, and one that names a closed issue

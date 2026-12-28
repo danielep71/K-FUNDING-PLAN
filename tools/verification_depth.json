@@ -255,6 +255,17 @@
       "state": "green"
     },
     {
+      "check": "eba-map",
+      "checker": "python tools/check_eba_map.py",
+      "proofs": [
+        "tests.test_check_eba_map.MapTest.test_a_missing_repeated_or_unknown_code_fails",
+        "tests.test_check_eba_map.MapTest.test_each_coverage_needs_its_fields",
+        "tests.test_check_eba_map.MapTest.test_a_broken_structure_fails"
+      ],
+      "negative_claim": "a missing, repeated or unknown template code, a row without the items, assumption or reason of its coverage, and a malformed map are rejected",
+      "state": "green"
+    },
+    {
       "check": "test-cases",
       "checker": "python tools/check_test_cases.py",
       "proofs": [
