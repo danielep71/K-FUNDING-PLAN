@@ -2,11 +2,11 @@
   "schema_version": 1,
   "files": {
     "docs/assets/funding-plan-at-a-glance.pdf": {
-      "sha256": "b67f4ecba32ffcb5a4bd73b7a9570f889eee420ef8e36bec364c498728a8e2e3",
+      "sha256": "a7b4b148cb386404a9494eab06659da69ef50531ce1e67ad16d107301ac15b1d",
       "reason": "The one-page poster on bank funding plans that the README links to"
     },
     "docs/assets/funding-plan-at-a-glance.png": {
-      "sha256": "c5db5293058f3615d48d409a4d14bcc4976ebbe3705ceeca685ac08381def651",
+      "sha256": "9944affff90d462fba87824d3687b497ca707e80b51052d270ee87a2465a48e9",
       "reason": "The preview of the poster shown in the README, exported from docs/assets/funding-plan-at-a-glance.pdf"
     },
     "docs/assets/social-preview.png": {
