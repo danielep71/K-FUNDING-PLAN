@@ -118,6 +118,7 @@ OPTIONAL_ROW_KEYS = frozenset({"heading", "terms", "assumption", "reason", "unit
 CODE = re.compile(r"[0-9]{3,4}")
 TEMPLATE_TITLE = re.compile(r"P ([0-9]{2}\.[0-9]{2})\b")
 SHEET_XML = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+SHEET_LINK = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 
 
 @dataclass
@@ -364,6 +365,16 @@ def cell_texts(archive: zipfile.ZipFile, sheet: str, shared: Sequence[str]) -> l
     return rows
 
 
+def sheet_files(archive: zipfile.ZipFile) -> list[str]:
+    """The sheet files in the order of the workbook, which their names do not give."""
+    targets = {link.get("Id"): link.get("Target", "") for link in
+               ElementTree.fromstring(archive.read("xl/_rels/workbook.xml.rels"))}
+    sheets = ElementTree.fromstring(archive.read("xl/workbook.xml")).iter(f"{SHEET_XML}sheet")
+    found = [targets[sheet.get(SHEET_LINK)] for sheet in sheets]
+    # A target is relative to xl/, unless it starts with a slash.
+    return [target[1:] if target.startswith("/") else f"xl/{target}" for target in found]
+
+
 def annex_templates(path: Path) -> dict[str, tuple[list[str], list[tuple[str, str, str]]]]:
     """Each template of the official file: column codes, and rows as code, heading, label."""
     found: dict[str, tuple[list[str], list[tuple[str, str, str]]]] = {}
@@ -372,7 +383,7 @@ def annex_templates(path: Path) -> dict[str, tuple[list[str], list[tuple[str, st
         shared = ["".join(part.text or "" for part in item.iter(f"{SHEET_XML}t"))
                   for item in ElementTree.fromstring(archive.read("xl/sharedStrings.xml"))] \
             if "xl/sharedStrings.xml" in names else []
-        for sheet in sorted(n for n in names if re.fullmatch(r"xl/worksheets/\w+\.xml", n)):
+        for sheet in sheet_files(archive):
             columns: list[str] = []
             rows: list[tuple[str, str, str]] = []
             heading = ""
