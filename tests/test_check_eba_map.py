@@ -213,9 +213,21 @@ def workbook(data: dict[str, Any]) -> bytes:
         return f'<c r="{column}{number}" t="s"><v>{len(shared) - 1}</v></c>'
 
     space = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    office = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    package = "http://schemas.openxmlformats.org/package/2006/relationships"
+    count = len(data["templates"])
+    # The relationship ids run backwards, so only the workbook gives the order.
+    sheets = "".join(f'<sheet name="S{n}" sheetId="{n}" r:id="rId{count - n}"/>'
+                     for n in range(1, count + 1))
+    targets = "".join(f'<Relationship Id="rId{count - n}" Type="{office}/worksheet" '
+                      f'Target="worksheets/sheet{n}.xml"/>' for n in range(1, count + 1))
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:
-        for position, entry in enumerate(data["templates"]):
+        archive.writestr("xl/workbook.xml", f'<workbook {space} xmlns:r="{office}">'
+                         f"<sheets>{sheets}</sheets></workbook>")
+        archive.writestr("xl/_rels/workbook.xml.rels",
+                         f'<Relationships xmlns="{package}">{targets}</Relationships>')
+        for position, entry in enumerate(data["templates"], start=1):
             lines = [cell("B", 1, f"P {entry['code'][1:]} - {entry['title']}"),
                      "".join(cell("DEFGH"[i], 2, code) for i, code in enumerate(entry["columns"]))]
             heading = None
@@ -227,7 +239,7 @@ def workbook(data: dict[str, Any]) -> bytes:
                 lines.append(cell("B", number, item["row"])
                              + cell("C", number, item["label"].replace(" ", "  \n", 1)))
             rows = "".join(f"<row>{line}</row>" for line in lines)
-            archive.writestr(f"xl/worksheets/sheet{position:02}.xml",
+            archive.writestr(f"xl/worksheets/sheet{position}.xml",
                              f"<worksheet {space}><sheetData>{rows}</sheetData></worksheet>")
         archive.writestr("xl/sharedStrings.xml", f"<sst {space}>" + "".join(
             f"<si><t>{escape(text)}</t></si>" for text in shared) + "</sst>")
@@ -247,6 +259,15 @@ class AnnexTest(unittest.TestCase):
 
     def test_the_same_content_passes(self) -> None:
         self.assertEqual(self.compare(), [])
+
+    def test_the_sheets_are_read_in_workbook_order(self) -> None:
+        """Excel does not pad the numbers of the sheet files: sheet10 is not before sheet2."""
+        self.assertGreater(len(current()["templates"]), 9)
+        with tempfile.TemporaryDirectory(prefix="eba-map-") as directory:
+            path = Path(directory) / "annex.xlsx"
+            path.write_bytes(workbook(current()))
+            self.assertEqual(list(check_eba_map.annex_templates(path)),
+                             [entry["code"] for entry in current()["templates"]])
 
     def test_a_different_file_or_content_fails(self) -> None:
         cases: tuple[tuple[Edit, str], ...] = (
