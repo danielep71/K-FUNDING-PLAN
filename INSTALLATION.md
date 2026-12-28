@@ -40,9 +40,7 @@ Record each host on which a commit has been compiled and run:
 
 | Tested environment | Commit | Evidence |
 | --- | --- | --- |
-
-The table is empty because no commit of this repository has been run in Excel
-yet.
+| Microsoft 365 Excel 16.0 build 20625, 64-bit; Windows 11 Enterprise 25H2, build 26200.10251 | `1e8d8c9` | [Run of 2026-12-28](https://github.com/danielep71/K-FUNDING-PLAN/issues/65#issuecomment-8156766661): the test harness and its example suite, `excel-run: PASS`, `Binding: VERIFIED` |
 
 ## 🔖 Start from an exact revision
 

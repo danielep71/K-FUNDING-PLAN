@@ -127,7 +127,7 @@ a first agreed base. It holds no workbook and no calculation code.
   ([#5](https://github.com/danielep71/K-FUNDING-PLAN/issues/5)).
 - The guides state the supported host, Microsoft 365 Excel desktop on Windows,
   64-bit, and that no macro starts a program, creates a shell object or calls a
-  Windows API. No commit has been run in Excel yet
+  Windows API
   ([#8](https://github.com/danielep71/K-FUNDING-PLAN/issues/8)).
 - The methodology guides list each entry that only shows a format, with the
   issue that replaces it, and no longer present an example as a supported
@@ -161,6 +161,13 @@ a first agreed base. It holds no workbook and no calculation code.
   No workflow here used the inputs that it concerns
   ([#63](https://github.com/danielep71/K-FUNDING-PLAN/issues/63)).
 
+### Validation
+
+- The test harness and its example suite ran in Excel on the supported host on
+  2026-12-28, at commit `1e8d8c9`: `excel-run: PASS`, `Binding: VERIFIED`. The
+  relation tests were imported but not run
+  ([report](https://github.com/danielep71/K-FUNDING-PLAN/issues/65#issuecomment-8156766661)).
+
 ### Known limitations
 
 - No code calculates a funding plan: the balance projection and the EBA map are
@@ -170,8 +177,8 @@ a first agreed base. It holds no workbook and no calculation code.
   and the example suite only show a format. The
   [methodology index](docs/methodology/README.md#filling-in-the-guides) names
   the issue that replaces each one.
-- No commit has been run in Excel. The VBA in the repository is the test
-  harness and its examples.
+- The VBA in the repository is the test harness and its examples: no
+  calculation of a funding plan has been run in Excel.
 - The effect of the Scorecard change shows only after its first run on `main`.
 
 [Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/compare/v0.1.0...HEAD
