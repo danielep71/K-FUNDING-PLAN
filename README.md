@@ -27,6 +27,8 @@
 
 [What it is](#-what-this-project-is)
 &nbsp;·&nbsp;
+[Funding plans at a glance](#-funding-plans-at-a-glance)
+&nbsp;·&nbsp;
 [What is here today](#-what-is-here-today)
 &nbsp;·&nbsp;
 [Find your way](#-find-your-way)
@@ -66,6 +68,18 @@ evidence that a check binds to one commit.
 Limits, weights and shocks that do not cite a registered regulatory source are
 management choices, not regulatory coefficients. The model is not a regulatory
 reporting tool.
+
+## 🧭 Funding plans at a glance
+
+[![Funding plan at a glance: a one-page poster on how an EU bank plans its funding over three years, with the rules, the EBA templates, the steps, the constraints, the funding sources and a worked example](docs/assets/funding-plan-at-a-glance.png)](docs/assets/funding-plan-at-a-glance.pdf)
+
+The poster explains the context of the project: who asks a bank for a funding
+plan, what the plan holds and which limits it must meet. Open the
+[PDF](docs/assets/funding-plan-at-a-glance.pdf) to read it at full size.
+
+It shows the state of 28 December 2026 and is not a source of the model: the
+rules of the calculation cite the [registered sources](docs/methodology/SOURCES.md)
+only. Its worked example is illustrative.
 
 ## 🎯 What is here today
 
