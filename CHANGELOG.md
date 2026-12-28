@@ -3,7 +3,7 @@
 Notable changes to this repository, from a user's point of view. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). It is
-neither a commit log nor release evidence. **No version has been released.**
+neither a commit log nor release evidence.
 
 ## 🧭 Maintenance policy
 
@@ -63,6 +63,11 @@ Use only the categories an entry needs.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
+The repository is configured for the funding plan project, and its method has
+a first agreed base. It holds no workbook and no calculation code.
+
 ### Added
 
 - The repository settings baseline is applied and recorded in
@@ -70,9 +75,12 @@ Use only the categories an entry needs.
   accepts changes only through a pull request merged with a merge commit,
   `release/**` only through a pull request squashed or merged, and both require
   **Repository integrity**; release branches and `v*` tags cannot be deleted or
-  rewritten; Dependabot alerts and security updates are on
+  rewritten; Dependabot alerts and security updates are on. Since the
+  repository is public, private vulnerability reporting, secret scanning and
+  push protection are on too
   ([#3](https://github.com/danielep71/K-FUNDING-PLAN/issues/3),
-  [#24](https://github.com/danielep71/K-FUNDING-PLAN/pull/24)).
+  [#24](https://github.com/danielep71/K-FUNDING-PLAN/pull/24),
+  [#64](https://github.com/danielep71/K-FUNDING-PLAN/issues/64)).
 - The method decisions of the funding plan model: the LCR before and after the
   emergency actions, the maturity of those actions and its effect on the 30-day
   outflows, the same rule for the existing repo and interbank stock, the return
@@ -119,7 +127,7 @@ Use only the categories an entry needs.
   ([#5](https://github.com/danielep71/K-FUNDING-PLAN/issues/5)).
 - The guides state the supported host, Microsoft 365 Excel desktop on Windows,
   64-bit, and that no macro starts a program, creates a shell object or calls a
-  Windows API. No commit has been run in Excel yet
+  Windows API
   ([#8](https://github.com/danielep71/K-FUNDING-PLAN/issues/8)).
 - The methodology guides list each entry that only shows a format, with the
   issue that replaces it, and no longer present an example as a supported
@@ -146,4 +154,32 @@ Use only the categories an entry needs.
   configuration. The security policy links the private reporting form
   ([#55](https://github.com/danielep71/K-FUNDING-PLAN/issues/55)).
 
-[Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/commits/main
+### Security
+
+- The CodeQL Action is pinned to v4.39.7, which fixes the advisory
+  [GHSA-r4rr-x8p7-qv2x](https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x).
+  No workflow here used the inputs that it concerns
+  ([#63](https://github.com/danielep71/K-FUNDING-PLAN/issues/63)).
+
+### Validation
+
+- The test harness and its example suite ran in Excel on the supported host on
+  2026-12-28, at commit `1e8d8c9`: `excel-run: PASS`, `Binding: VERIFIED`. The
+  relation tests were imported but not run
+  ([report](https://github.com/danielep71/K-FUNDING-PLAN/issues/65#issuecomment-8156766661)).
+
+### Known limitations
+
+- No code calculates a funding plan: the balance projection and the EBA map are
+  documents, and the calculation contracts of the core engine are still to be
+  written ([#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13)).
+- The entries marked *Illustrative* in the methodology guides, the test cases
+  and the example suite only show a format. The
+  [methodology index](docs/methodology/README.md#filling-in-the-guides) names
+  the issue that replaces each one.
+- The VBA in the repository is the test harness and its examples: no
+  calculation of a funding plan has been run in Excel.
+- The effect of the Scorecard change shows only after its first run on `main`.
+
+[Unreleased]: https://github.com/danielep71/K-FUNDING-PLAN/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/danielep71/K-FUNDING-PLAN/releases/tag/v0.1.0

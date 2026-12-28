@@ -1,9 +1,9 @@
 # Repository settings evidence
 
-- Checked: **2026-12-23T09:26:28Z** with `tools/setup_repository.py` (check)
-- Destination: `danielep71/K-FUNDING-PLAN`; visibility: private (configured: any); default branch: `main`
+- Checked: **2026-12-28T16:18:38Z** with `tools/setup_repository.py` (check)
+- Destination: `danielep71/K-FUNDING-PLAN`; visibility: public (configured: any); default branch: `main`
 - Result: **VERIFIED**
-- Plan SHA-256: `26a689684b0767d82776c79577259b2d40b6f2639e547895f2f45e19c6b21f0b`
+- Plan SHA-256: `f55d8bda1f800d539f29cb4b612be58bf440c5b22d378aa7d6e741c07e036032`
 
 ## General settings
 
@@ -26,11 +26,11 @@
 
 | Feature | Configured | Observed |
 | --- | --- | --- |
-| `private_vulnerability_reporting` | on | not applied (public repositories only) |
+| `private_vulnerability_reporting` | on | on |
 | `vulnerability_alerts` | on | on |
 | `automated_security_fixes` | on | on |
-| `secret_scanning` | on | not applied (public repositories only) |
-| `secret_scanning_push_protection` | on | not applied (public repositories only) |
+| `secret_scanning` | on | on |
+| `secret_scanning_push_protection` | on | on |
 
 ## Actions settings
 
@@ -39,7 +39,7 @@
 | `sha_pinning_required` | on | on |
 | `default_workflow_permissions` | read | read |
 | `can_approve_pull_request_reviews` | off | off |
-| `fork_pr_approval_policy` | all_external_contributors | not applied (public repositories only) |
+| `fork_pr_approval_policy` | all_external_contributors | all_external_contributors |
 | `retention_days` | 90 | 90 |
 
 ## Managed rulesets
