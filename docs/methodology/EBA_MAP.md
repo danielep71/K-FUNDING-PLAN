@@ -5,8 +5,8 @@ the model, and which rows the model does not cover. The import of the
 official plan ([#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45))
 and the annual tables by scenario
 ([#46](https://github.com/danielep71/K-FUNDING-PLAN/issues/46)) will read it,
-and the [data contract](DATA_CONTRACT.md) cites its codes. Nothing reads
-it yet.
+and the [data contract](DATA_CONTRACT.md) cites its codes. No
+calculation reads it yet.
 
 The templates are Annex II of EBA/GL/2019/05
 ([`SRC-05`](SOURCES.md#register)), and the instructions are its Annex I
