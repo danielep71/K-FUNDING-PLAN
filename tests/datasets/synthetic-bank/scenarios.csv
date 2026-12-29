@@ -1,0 +1,6 @@
+scenario_id,acute_months,extra_haircut,rate_shock,downgrade_notches,margin_per_notch,deposit_premium,repo_spread,extra_daily_absorption,actions_enabled,delayed_intraday_receipts,blocked_currency_receipts,conversion_haircut
+Base,1,0,0,0,0,0,0,0,false,0,0,0
+Idiosincratico,3,0.02,25,2,6000000,30,25,3000000,true,0.2,0.1,0.01
+Sistemico,6,0.06,150,1,6000000,40,60,4000000,true,0.15,0.25,0.03
+Combinato,9,0.08,200,3,8000000,70,90,7000000,true,0.35,0.4,0.05
+Personalizzato,4,0.05,100,1,6000000,35,50,3500000,true,0.2,0.2,0.02

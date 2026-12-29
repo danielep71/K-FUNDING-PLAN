@@ -546,7 +546,8 @@ def contract_dataset(dataset: str, source: str, fields: list[dict[str, Any]],
             "provider": "A system", "frequency": "Daily", "granularity": "One row per record",
             "source": source, "encoding": encoding, "delimiter": delimiter,
             "decimal_separator": "." if delimiter else None,
-            "fields": [{"unit": None, "required": True, "allowed": None, "notes": "", **item}
+            "fields": [{"unit": None, "required": True, "allowed": None, "eba": None,
+                        "origin": "bank", "aggregation": "fixed", "notes": "", **item}
                        for item in fields]}
 
 

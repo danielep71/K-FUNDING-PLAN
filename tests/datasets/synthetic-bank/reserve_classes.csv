@@ -1,0 +1,6 @@
+asset_class,opening_carrying_amount,days_to_cash,buffer_haircut,stable_funding_factor
+LEVEL 1,1000000000,2,0,0.05
+LEVEL 1 COVERED BONDS,200000000,5,0.07,0.07
+LEVEL 2A,150000000,7,0.15,0.15
+LEVEL 2B,50000000,15,0.5,0.5
+NOT HQLA,100000000,45,1,0.5

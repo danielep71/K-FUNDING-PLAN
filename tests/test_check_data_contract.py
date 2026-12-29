@@ -27,7 +27,8 @@ import check_data_contract  # noqa: E402
 def field(name: str, kind: str, required: bool = False, unit: object = None,
           allowed: object = None) -> dict[str, Any]:
     return {"name": name, "type": kind, "unit": unit, "required": required,
-            "allowed": allowed, "notes": ""}
+            "allowed": allowed, "eba": None, "origin": "bank", "aggregation": "fixed",
+            "notes": ""}
 
 
 DATASET: dict[str, Any] = {
@@ -48,6 +49,34 @@ DATASET: dict[str, Any] = {
 }
 CONTRACT: dict[str, Any] = {"schema_version": 1, "kind": "data-contract",
                             "datasets": [DATASET]}
+# A set of two datasets that holds a rule of each kind.
+GROUPS: dict[str, Any] = {**DATASET, "id": "DS-03", "description": "Groups",
+                          "source": "groups.csv", "fields": [
+    field("group", "text", required=True, allowed={"list": "groups"}),
+    field("year", "integer", required=True, allowed={"min": 1, "max": 2}),
+    field("enabled", "boolean", required=True),
+    field("ceiling", "decimal"), field("floor", "decimal"),
+    field("call", "date"), field("maturity", "date"),
+    field("share", "decimal", required=True)],
+    "rules": [
+        {"kind": "complete", "fields": ["group", "year"]},
+        {"kind": "required_when", "fields": ["ceiling"],
+         "when": [{"field": "enabled", "values": ["true"]}, {"field": "year", "min": 2}]},
+        {"kind": "applies", "fields": ["maturity"], "when": {"field": "group", "list": "dated"}},
+        {"kind": "order", "low": "floor", "high": "ceiling", "strict": False},
+        {"kind": "order", "low": "call", "high": "maturity", "strict": True},
+        {"kind": "sum", "field": "share", "by": ["group"], "total": 1}]}
+MEMBERS: dict[str, Any] = {**DATASET, "id": "DS-04", "description": "Members",
+                           "source": "members.csv", "fields": [
+    field("member_id", "text", required=True), field("group", "text", required=True)],
+    "rules": [{"kind": "unique", "fields": ["member_id"]},
+              {"kind": "reference", "field": "group", "dataset": "DS-03", "to": "group"}]}
+RULED: dict[str, Any] = {**CONTRACT, "lists": {"groups": ["A", "B"], "dated": ["B"]},
+                         "datasets": [GROUPS, MEMBERS]}
+GROUPS_HEADER = "group,year,enabled,ceiling,floor,call,maturity,share\n"
+GROUPS_ROWS = ("A,1,false,,,,,0.25\n", "A,2,true,5,5,,,0.75\n",
+               "B,1,true,,,2028-01-01,2028-01-02,0.4\n", "B,2,false,,,,2030-01-01,0.6\n")
+MEMBERS_FILE = "member_id,group\nM1,A\nM2,B\n"
 HEADER = "position_id,side,currency,notional\n"
 
 
@@ -58,9 +87,10 @@ def one(column: str, value: str) -> str:
 Edit = Callable[[dict[str, Any]], None]
 
 
-def parsed(edit: Edit | None = None) -> tuple[list[check_data_contract.Dataset], list[str]]:
-    """Parse the synthetic contract after edit(contract), through its JSON text."""
-    contract = copy.deepcopy(CONTRACT)
+def parsed(edit: Edit | None = None, base: dict[str, Any] = CONTRACT
+           ) -> tuple[list[check_data_contract.Dataset], list[str]]:
+    """Parse a synthetic contract after edit(contract), through its JSON text."""
+    contract = copy.deepcopy(base)
     if edit is not None:
         edit(contract)
     return check_data_contract.parse(check_data_contract.strict_json(json.dumps(contract)))
@@ -158,6 +188,9 @@ class InvalidFileTest(unittest.TestCase):
 
     def test_every_code_is_pinned_and_documented(self) -> None:
         pinned = {code for _, _, expected in self.PINNED for code, _ in expected}
+        pinned |= {code for *_, expected in SetTest.PINNED for _, code, _ in expected}
+        # The set reports DC-FILE for a file, not for a change of its text.
+        pinned.add("DC-FILE")
         self.assertEqual(pinned, set(check_data_contract.CODES))
 
     def test_a_finding_names_its_line_code_and_value(self) -> None:
@@ -169,6 +202,114 @@ class InvalidFileTest(unittest.TestCase):
     def test_a_row_reports_each_cell(self) -> None:
         self.assertEqual(codes(HEADER + "P1,HOLD,eur,-1\n"),
                          [("DC-VALUE", 2), ("DC-TYPE", 2), ("DC-RANGE", 2)])
+
+
+class SetTest(unittest.TestCase):
+    """The rules of a dataset, and the files of a complete set."""
+
+    GOOD = {"groups.csv": GROUPS_HEADER + "".join(GROUPS_ROWS), "members.csv": MEMBERS_FILE}
+    # The text of a file that changes, what replaces it, and each finding with its file and line.
+    PINNED: list[tuple[str, str, str, str, list[tuple[str, str, int | None]]]] = [
+        ("repeated key", "members.csv", "M2,B", "M1,B",
+         [("members.csv", "DC-DUPLICATE-KEY", 3)]),
+        ("repeated integer key, written in another way", "groups.csv", "A,2,", "A,01,",
+         [("groups.csv", "DC-DUPLICATE-KEY", 3), ("groups.csv", "DC-INCOMPLETE", None)]),
+        ("row missing", "groups.csv", GROUPS_ROWS[3], "",
+         [("groups.csv", "DC-INCOMPLETE", None), ("groups.csv", "DC-SUM", None)]),
+        ("ceiling missing where the group is enabled", "groups.csv", "true,5,5", "true,,5",
+         [("groups.csv", "DC-REQUIRED", 3)]),
+        ("ceiling of zero", "groups.csv", "true,5,5", "true,0,0", []),
+        ("maturity missing where it applies", "groups.csv", "2030-01-01", "",
+         [("groups.csv", "DC-REQUIRED", 5)]),
+        ("maturity where it has no meaning", "groups.csv", "5,5,,,", "5,5,,2030-01-01,",
+         [("groups.csv", "DC-NOT-APPLICABLE", 3)]),
+        ("number above its ceiling", "groups.csv", "true,5,5", "true,5,6",
+         [("groups.csv", "DC-ORDER", 3)]),
+        ("date equal to the next one", "groups.csv", "2028-01-02", "2028-01-01",
+         [("groups.csv", "DC-ORDER", 4)]),
+        ("shares above one", "groups.csv", "0.75", "0.76", [("groups.csv", "DC-SUM", None)]),
+        ("unknown group", "members.csv", "M2,B", "M2,C",
+         [("members.csv", "DC-REFERENCE", 3)]),
+        # A broken layout is reported alone: its rows cannot be compared.
+        ("column missing", "groups.csv", ",share", ",part",
+         [("groups.csv", "DC-UNKNOWN-COLUMN", 1), ("groups.csv", "DC-MISSING-COLUMN", 1)]),
+    ]
+
+    def findings(self, files: dict[str, str]) -> list[tuple[str, str, int | None]]:
+        datasets, problems = parsed(base=RULED)
+        self.assertEqual(problems, [])
+        return [(name, finding.code, finding.line) for name, finding in
+                check_data_contract.validate_set(
+                    {name: text.encode() for name, text in files.items()}, datasets)]
+
+    def test_the_valid_set_has_no_finding(self) -> None:
+        self.assertEqual(self.findings(self.GOOD), [])
+
+    def test_pinned_codes(self) -> None:
+        for name, file, old, new, expected in self.PINNED:
+            with self.subTest(name=name):
+                self.assertEqual(self.GOOD[file].count(old), 1)
+                changed = {**self.GOOD, file: self.GOOD[file].replace(old, new)}
+                self.assertEqual(self.findings(changed), expected)
+
+    def test_a_missing_and_an_unknown_file(self) -> None:
+        self.assertEqual(self.findings({"groups.csv": self.GOOD["groups.csv"], "x.csv": ""}),
+                         [("x.csv", "DC-FILE", None), ("members.csv", "DC-FILE", None)])
+
+    def test_missing_data_and_wrong_data_have_their_outcome(self) -> None:
+        missing = {code for code in check_data_contract.CODES
+                   if check_data_contract.outcome(code) == "INCOMPLETE DATA"}
+        self.assertEqual(missing, {"DC-FILE", "DC-HEADER", "DC-MISSING-COLUMN", "DC-REQUIRED",
+                                   "DC-CURRENCY", "DC-INCOMPLETE"})
+        self.assertEqual(check_data_contract.outcome("DC-RANGE"), "INVALID INPUT")
+
+    def test_rules_of_the_contract(self) -> None:
+        def rule(index: int, dataset: int = 0, **changes: object) -> Edit:
+            return lambda c: c["datasets"][dataset]["rules"][index].update(changes)
+
+        def when(**changes: object) -> Edit:
+            return rule(2, when={"field": "group", **changes})
+        cases: list[tuple[Edit, str]] = [
+            (rule(0, kind="key"), "kind is not one of unique, complete"),
+            (rule(0, other=1), "unknown other"),
+            (rule(0, fields=["colour"]), "names a field that the dataset does not have"),
+            (rule(0, fields=[]), "names a field that the dataset does not have"),
+            (rule(0, fields=["group", "enabled"]), "complete needs fields with allowed values"),
+            (rule(1, fields=["share"]), "needs fields that are not required in every row"),
+            (rule(3, low="call"), "order needs two dates or two numbers"),
+            (rule(3, strict="yes"), "strict is not true or false"),
+            (rule(5, field="year"), "sum needs a decimal field"),
+            (rule(5, by=["colour"]), "names a field that the dataset does not have"),
+            (when(values=["C"]), "when has values that group does not allow"),
+            (when(list="unknown"), "when is not a field of the dataset with values"),
+            (when(min=1), "when has a min, which needs an integer field"),
+            (rule(0, dataset=1, fields=["group", "colour"]), "names a field"),
+            (rule(1, dataset=1, to="ceiling"), "refers to DS-03.ceiling, which is not a required"),
+            (lambda c: c["datasets"][1]["rules"][1].update(dataset="DS-09"),
+             "refers to DS-09.group"),
+            (lambda c: c["datasets"][0].update(rules={}), "rules is not a list"),
+            (lambda c: c.update(lists=[]), "lists is not an object"),
+            (lambda c: c["lists"].update(dated=["B", "B"]), "lists: 'dated' is not"),
+        ]
+        for edit, text in cases:
+            with self.subTest(text=text):
+                datasets, problems = parsed(edit, RULED)
+                self.assertEqual(datasets, [])
+                self.assertTrue(any(text in problem for problem in problems), problems)
+
+    def test_how_each_rule_reads(self) -> None:
+        datasets, _ = parsed(base=RULED)
+        self.assertEqual([check_data_contract.rule_text(rule) for dataset in datasets
+                          for rule in dataset.rules], [
+            "One row for each `group` and `year`, and none missing.",
+            "`ceiling`: required when `enabled` is `true` and `year` is 2 or more.",
+            "`maturity`: required when `group` is in the list `dated`, and empty in every other "
+            "row.",
+            "`floor` is not above `ceiling`, when both are given.",
+            "`call` is below `maturity`, when both are given.",
+            "`share` adds up to 1 for each `group`.",
+            "No two rows have the same `member_id`.",
+            "`group` is one of `DS-03.group`."])
 
 
 class ContractTest(unittest.TestCase):
@@ -244,10 +385,22 @@ class ContractTest(unittest.TestCase):
             (fd(1, name="position_id"), "field position_id appears twice"),
             (lambda c: c["datasets"][0]["fields"].append("x"), "is not an object"),
             (lambda c: c["datasets"][0]["fields"][0].pop("notes"), "missing notes"),
+            (lambda c: c["datasets"][0]["fields"][0].pop("origin"), "missing origin"),
+            (fd(0, origin="guess"), "origin is not one of"),
+            (fd(0, aggregation="mean"), "aggregation is not one of"),
+            (fd(0, eba=["P01.01"]), "eba is not null, 'item' or a list of codes"),
         ]
         for edit, text in cases:
             with self.subTest(text=text):
                 self.assertProblem(edit, text)
+
+    def test_an_illustrative_dataset_needs_no_eba_row_origin_or_aggregation(self) -> None:
+        def bare(contract: dict[str, Any]) -> None:
+            contract["datasets"][0]["illustrative"] = True
+            for item in contract["datasets"][0]["fields"]:
+                for key in ("eba", "origin", "aggregation"):
+                    del item[key]
+        self.assertEqual(parsed(bare)[1], [])
 
     def test_strict_json(self) -> None:
         for raw in ('{"a": 1, "a": 2}', '{"a": NaN}', '{"a": -Infinity}'):
@@ -267,6 +420,28 @@ class ContractTest(unittest.TestCase):
             self.assertEqual(check_data_contract.load(root)[1],
                              ["docs/methodology/data-contract.json: envelope does not match: "
                               "schema_version 1, kind 'data-contract'"])
+
+
+    def test_an_eba_row_must_be_one_that_the_map_covers(self) -> None:
+        contract = copy.deepcopy(CONTRACT)
+        contract["datasets"][0]["fields"][3]["eba"] = ["P01.01 010", "P01.01 020", "P01.01 030"]
+        eba_map = {"templates": [{"code": "P01.01", "rows": [
+            {"row": "010", "coverage": "direct"}, {"row": "020", "coverage": "not_covered"}]}]}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / check_data_contract.CONTRACT
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(contract), encoding="utf-8")
+            datasets, problems = check_data_contract.load(root)
+            self.assertEqual(problems, [])
+            self.assertIn("eba-map.json: cannot be read",
+                          check_data_contract.eba_problems(root, datasets)[0])
+            (root / check_data_contract.EBA_MAP).write_text(json.dumps(eba_map), encoding="utf-8")
+            self.assertEqual(check_data_contract.eba_problems(root, datasets), [
+                f"docs/methodology/data-contract.json: DS-02.notional: {code} is not a row that "
+                "the EBA map covers" for code in ("P01.01 020", "P01.01 030")])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(check_data_contract.main(["--root", directory]), 1)
 
 
 class RepositoryTest(unittest.TestCase):
@@ -310,6 +485,23 @@ class MainTest(unittest.TestCase):
         code, printed = self.run_main("--dataset", "DS-09", files={"good.csv": good})
         self.assertEqual(code, 1)
         self.assertIn("DS-09: is not a delimited-file dataset", printed)
+
+    def test_a_folder(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, \
+                contextlib.redirect_stdout(io.StringIO()) as printed:
+            root = Path(directory)
+            path = root / check_data_contract.CONTRACT
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(CONTRACT), encoding="utf-8")
+            (root / "bank").mkdir()
+            arguments = ["--root", directory, "--folder", str(root / "bank")]
+            self.assertEqual(check_data_contract.main(arguments), 1)
+            (root / "bank/positions.csv").write_text(HEADER, encoding="utf-8")
+            self.assertEqual(check_data_contract.main(arguments), 0)
+        self.assertIn("positions.csv: DC-FILE: the file of DS-02 is missing", printed.getvalue())
+        self.assertIn("PASS (1 dataset(s), 1 file(s) validated)", printed.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            check_data_contract.main(["--folder", "x", "--dataset", "DS-02", "y.csv"])
 
     def test_dataset_and_files_go_together(self) -> None:
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

@@ -50,10 +50,10 @@ dataset:
 | Dashboard with ten limits, and fourteen further checks | Supported | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | No weighted total score |
 | State of the opinion: draft, complete, or on another scenario | Supported | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | A complete form is neither a signature nor a check of the judgement |
 | Annual tables in the EBA structure by scenario, and differences from S00 | Supported | [#46](https://github.com/danielep71/K-FUNDING-PLAN/issues/46) | Labelled as simulated; a row that is not covered is shown as not available |
-| Opening balances, monthly plan, maturities and renewal rates | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | A missing value is reported and never read as zero |
-| Stress factors, coefficients, outflow rates, limits and warnings | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Management choices to calibrate, not regulatory coefficients, except a rate that cites a registered source |
-| Issuance capacity, market size and bank's market share | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Demand does not react to the price |
-| Amount, start, maturity, renewal and cost of each action | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | The access to each line needs evidence outside the workbook |
+| Opening balances, monthly plan, maturities and renewal rates | Entered by the user | `DS-02` to `DS-10`, `DS-13` | A missing value is reported and never read as zero |
+| Stress factors, coefficients, outflow rates, limits and warnings | Entered by the user | `DS-02`, `DS-03`, `DS-06`, `DS-14` to `DS-16`, `DS-18` | Management choices to calibrate, not regulatory coefficients, except a rate that cites a registered source |
+| Issuance capacity, market size and bank's market share | Entered by the user | `DS-11`, `DS-12` | Demand does not react to the price |
+| Amount, start, maturity, renewal and cost of each action | Entered by the user | `DS-17` | The access to each line needs evidence outside the workbook |
 | Judgements, reasons and conditions of the opinion | Entered by the user | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | No macro fills them in |
 | Regulatory reporting, and import or export in the supervisory format | Not supported | — | The EBA tables are for analysis only |
 | Regulatory calculation of LCR, NSFR, own funds and MREL | Not supported | — | Eligibility, caps and filters stay in the bank's official systems |
@@ -86,7 +86,7 @@ stays until the issue that replaces it:
 | Illustrative entry | Where | Replaced in |
 | --- | --- | --- |
 | Source `SRC-01`, which `CALC-01` cites | [Sources](SOURCES.md#register) | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
-| Dataset `DS-01`, its fields and validation rule `DV-01` | [Data contract](DATA_CONTRACT.md) and `data-contract.json` | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) |
+| Dataset `DS-01`, its fields and validation rule `DV-01` | [Data contract](DATA_CONTRACT.md) and `data-contract.json` | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
 | Calculation `CALC-01`, with its validation matrix and traceability rows | [Calculation contracts](CALCULATION_CONTRACTS.md#contract-template), [validation plan](VALIDATION_PLAN.md#validation-matrix) | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
 | Cases `illustrative-format-example` and `illustrative-file-import-example`, with their derivation scripts | [Test cases](TEST_CASES.md) | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
 | Accuracy contract `ACC-01` and invariant `INV-01` | `tests/accuracy/contracts.json` | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |

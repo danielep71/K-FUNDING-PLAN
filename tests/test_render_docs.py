@@ -193,10 +193,11 @@ class DataContractTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return render_docs.run(self.root, write)
 
-    def test_the_guide_has_the_three_blocks(self) -> None:
+    def test_the_guide_has_its_blocks(self) -> None:
         self.assertEqual(sorted(render_docs.BLOCKS), ["data-contract-codes",
                                                       "data-contract-datasets",
-                                                      "data-contract-fields"])
+                                                      "data-contract-fields",
+                                                      "data-contract-lists"])
         self.assertEqual(self.problems(), [])
 
     def test_a_changed_contract_makes_the_tables_stale(self) -> None:
@@ -227,18 +228,25 @@ class DataContractTest(unittest.TestCase):
         # The codes come from the validator, not the contract, and still render.
         self.assertEqual(sorted(self.problems()), [
             f"{self.GUIDE}: block data-contract-datasets cannot be rendered: {reason}",
-            f"{self.GUIDE}: block data-contract-fields cannot be rendered: {reason}"])
+            f"{self.GUIDE}: block data-contract-fields cannot be rendered: {reason}",
+            f"{self.GUIDE}: block data-contract-lists cannot be rendered: {reason}"])
 
     def test_how_each_kind_of_dataset_and_field_is_shown(self) -> None:
+        meta = {"eba": None, "origin": "bank", "aggregation": "fixed"}
         base = {"illustrative": False, "description": "D", "provider": "P",
                 "frequency": "F", "granularity": "G", "fields": [
                     {"name": "kind", "type": "text", "unit": None, "required": True,
-                     "allowed": {"values": ["A", "B"]}, "notes": "Two kinds"},
+                     "allowed": {"values": ["A", "B"]}, "notes": "Two kinds", **meta},
                     {"name": "weight", "type": "decimal", "unit": "Decimal fraction",
-                     "required": False, "allowed": {"min": 0, "max": 1}, "notes": ""},
+                     "required": False, "allowed": {"min": 0, "max": 1}, "notes": "",
+                     "eba": ["P01.01 010", "P01.01 020"], "origin": "estimated",
+                     "aggregation": "year_end"},
                     {"name": "cap", "type": "integer", "unit": None, "required": False,
-                     "allowed": {"max": 9}, "notes": ""}]}
-        self.edit_contract(lambda contract: contract.update(datasets=[
+                     "allowed": {"max": 9}, "notes": "", **meta, "eba": "item"},
+                    {"name": "item", "type": "text", "unit": None, "required": True,
+                     "allowed": {"list": "items"}, "notes": "", **meta}],
+                "rules": [{"kind": "unique", "fields": ["kind"]}]}
+        self.edit_contract(lambda contract: contract.update(lists={"items": ["X", "Y"]}, datasets=[
             {**base, "id": "DS-02", "source": "a.tsv", "encoding": None, "delimiter": "\t",
              "decimal_separator": ","},
             {**base, "id": "DS-03", "source": "b.xlsx", "encoding": None, "delimiter": None,
@@ -252,10 +260,16 @@ class DataContractTest(unittest.TestCase):
                       "tab between cells and `,` as the decimal separator.", fields)
         self.assertIn("Read from `b.xlsx`, which is not delimited text", fields)
         self.assertIn("Read from the sheet `Inputs`.", fields)
-        self.assertIn("| `kind` | Text | — | Yes | `A`, `B` | Two kinds |", fields)
-        self.assertIn("| `weight` | Decimal | Decimal fraction | No | 0 to 1 |  |", fields)
-        self.assertIn("| `cap` | Integer | — | No | ≤ 9 |  |", fields)
+        self.assertIn("| `kind` | Text | — | Yes | `A`, `B` | — | Given by the bank | One value, not by "
+                      "month | Two kinds |", fields)
+        self.assertIn("| `weight` | Decimal | Decimal fraction | No | 0 to 1 | `P01.01 010`, "
+                      "`P01.01 020` | Estimated | Value at year end |  |", fields)
+        self.assertIn("| `cap` | Integer | — | No | ≤ 9 | Row of the item |", fields)
+        self.assertIn("| `item` | Text | — | Yes | List `items` |", fields)
+        self.assertIn("Rules of the dataset:\n\n- No two rows have the same `kind`.", fields)
         self.assertNotIn("Illustrative", fields)
+        self.assertEqual(render_docs.data_contract_lists(self.root),
+                         "| List | Values |\n| --- | --- |\n| `items` | `X`, `Y` |")
 
 
 class TriageRulesTest(unittest.TestCase):

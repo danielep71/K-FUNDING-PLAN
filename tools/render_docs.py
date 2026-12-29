@@ -216,25 +216,42 @@ def read_from(dataset: check_data_contract.Dataset) -> str:
 
 
 def data_contract_fields(root: Path) -> str:
-    """One field table per dataset, under a heading naming the dataset."""
+    """One field table per dataset, under a heading naming the dataset, then its rules."""
     parts = []
     for dataset in contract_datasets(root):
         rows = [f"| {illustrative(dataset)}`{field.name}` | "
                 f"{check_data_contract.TYPE_NAMES[field.type]} | "
                 f"{check_data_contract.unit_text(field)} | {'Yes' if field.required else 'No'} | "
-                f"{check_data_contract.allowed_text(field)} | {field.notes} |"
+                f"{check_data_contract.allowed_text(field)} | {check_data_contract.eba_text(field)} | "
+                f"{check_data_contract.ORIGINS.get(field.origin or '', '—')} | "
+                f"{check_data_contract.AGGREGATIONS.get(field.aggregation or '', '—')} | "
+                f"{field.notes} |"
                 for field in dataset.fields]
         parts += [f"### {illustrative(dataset)}`{dataset.id}` {dataset.description}", "",
                   read_from(dataset), "",
-                  "| Field | Type | Unit or currency | Required | Allowed values or range | Notes |",
-                  "| --- | --- | --- | --- | --- | --- |", *rows, ""]
+                  "| Field | Type | Unit or currency | Required | Allowed values or range | "
+                  "EBA row | Origin | Aggregation | Notes |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- | --- |", *rows, ""]
+        if dataset.rules:
+            parts += ["Rules of the dataset:", "",
+                      *(f"- {check_data_contract.rule_text(rule)}" for rule in dataset.rules), ""]
     return "\n".join(parts[:-1])
 
 
+def data_contract_lists(root: Path) -> str:
+    """The named lists of values that the fields and the rules share."""
+    contract_datasets(root)
+    data = check_data_contract.strict_json(
+        (root / check_data_contract.CONTRACT).read_text(encoding="utf-8"))
+    rows = [f"| `{name}` | {', '.join(f'`{value}`' for value in values)} |"
+            for name, values in data.get("lists", {}).items()]
+    return "\n".join(["| List | Values |", "| --- | --- |", *rows])
+
+
 def data_contract_codes(root: Path) -> str:
-    """The finding codes of the reference validator."""
-    rows = [f"| `{code}` | {meaning} |" for code, meaning in check_data_contract.CODES.items()]
-    return "\n".join(["| Code | Finding |", "| --- | --- |", *rows])
+    """The finding codes of the reference validator, with the outcome in the workbook."""
+    rows = [f"| `{code}` | {meaning} | `{check_data_contract.outcome(code)}` |" for code, meaning in check_data_contract.CODES.items()]
+    return "\n".join(["| Code | Finding | Outcome |", "| --- | --- | --- |", *rows])
 
 
 def eba_map(root: Path) -> check_eba_map.EbaMap:
@@ -406,6 +423,7 @@ BLOCKS: dict[str, Block] = {
     "integrity-checks": Block("CONTRIBUTING.md", integrity_checks),
     "data-contract-datasets": Block(CONTRACT_GUIDE, data_contract_datasets),
     "data-contract-fields": Block(CONTRACT_GUIDE, data_contract_fields),
+    "data-contract-lists": Block(CONTRACT_GUIDE, data_contract_lists),
     "data-contract-codes": Block(CONTRACT_GUIDE, data_contract_codes),
     "eba-map-templates": Block(EBA_GUIDE, eba_map_templates),
     "eba-map-items": Block(EBA_GUIDE, eba_map_items),

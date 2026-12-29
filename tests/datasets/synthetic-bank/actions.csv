@@ -1,0 +1,5 @@
+action,item,enabled,start_month,amount,realisation_rate,maturity_months,renewed,annual_cost,outflow_rate,collateral_source,asset_class,collateral_is_hqla
+ADDITIONAL REPO,repo_funding,true,2,180000000,0.85,12,false,0.029,1,OTHER,,false
+CENTRAL BANK FUNDING,central_bank_repo,true,1,120000000,0.95,12,true,0.0265,0,RESERVE,LEVEL 2A,true
+TERM DEPOSITS,household_deposits,true,3,150000000,0.6,36,false,0.031,0.1,,,
+INSTITUTIONAL LOAN,interbank_funding,false,4,100000000,0.5,12,false,0.034,1,,,
