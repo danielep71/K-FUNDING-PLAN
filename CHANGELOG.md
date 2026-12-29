@@ -70,6 +70,15 @@ Use only the categories an entry needs.
   and a worked example. It gives the context and is not a source of the model
   ([#80](https://github.com/danielep71/K-FUNDING-PLAN/issues/80)).
 
+### Changed
+
+- The EBA map covers ten more rows: the loss allowance of the loans to
+  households and companies, the undrawn credit lines, the deposits with and
+  without a guarantee, and the debt with an original maturity of three years or
+  more. They are memo items, which enter no total. The two rows on
+  non-performing loans stay out, with an updated reason: the map now leaves out
+  145 rows of 292 ([#75](https://github.com/danielep71/K-FUNDING-PLAN/issues/75)).
+
 ## [0.1.0] - 2026-12-28
 
 The repository is configured for the funding plan project, and its method has

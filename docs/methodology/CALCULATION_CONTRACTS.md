@@ -275,8 +275,12 @@ The engine starts with `LIQUIDITY ONLY`. [#51](https://github.com/danielep71/K-F
   the result outside cash in a note, never in a row.
 - Credit stages, interest on impaired loans, and the staging of the loss
   allowance are not projected.
-- Flows inside a month, premiums and discounts at issue, exchange rate changes
-  and the undrawn part of credit lines are not projected.
+- Flows inside a month, premiums and discounts at issue, and exchange rate
+  changes are not projected.
+- The undrawn part of credit lines is off the balance sheet, so it is not here.
+  It is a [memo item](EBA_MAP.md#memo-items), like the guaranteed deposits and
+  the debt by original maturity: the contracts of [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) project them, and they
+  enter no total of this contract.
 
 **Failure behaviour:** `balance_projection_status` holds one of these texts.
 Any text but `COMPLETE` withdraws the outputs of the scenario and names the
@@ -318,3 +322,4 @@ come with [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16), [#51](h
 | 2026-12-24 | Loans have a gross carrying amount and a loss allowance. Charges and reversals are apart, at annual rates on the opening net balance, and write-offs do not touch the result | The EBA templates show loans net of impairment. A year of net reversals must be possible, and a write-off already covered must not count twice | [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) |
 | 2026-12-24 | The cash flow mode decides where the cash of the result goes: `LIQUIDITY ONLY` keeps it in *result outside cash*, `SIMPLIFIED` brings it into cash, `INTEGRATED` projects it by month of payment. The first is transitional. This completes the decision of 2026-12-23 that keeps margin, costs and taxes out of the reserve, which holds for the first mode only | A reconciling line that grows for three years has no economic meaning of its own. The same quantity in cash or in the line shows exactly what the first mode leaves out | [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) |
 | 2026-12-24 | The opening tolerance follows the precision of the bank's figures. The monthly tolerance is 1 euro or its equivalent, and compares each month with the opening. The comparison with an EBA table has a tolerance of its own | A fixed amount rejects correct data in thousands or millions. The precision of the source must not loosen the checks of the engine | [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) |
+| 2026-12-29 | The loss allowance, the undrawn credit lines, the guaranteed deposits and the debt with an original maturity of three years or more are memo items. The drawings of a month never exceed the undrawn lines. Non-performing loans are not projected | They complete ten rows of the EBA templates without changing any total. The LCR needs the undrawn lines and the guaranteed part of the deposits. Non-performing loans need a model of default that the workbook does not have | [#75](https://github.com/danielep71/K-FUNDING-PLAN/issues/75) |
