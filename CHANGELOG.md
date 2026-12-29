@@ -63,6 +63,13 @@ Use only the categories an entry needs.
 
 ## [Unreleased]
 
+### Added
+
+- The README shows *Funding plan at a glance*, a one-page poster on how an EU
+  bank plans its funding: the rules, the EBA templates, the steps, the limits
+  and a worked example. It gives the context and is not a source of the model
+  ([#80](https://github.com/danielep71/K-FUNDING-PLAN/issues/80)).
+
 ## [0.1.0] - 2026-12-28
 
 The repository is configured for the funding plan project, and its method has
