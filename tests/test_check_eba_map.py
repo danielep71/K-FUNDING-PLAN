@@ -70,6 +70,11 @@ def edited(*edits: Edit) -> list[str]:
     return problems_of(data)
 
 
+def is_memo(data: dict[str, Any], name: str) -> bool:
+    """Whether an item is one that its description calls a memo."""
+    return str(data["items"][name]["description"]).startswith("Memo: ")
+
+
 class MapTest(unittest.TestCase):
     def test_the_repository_map_passes(self) -> None:
         output = io.StringIO()
@@ -167,9 +172,21 @@ class MapTest(unittest.TestCase):
         for code, number in (("P01.01", "220"), ("P01.02", "390")):
             total = row(data, code, number)
             details = {name for r in template(data, code)["rows"] if r is not total
-                       for name in r.get("terms", {})}
+                       for name in r.get("terms", {}) if not is_memo(data, name)}
             with self.subTest(code=code):
                 self.assertEqual(set(total["terms"]), details)
+
+    def test_a_memo_item_enters_no_total_and_no_aggregate(self) -> None:
+        """A memo item is a part of other items, or is off the balance sheet."""
+        data = current()
+        memo = {name for name in data["items"] if is_memo(data, name)}
+        self.assertLessEqual({"guaranteed_deposits", "undrawn_credit_lines"}, memo)
+        sums = {code + number: set(row(data, code, number)["terms"])
+                for code, number in (("P01.01", "220"), ("P01.02", "340"), ("P01.02", "390"))}
+        sums |= {name: set(group["items"]) for name, group in data["aggregates"].items()}
+        for name, items in sums.items():
+            with self.subTest(sum=name):
+                self.assertFalse(items & memo)
 
     def test_each_instrument_of_the_templates_has_an_item_of_its_own(self) -> None:
         """The deposits, loans and debt securities that the templates tell apart stay apart."""

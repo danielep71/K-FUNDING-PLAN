@@ -40,7 +40,7 @@ same day, with the SHA-256 of both annexes and the added paragraphs of
 
 | Source | Paragraphs compared | Applicability | SHA-256 of the file read |
 | --- | --- | --- | --- |
-| `SRC-02` | Articles 4, 22, 25, 28 and 31a; on 2026-12-24 also Article 27(1)–(2) | Credit institutions. The latest consolidated text on that date | — (web page) |
+| `SRC-02` | Articles 4, 22, 25, 28 and 31a; on 2026-12-24 also Article 27(1)–(2); on 2026-12-29 also Articles 24(1) and 31(1)–(8) | Credit institutions. The latest consolidated text on that date | — (web page) |
 | `SRC-03` | §§5–20 | Credit institutions that report a funding plan. Yearly, by 15 March, at 31 December of the year before | `86ea13607edaa56d424c3a72b0bbbf647472fe1d631b4616b247bf235fa06323` |
 | `SRC-04` | §§1–14 and 45–49; on 2026-12-24 also §§22–44, for the EBA map | As `SRC-03` | `5f09d7c387b05f2b89fc234afdfdfed85215cf866aa34b1de3436706682660b3` |
 | `SRC-05` | All templates, with their row and column codes and labels | As `SRC-03` | `315e213694a2742c647453bf4df2b9254b6b4319503939877e66e4e2f01cebf9` |
@@ -64,6 +64,9 @@ same day, with the SHA-256 of both annexes and the added paragraphs of
 | 0% when the counterparty is the domestic central bank; at most 25% when it is an eligible counterparty | Rule | `SRC-02`, Article 28(3), second and third subparagraphs, and 28(8)–(9) |
 | 100% for the liabilities due within 30 calendar days that no other article covers, such as an unsecured interbank or institutional loan | Rule; which article covers a contract is to be checked for each contract | `SRC-02`, Article 31a(1) |
 | 25% for an operational deposit, and 5% for its part covered by a deposit guarantee scheme | Rule; that a deposit is operational is to be shown for each relationship | `SRC-02`, Article 27(1)(a) and (2) |
+| 5% for the guaranteed part of a retail deposit in an established relationship or a transactional account, and 10% for the rest, with higher rates for some deposits | Rule; the relationship or the account is to be shown | `SRC-02`, Articles 24(1) and 25 |
+| 40% for a deposit of a non-financial customer or a public body, and 20% when the guarantee covers it | Rule, for a deposit that is not operational | `SRC-02`, Article 28(1) |
+| Outflow of an undrawn committed credit line: a percentage of the amount that can be drawn within 30 calendar days, by type of line and customer, such as 5% for a retail credit line and 10% for one of a company | Rule; the type of each line is to be checked | `SRC-02`, Article 31(2)–(8) |
 | Buybacks and cancellations count with the maturities of a debt security, a retained issuance is a memo item, and an instrument that changes category leaves one row and enters another | Instructions of the EBA templates, for the annual tables | `SRC-04`, §§46–49 |
 | LCR of at least 100% | Rule for the regulatory ratio. The warning levels of the workbook are management choices | `SRC-02`, Article 4(2) |
 | Within 30 days read as the next month of the plan | Management choice: the regulation counts 30 calendar days | [Decision](CALCULATION_CONTRACTS.md#decisions) |
