@@ -93,8 +93,11 @@ Use only the categories an entry needs.
   limit. Each rule names its source or says that it is a management choice, and
   a ratio without a denominator is never within its limit. The data contract
   gains the use and the haircut of the issues that the bank keeps. No code
-  calculates these contracts yet
-  ([#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13)).
+  calculates these contracts yet, except the term deposits under stress in the
+  prototype. The bank gives its term deposits and the new ones of each month, so
+  that a deposit that is not renewed leaves once
+  ([#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13),
+  [#89](https://github.com/danielep71/K-FUNDING-PLAN/issues/89)).
 
 ### Changed
 

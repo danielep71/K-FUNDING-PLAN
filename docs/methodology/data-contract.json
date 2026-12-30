@@ -278,6 +278,9 @@
         {"name": "rate_beta", "type": "decimal", "unit": "Decimal fraction", "required": false, "allowed": {"min": 0, "max": 1},
          "eba": null, "origin": "estimated", "aggregation": "fixed",
          "notes": "Part of a rate shock that reaches the cost of the deposits"},
+        {"name": "opening_term_deposits", "type": "decimal", "unit": "Reporting currency", "required": false, "allowed": {"min": 0},
+         "eba": null, "origin": "bank", "aggregation": "year_end",
+         "notes": "Part of `opening_balance` with a maturity date"},
         {"name": "maturities_after_plan", "type": "decimal", "unit": "Reporting currency", "required": false, "allowed": {"min": 0},
          "eba": null, "origin": "contractual", "aggregation": "fixed",
          "notes": "Maturities of the month after the plan, for the 30-day outflows of month 36"}
@@ -291,9 +294,10 @@
         {"kind": "applies", "fields": ["guaranteed_share", "guaranteed_outflow_rate"], "when": {"field": "item", "list": "deposit_items"}},
         {"kind": "applies", "fields": ["operational_share", "operational_outflow_rate"], "when": {"field": "item", "values": ["other_financial_corporations_deposits"]}},
         {"kind": "applies", "fields": ["collateral_is_hqla"], "when": {"field": "item", "values": ["repo_funding", "central_bank_repo"]}},
-        {"kind": "applies", "fields": ["rate_beta"], "when": {"field": "item", "list": "customer_deposit_items"}},
+        {"kind": "applies", "fields": ["rate_beta", "opening_term_deposits"], "when": {"field": "item", "list": "customer_deposit_items"}},
         {"kind": "applies", "fields": ["maturities_after_plan"], "when": {"field": "item", "list": "stressed_funding_items"}},
-        {"kind": "order", "low": "opening_loss_allowance", "high": "opening_gross_carrying_amount", "strict": false}
+        {"kind": "order", "low": "opening_loss_allowance", "high": "opening_gross_carrying_amount", "strict": false},
+        {"kind": "order", "low": "opening_term_deposits", "high": "opening_balance", "strict": false}
       ]
     },
     {
@@ -344,9 +348,12 @@
         {"name": "annual_rate", "type": "decimal", "unit": "Decimal fraction per year", "required": false, "allowed": {"min": -1, "max": 1},
          "eba": "item", "origin": "estimated", "aggregation": "year_end_weighted",
          "notes": "Average yield of a loan item or cost of a funding item. Repurchase agreements have no EBA row"},
+        {"name": "new_term_deposits", "type": "decimal", "unit": "Reporting currency", "required": false, "allowed": {"min": 0},
+         "eba": null, "origin": "bank", "aggregation": "year_sum",
+         "notes": "Term deposits taken in the month, renewals included, already in `new_business`"},
         {"name": "planned_renewal_rate", "type": "decimal", "unit": "Decimal fraction", "required": false, "allowed": {"min": 0, "max": 1},
          "eba": null, "origin": "bank", "aggregation": "monthly",
-         "notes": "Share of the maturing term deposits that the plan renews, already in `new_business`"},
+         "notes": "Share of the maturing term deposits that the plan renews, already in `new_term_deposits`"},
         {"name": "estimated_renewal_rate", "type": "decimal", "unit": "Decimal fraction", "required": false, "allowed": {"min": 0, "max": 1},
          "eba": null, "origin": "assumption", "aggregation": "monthly",
          "notes": "Share that the independent assessment expects to be renewed"}
@@ -362,7 +369,8 @@
         {"kind": "applies", "fields": ["non_cash_result", "non_cash_equity"], "when": {"field": "item", "list": "non_cash_change_items"}},
         {"kind": "applies", "fields": ["retained_issuance"], "when": {"field": "item", "list": "secured_channels"}},
         {"kind": "applies", "fields": ["annual_rate"], "when": {"field": "item", "list": "rated_items"}},
-        {"kind": "applies", "fields": ["planned_renewal_rate", "estimated_renewal_rate"], "when": {"field": "item", "list": "customer_deposit_items"}}
+        {"kind": "applies", "fields": ["new_term_deposits", "planned_renewal_rate", "estimated_renewal_rate"], "when": {"field": "item", "list": "customer_deposit_items"}},
+        {"kind": "order", "low": "new_term_deposits", "high": "new_business", "strict": false}
       ]
     },
     {

@@ -378,8 +378,8 @@ credit lines that are drawn, and margins to post.
 | Scenario, length of the acute phase, extra haircut | `DS-14.scenario_id`, `DS-14.acute_months`, `DS-14.extra_haircut` | —; months; decimal fraction |
 | Notches of the downgrade, margins for each notch | `DS-14.downgrade_notches`, `DS-14.margin_per_notch` | Notches; reporting currency |
 | Run-off of the deposits, renewal of the maturities and extra drawings, by item | `DS-15.run_off_rate`, `DS-15.renewal_rate`, `DS-15.extra_drawings` | Decimal fraction; reporting currency |
-| Opening balances | `DS-03.opening_balance` | Reporting currency |
-| Plan of each item | `DS-04.planned_balance`, `DS-04.new_business`, `DS-04.maturities`, `DS-04.early_repayments`, `DS-03.maturities_after_plan` | Reporting currency |
+| Opening balances, and the term deposits inside them | `DS-03.opening_balance`, `DS-03.opening_term_deposits` | Reporting currency |
+| Plan of each item | `DS-04.planned_balance`, `DS-04.new_business`, `DS-04.maturities`, `DS-04.early_repayments`, `DS-04.new_term_deposits`, `DS-03.maturities_after_plan` | Reporting currency |
 | Planned and estimated renewal of term deposits | `DS-04.planned_renewal_rate`, `DS-04.estimated_renewal_rate` | Decimal fraction |
 | Months in which the funding returns to its plan | `DS-02.repo_return_months` | Months |
 | Undrawn credit lines available | Step 2 of [`CALC-07`](#memo-items), which needs only the plan and the drawings of the months before | Reporting currency |
@@ -389,7 +389,7 @@ credit lines that are drawn, and margins to post.
 | Step | Rule | Source |
 | --- | --- | --- |
 | 1 | One run uses one scenario: the row of `DS-14` with its `scenario_id`, and the rows of `DS-15` and `DS-16` with the same one. *Base* follows the same rules, with its own factors. The acute phase is months 1 to `acute_months` | `SRC-06`, §154 |
-| 2 | Renewal of the term deposits of a customer deposit item = `estimated_renewal_rate`, or in the acute phase the lower of it and `renewal_rate` of the scenario. New business under stress = planned new business + planned maturities × (this renewal − `planned_renewal_rate`). The maturities do not change | Management choice |
+| 2 | Term deposits of a customer deposit item: planned term deposits = those of the month before + `new_term_deposits` − planned maturities, from `opening_term_deposits` at month 0. The maturities under stress follow steps 4 and 5, with the term deposits in place of the balance and without early repayments, and take the place of the planned ones in step 2 of `CALC-02`. Renewal = `estimated_renewal_rate`, or in the acute phase the lower of it and `renewal_rate` of the scenario. New business under stress = planned new business − planned maturities × `planned_renewal_rate` + maturities under stress × renewal. Term deposits under stress = those of the month before + the new business under stress − the part of the planned one that is not `new_term_deposits` − maturities under stress | [Decision on the term deposits](#decisions) |
 | 3 | Run-off of a customer deposit item, in each month of the acute phase = opening balance at month 0 × `run_off_rate` / `acute_months`. It is added to the early repayments, and is zero after the phase | Management choice |
 | 4 | For an item with a planned balance, steps 2 and 3 of `CALC-02` applied to the plan alone give the planned new business and early repayments. Opening stock left = max(0, opening stock left of the month before − planned maturities − planned early repayments), from the opening balance at month 0. Funding taken = planned balance − opening stock left. The opening stock leaves before the funding taken during the plan, maturities first | Management choice |
 | 5 | Maturities under stress = the part of the planned maturities that is opening stock + the rest × share kept. Early repayments follow the same rule. Share kept = funding taken under stress / funding taken in the plan, both at the end of the month before, and zero when the second is zero | Management choice |
@@ -415,14 +415,19 @@ In month 5 only funding taken during the plan is left, and half of it is there:
 half of the planned 30 falls due. With a renewal of 100% the plan comes back
 unchanged, and with 0% the stock ends in month 4.
 
+Term deposits of 100 that all fall due and are renewed each month, with a
+renewal of 60% in place of 100%, are 60, 36 and 21.6 at the end of the first
+three months: the 40 that left in month 1 do not fall due again in month 2.
+
 **Outputs:**
 
 | Output | Quantity | Unit | Scope | Rounding |
 | --- | --- | --- | --- | --- |
 | Run-off of the deposits | `deposit_run_off` | Reporting currency | Customer deposit item, month | None |
-| Change of the renewals | `renewal_change` | Reporting currency | Customer deposit item, month | None |
+| Term deposits under stress | `stressed_term_deposits` | Reporting currency | Customer deposit item, month | None |
+| Change of the renewals: those under stress less the planned ones | `renewal_change` | Reporting currency | Customer deposit item, month | None |
 | Stressed balance | `stressed_balance` | Reporting currency | Item with a planned balance, month | None |
-| Maturities under stress | `stressed_maturities` | Reporting currency | Item with a planned balance, months 1 to 37 | None |
+| Maturities under stress | `stressed_maturities` | Reporting currency | Item with a planned balance, months 1 to 37; customer deposit item, months 1 to 36 | None |
 | Extra drawings | `extra_drawings` | Reporting currency | Borrower item, month | None |
 | Extra drawings not possible | `extra_drawings_not_possible` | Reporting currency | Borrower item, month | None |
 | Margins posted | `margins_posted` | Reporting currency | Month | None |
@@ -431,10 +436,10 @@ unchanged, and with 0% the stock ends in month 4.
 
 - The run-off comes on top of the term deposits that are not renewed. The two
   rates must be set so that the same deposit is not lost twice.
-- A term deposit that is not renewed stays in the later planned maturities, so
-  the outflow is overstated when the renewal is below the planned one, most of
-  all for short deposits, which can end below zero. The inputs do not hold the
-  opening stock of term deposits, which a share kept as in step 5 would need.
+- The early repayments of a customer deposit item do not say which are of term
+  deposits, so none lowers the stock of step 2. The bank enters the maturities
+  net of the early withdrawals that it plans. The run-off of step 3 does not
+  lower that stock either.
 - The extra drawings are not repaid inside the plan.
 - The reserve securities pledged in the plan stay pledged when the repo that
   they back is not renewed: the cash leaves and the collateral does not come
@@ -452,7 +457,7 @@ unchanged, and with 0% the stock ends in month 4.
 | --- | --- |
 | `COMPLETE` | Every step has its inputs |
 | `INCOMPLETE DATA` | The scenario, or one of its rows, is missing |
-| `INVALID INPUT` | The scenario is not in the list; the plan of a deposit item renews more than its new business; the planned maturities of a month exceed the planned balance before them, month 37 included |
+| `INVALID INPUT` | The scenario is not in the list; the plan of a deposit item renews more than its new term deposits, or more of them fall due than there are; the planned maturities of a month exceed the planned balance before them, month 37 included |
 
 Deposits that leave faster than they exist give a negative balance, which the
 status of `CALC-02` reports: the inputs do not fit together, and none is cut to
@@ -1015,6 +1020,7 @@ steps in the [traceability table](VALIDATION_PLAN.md#traceability).
 | 2026-12-29 | The loss allowance, the undrawn credit lines, the guaranteed deposits and the debt with an original maturity of three years or more are memo items. The drawings of a month never exceed the undrawn lines. Non-performing loans are not projected | They complete ten rows of the EBA templates without changing any total. The LCR needs the undrawn lines and the guaranteed part of the deposits. Non-performing loans need a model of default that the workbook does not have | [#75](https://github.com/danielep71/K-FUNDING-PLAN/issues/75) |
 | 2026-12-30 | A non-cash change has the sign of the change of the balance, for assets and liabilities | With the sign of the result, a rise of a liability would be a negative input, and a file read the other way would still balance | [#76](https://github.com/danielep71/K-FUNDING-PLAN/issues/76) |
 | 2026-12-30 | Funding that is not renewed leaves as it falls due. The stock at month 0 matures by contract, and what was taken during the plan matures in the share that the stress has kept | The renewal rate is a share of the maturities. Applying it to the whole stock would take away in one month funding that is not due yet, and taking the planned maturities in full would make funding mature that was never renewed | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
+| 2026-12-30 | A term deposit that is not renewed leaves once. The later maturities fall with the share of the term deposits taken during the plan that is still there | With the planned maturities in full, the same deposit went out again each time it would have fallen due, and short deposits ended below zero | [#89](https://github.com/danielep71/K-FUNDING-PLAN/issues/89) |
 | 2026-12-30 | After the acute phase every item with a planned balance returns to its plan in the steps of the repo, not the repo alone | The reason of 2026-12-23 holds for interbank and short-term funding too: an immediate return is a cash inflow that nothing supports | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
 | 2026-12-30 | In the acute phase a term deposit is renewed at the lower of the independent estimate and the rate of the scenario | A scenario must not renew more than the central case, and the data contract gives both rates | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
 | 2026-12-30 | The access after the reopening reduces the issuance that was planned, not the ceilings. What is not placed is never recovered | A share of a wide ceiling would leave a small plan untouched, and the stress would show nothing | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |

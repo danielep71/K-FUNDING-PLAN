@@ -57,11 +57,18 @@ no package. The results are printed and never committed.
 
 Before step 1 the program checks the files with the
 [reference validator](../../docs/methodology/DATA_CONTRACT.md#reference-validator)
-and applies the import rules `DV-02` to `DV-06` and `DV-09`. `DV-07`, `DV-08`,
-`DV-10` to `DV-12` concern inputs that it does not read yet.
+and applies the import rules `DV-02` to `DV-06`, `DV-09`, `DV-12` and `DV-13`.
+`DV-07`, `DV-08`, `DV-10` and `DV-11` concern inputs that it does not read yet.
 
 It works with `Decimal` and compares every bound exactly, without the tolerance
 that the contract gives to the same comparisons in `Double`.
+
+## Term deposits under stress
+
+`deposits.py` calculates step 2 of `CALC-03` for one deposit item: a term deposit
+that is not renewed leaves once. `tests/test_prototype_deposits.py` holds the
+example of the contract. `balances.py` does not call it yet: the scenarios come
+with [#77](https://github.com/danielep71/K-FUNDING-PLAN/issues/77).
 
 ## One month by hand
 

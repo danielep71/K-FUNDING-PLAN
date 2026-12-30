@@ -252,6 +252,18 @@ class StatusTest(PrototypeTest):
                 self.assertStatus("INVALID INPUT", reason,
                                   change("debt_securities.csv", bond, None, **values))
 
+    def test_term_deposits_renew_and_fall_due_within_what_there_is(self) -> None:
+        month_2: dict[str, object] = {"item": "household_deposits", "month": 2}
+        self.assertStatus("INVALID INPUT", "month 2: household_deposits renews more",
+                          change("item_plan.csv", month_2, new_term_deposits=90 * MILLION))
+        opening: dict[str, object] = {"item": "household_deposits"}
+        exact = change("balance_items.csv", opening, opening_term_deposits=110 * MILLION)
+        project(change("item_plan.csv", opening, exact, new_business=124 * MILLION,
+                       new_term_deposits=110 * MILLION))
+        self.assertStatus("INVALID INPUT", "month 1: 110000000 of household_deposits fall due",
+                          change("balance_items.csv", opening,
+                                 opening_term_deposits=110 * MILLION - 1))
+
     def test_the_plan_starts_at_the_end_of_a_month(self) -> None:
         self.assertStatus("INVALID INPUT", "not the last day of a month",
                           change("plan_settings.csv", {}, reference_date="2027-12-30"))
