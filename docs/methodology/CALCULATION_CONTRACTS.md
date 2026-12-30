@@ -950,10 +950,10 @@ breach is a result.
 
 | Step | Rule | Source |
 | --- | --- | --- |
-| 1 | Balance: in every month, before and after the actions, the closing balances alone, added again, give the balance difference of `CALC-02`, equal to the opening one | Identity |
-| 2 | Stocks: for every item, month 36 − month 0 = sum of its movements of 36 months; for cash, sum of the net cash flows. No closing balance other than equity is negative | Identity |
+| 1 | Balance: in every month, before and after the actions, the closing balances are added again into the two sides, and the balance difference is calculated again with *result outside cash* and the cash shortfall, by step 15 of `CALC-02`. It equals the opening one | Identity |
+| 2 | Stocks: for every item, except `cash`, balance of month 36 − balance of month 0 = sum of its movements of 36 months. The cash position of month 36 − the one of month 0 = sum of the net cash flows. In every month `cash` − cash shortfall = cash position, and one of the first two is zero. No closing balance other than equity is negative | Identity |
 | 3 | Bridges: the reserve difference and the buffer difference are zero | Identity |
-| 4 | Collateral: in every month, for each class, the collateral of the actions + the pledged market value of the plan ≤ market value; for each pool, assets used ≤ assets available; for the retained issues, value pledged ≤ value | Identity |
+| 4 | Collateral: in every month, for each class, the collateral of the actions + the pledged market value of the plan ≤ market value; for each pool, free assets − the assets that the actions pledge ≥ 0; for the retained issues, value pledged ≤ value | Identity |
 | 5 | Issuance: in every month, for each channel, issuance placed ≤ planned issuance, and the sum of a year ≤ its annual capacity | Identity |
 | 6 | Credit lines: the undrawn lines are never negative | Identity |
 | 7 | An amount passes a check within the monthly tolerance. When a check fails, every result of the scenario is withdrawn | Management choice |
