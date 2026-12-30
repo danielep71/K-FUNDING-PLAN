@@ -39,7 +39,7 @@ no package. The results are printed and never committed.
 | 1 | Yes | `opening` |
 | 2 | Yes | `can_mature`, `closing` |
 | 3 | Yes | `item_movements` |
-| 4 | In part | `placed`, `add_transfer`. The issuance of the plan is placed in full, unless its channel is disabled: the ceilings come with [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) and [#77](https://github.com/danielep71/K-FUNDING-PLAN/issues/77). Retained issuance changes no balance, so it is not read |
+| 4 | In part | `placed`, `add_transfer`. The issuance of the plan is placed in full, unless its channel is disabled: the ceilings are those of `CALC-04`, and come with [#77](https://github.com/danielep71/K-FUNDING-PLAN/issues/77). Retained issuance changes no balance, so it is not read |
 | 5, 6 | Yes | `loan_step`. A recovery on a loan already written off is part of the result, which is missing |
 | 7 | Yes | `add_transfer`, `equity_movements` |
 | 8 | Yes | `next_month` |
@@ -58,7 +58,7 @@ no package. The results are printed and never committed.
 Before step 1 the program checks the files with the
 [reference validator](../../docs/methodology/DATA_CONTRACT.md#reference-validator)
 and applies the import rules `DV-02` to `DV-06` and `DV-09`. `DV-07`, `DV-08`,
-`DV-10` and `DV-11` concern inputs that it does not read yet.
+`DV-10` to `DV-12` concern inputs that it does not read yet.
 
 ## One month by hand
 

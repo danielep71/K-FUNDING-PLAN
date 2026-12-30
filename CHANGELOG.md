@@ -85,6 +85,16 @@ Use only the categories an entry needs.
   Python, without the result, the emergency actions and the ratios, and it
   validates no rule
   ([#76](https://github.com/danielep71/K-FUNDING-PLAN/issues/76)).
+- The calculation contracts of the core engine are written, from `CALC-03` to
+  `CALC-11`: the scenario and its stress, the nine issuance channels with their
+  collateral, the four emergency actions, the funding gap and the shortfall, the
+  memo items, the LCR with a bridge from the net liquidity reserve to its buffer,
+  the NSFR, the other indicators, and the checks with the outcome against each
+  limit. Each rule names its source or says that it is a management choice, and
+  a ratio without a denominator is never within its limit. The data contract
+  gains the use and the haircut of the issues that the bank keeps. No code
+  calculates these contracts yet
+  ([#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13)).
 
 ### Changed
 

@@ -431,6 +431,8 @@ Read from `collateral_pools.csv`, delimited text in `UTF-8`, with `,` between ce
 | `available_amount` | Decimal | Reporting currency | Yes | ≥ 0 | — | Given by the bank | One value, not by month | Free assets at the reference date |
 | `haircut` | Decimal | Decimal fraction | Yes | 0 to 1 | — | Assumption of the assessment | One value, not by month | Haircut before the stress |
 | `overcollateralisation` | Decimal | Decimal fraction | Yes | ≥ 0 | — | Contractual | One value, not by month | Assets needed above the amount issued |
+| `retained_eligible` | `true` or `false` | — | Yes | Any | — | Assumption of the assessment | One value, not by month | Whether the actions can pledge an issue that the bank keeps |
+| `retained_haircut` | Decimal | Decimal fraction | Yes | 0 to 1 | — | Assumption of the assessment | One value, not by month | Haircut of such an issue, before the stress |
 
 Rules of the dataset:
 
@@ -489,7 +491,7 @@ Read from `scenario_channels.csv`, delimited text in `UTF-8`, with `,` between c
 | `scenario_id` | Text | — | Yes | List `scenarios` | — | Set by the model | Identifies the row | Scenario |
 | `channel` | Text | — | Yes | List `channels` | — | Set by the model | Identifies the row | Channel, with the name of its item |
 | `closure_months` | Integer | Months | Yes | 0 to 36 | — | Assumption of the assessment | One value, not by month | Months without access to the market |
-| `access_after_reopening` | Decimal | Decimal fraction | Yes | 0 to 1 | — | Assumption of the assessment | One value, not by month | Share of the capacity available after the closure |
+| `access_after_reopening` | Decimal | Decimal fraction | Yes | 0 to 1 | — | Assumption of the assessment | One value, not by month | Share of the planned issuance that the market takes after the closure |
 | `capacity_cut` | Decimal | Decimal fraction | Yes | 0 to 1 | — | Assumption of the assessment | One value, not by month | Part of the collateral capacity that is lost; 0 for an unsecured channel |
 | `spread` | Decimal | Basis points | Yes | 0 to 10000 | — | Assumption of the assessment | One value, not by month | Added to the cost of a new issue |
 
@@ -514,9 +516,9 @@ Read from `actions.csv`, delimited text in `UTF-8`, with `,` between cells and `
 | `renewed` | `true` or `false` | — | Yes | Any | — | Assumption of the assessment | One value, not by month | Whether the action is renewed at maturity for the same term |
 | `annual_cost` | Decimal | Decimal fraction per year | Yes | -1 to 1 | — | Estimated | One value, not by month | Cost of the action, premium of the scenario included |
 | `outflow_rate` | Decimal | Decimal fraction | Yes | 0 to 1 | — | Assumption of the assessment | One value, not by month | 30-day outflow rate when it falls due |
-| `collateral_source` | Text | — | No | `RESERVE`, `OTHER` | — | Assumption of the assessment | One value, not by month | Reserve securities, or the pool `OTHER` of `DS-13` |
+| `collateral_source` | Text | — | No | `RESERVE`, `OTHER`, `RETAINED` | — | Assumption of the assessment | One value, not by month | Reserve securities, the pool `OTHER` of `DS-13`, or the issues that the bank keeps |
 | `asset_class` | Text | — | No | List `asset_classes` | — | Assumption of the assessment | One value, not by month | Class of the reserve securities pledged |
-| `collateral_is_hqla` | `true` or `false` | — | No | Any | — | Assumption of the assessment | One value, not by month | Whether the collateral qualifies as HQLA |
+| `collateral_is_hqla` | `true` or `false` | — | No | Any | — | Assumption of the assessment | One value, not by month | Whether the collateral qualifies as HQLA; an issue that the bank keeps never does |
 
 Rules of the dataset:
 
@@ -684,8 +686,9 @@ workbook reports its own rule IDs, `DV-02` beside the code.
 | `DV-09` | A transfer of `DS-10` from an item to itself, between an asset and a liability, or between a long-term debt item and an item of another kind | `INVALID INPUT` |
 | `DV-10` | An action whose item is not one of [its items](CALCULATION_CONTRACTS.md#items-of-the-actions) | `INVALID INPUT` |
 | `DV-11` | A warning beyond its limit: below a minimum or above a maximum | `INVALID INPUT` |
+| `DV-12` | Term deposits that the plan renews, `maturities` × `planned_renewal_rate`, above `new_business` of the item in the month | `INVALID INPUT`, with the first item and month |
 
-- `DV-02` to `DV-11` stop the whole import. No row is left out, no value is
+- `DV-02` to `DV-12` stop the whole import. No row is left out, no value is
   corrected, and the workbook lists every finding.
 - An enabled channel without a ceiling is `INCOMPLETE DATA`, because its rule
   requires the ceiling. A disabled channel needs no value and issues nothing:
@@ -756,3 +759,4 @@ of a format, not a calibration.
 | 2026-12-29 | Missing data and wrong data have two outcomes, `INCOMPLETE DATA` and `INVALID INPUT`, and either stops the whole import | The bank has to send the first and to correct the second. An import that leaves rows out would give a plan that nobody wrote | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) |
 | 2026-12-29 | An action names one class of reserve securities, or the pool of the other collateral | The capacity falls by class, so the class must be known. An action with several classes is several actions | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) |
 | 2026-12-30 | A call or buyback of long-term debt is a month of the security in `DS-05`, not an amount of its item in `DS-04` | An amount by item does not say which security ends, so the same debt could be repaid twice: once when called and once at maturity | [#76](https://github.com/danielep71/K-FUNDING-PLAN/issues/76) |
+| 2026-12-30 | Each pool says whether an issue that the bank keeps can be pledged, and at which haircut. An action can name those issues as its collateral | Without the two fields a retained issue had no use in the calculations, or an assumed one | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |

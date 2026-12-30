@@ -139,7 +139,7 @@ sheet. It enters no total, no [aggregate](#aggregates) and no balance check:
   a public body from 40% to 20% (`SRC-02`, Article 28(1)). The guaranteed
   share alone therefore does not decide the rate.
 - The [data contract](DATA_CONTRACT.md) holds the inputs of these items, and
-  [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) defines the rules of the last
+  [`CALC-07`](CALCULATION_CONTRACTS.md#memo-items) the rules of the last
   four rows of the table.
 
 `P01.01` `035` and `105` stay out. The model holds no credit stage and no
@@ -207,8 +207,8 @@ unlimited capacity. The three secured channels never use the same asset twice.
 The prototype starts from the liquidity reserve, with three issuance channels,
 and not from a full balance sheet. Most of the model items are therefore new.
 [`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection) gives each one its roll-forward, the
-[data contract](DATA_CONTRACT.md) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
-limits of its channel. A bank that does not use an instrument enters zero or
+[data contract](DATA_CONTRACT.md) its inputs and
+[`CALC-04`](CALCULATION_CONTRACTS.md#issuance-channels) the limits of its channel. A bank that does not use an instrument enters zero or
 disables the channel: a missing value is not zero.
 
 ## Inputs of each funding item
