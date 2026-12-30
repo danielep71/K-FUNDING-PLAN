@@ -60,6 +60,9 @@ Before step 1 the program checks the files with the
 and applies the import rules `DV-02` to `DV-06` and `DV-09`. `DV-07`, `DV-08`,
 `DV-10` to `DV-12` concern inputs that it does not read yet.
 
+It works with `Decimal` and compares every bound exactly, without the tolerance
+that the contract gives to the same comparisons in `Double`.
+
 ## One month by hand
 
 Month 1 of the synthetic bank, in millions of euro and without the program.

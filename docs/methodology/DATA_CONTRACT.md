@@ -681,7 +681,7 @@ workbook reports its own rule IDs, `DV-02` beside the code.
 | `DV-04` | An opening balance sheet whose two sides differ by more than the [opening tolerance](CALCULATION_CONTRACTS.md#tolerances) | `INVALID INPUT`, with the difference |
 | `DV-05` | An opening balance below zero, except that of `equity` | `INVALID INPUT` |
 | `DV-06` | Securities of `DS-05` that do not add up to the opening balance of their item, within the number of figures compared × `amount_step` / 2; a security issued after the reference date, or due on or before it; an early repayment that is not in a month before the maturity | `INVALID INPUT`, with the item and the difference |
-| `DV-07` | Drawings of a month above the undrawn lines of that month, or above `new_business` of the loan item | `INVALID INPUT`, with the first item and month |
+| `DV-07` | Drawings plus closed lines of a month above its undrawn lines, which are those of the month before plus the new and the reopened ones; or drawings above `new_business` of the loan item | `INVALID INPUT`, with the first item and month |
 | `DV-08` | Guaranteed and operational shares of one item that add up to more than 1 | `INVALID INPUT` |
 | `DV-09` | A transfer of `DS-10` from an item to itself, between an asset and a liability, or between a long-term debt item and an item of another kind | `INVALID INPUT` |
 | `DV-10` | An action whose item is not one of [its items](CALCULATION_CONTRACTS.md#items-of-the-actions) | `INVALID INPUT` |

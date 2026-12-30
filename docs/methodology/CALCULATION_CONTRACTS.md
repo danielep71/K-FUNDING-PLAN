@@ -128,7 +128,7 @@ negative cash position is shown. A *result* is after tax unless stated.
 | 16 | An [aggregate](EBA_MAP.md#aggregates) is the sum of its items, for balances and movements. It is never projected on its own | Identity |
 | 17 | For each class of `reserve_securities`: free market value = market value − pledged market value. Liquidity weight = 1 − haircut when the class is eligible and its days to cash do not exceed the reserve horizon, and zero otherwise. Available counterbalancing capacity = sum of free market value × liquidity weight | Management choice |
 | 18 | Net liquidity reserve = cash position − cash outside the reserve + available counterbalancing capacity. It can be negative | Management choice |
-| 19 | Change of the net liquidity reserve = net cash flow + for each class, liquidity weight × (securities bought and transferred in, less those matured, sold and transferred out, at market value) + liquidity weight × change of market value − liquidity weight × change of the pledged market value + free market value of the month before × change of the liquidity weight − change of the cash outside the reserve. Reserve difference = change by step 18 − the sum of these six lines | Identity |
+| 19 | Change of the net liquidity reserve = net cash flow + for each class, liquidity weight × (securities bought and transferred in, less those matured, sold and transferred out, at market value) + liquidity weight × (change of market value − the net amount of the securities in the second line) − liquidity weight × change of the pledged market value + free market value of the month before × change of the liquidity weight − change of the cash outside the reserve. Reserve difference = change by step 18 − the sum of these six lines | Identity |
 | 20 | In every month, before and after the actions, the balance difference equals the opening one, and the reserve difference is zero, within the monthly tolerance | Management choice |
 
 #### Tolerances
@@ -137,6 +137,7 @@ negative cash position is shown. A *result* is after tax unless stated.
 | --- | --- |
 | Opening balance of the bank, step 1 | Number of opening figures other than zero × smallest step of the figures / 2: the largest difference that rounding alone can give |
 | Monthly checks of the engine, step 20 | 1 euro, or its equivalent in the reporting currency, by default. It must be at least 10^-12 × opening total assets, below which the precision of `Double` alone could fail the check |
+| An amount that the engine calculated against zero or another bound, in any contract, when the comparison makes an input invalid or withdraws a result | That of the monthly checks, so the precision of `Double` alone never rejects a plan. A field of the input against a fixed bound has none |
 | Comparison with an EBA table | The first rule, with the step of the figures of the table; [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) and [#46](https://github.com/danielep71/K-FUNDING-PLAN/issues/46) apply it |
 
 For example, 50 figures in thousands of euro give an opening tolerance of
@@ -217,7 +218,7 @@ Each field holds the plan of the bank, before the stress and the actions:
 | Items | Fields |
 | --- | --- |
 | Every item except those below | `DS-04`: `new_business`, `maturities`, `early_repayments`, `cash_changes`, and `non_cash_result` and `non_cash_equity` for the non-cash changes, as far as the item has them |
-| The nine long-term debt items | Maturities: `DS-05.carrying_amount` in the month of `DS-05.maturity_date`, and the issues placed when `DS-11.original_maturity_years` ends inside the plan, with a part of a month left out. Calls and buybacks: `DS-05.carrying_amount` in `DS-05.early_repayment_month`, and that security has no maturity afterwards; an issue of the plan is not called inside it. Issuance planned: `DS-04.new_business` |
+| The nine long-term debt items | Maturities: `DS-05.carrying_amount` in the month of `DS-05.maturity_date`, and the issues placed when `DS-11.original_maturity_years`, of the year of the issue, ends inside the plan, with a part of a month left out. Calls and buybacks: `DS-05.carrying_amount` in `DS-05.early_repayment_month`, and that security has no maturity afterwards; an issue of the plan is not called inside it. Issuance planned: `DS-04.new_business` |
 | `reserve_securities`, by class | `DS-07`: `purchases`, `redemptions`, `sales`, `transfers_market_value`, `transfers_carrying_amount`, `carrying_amount_result` and `carrying_amount_equity` |
 | `other_securities` | As the first row, with the opposite of `DS-07.transfers_carrying_amount` among the non-cash changes |
 | Items of a transfer without cash | `DS-10`: `from_item`, `to_item` and `amount` in its `month`. Between two long-term debt items it is a maturity and new business, by step 4; any other is a non-cash change of both. The items with a planned balance have no transfer: their plan already holds it |
@@ -291,6 +292,9 @@ The engine starts with `LIQUIDITY ONLY`. [#51](https://github.com/danielep71/K-F
   the result outside cash in a note, never in a row.
 - Credit stages, interest on impaired loans, and the staging of the loss
   allowance are not projected.
+- The market value line of step 19 takes the whole change that the movements do
+  not explain. A wrong market value in the input is therefore read as a change
+  of price, and the reserve difference does not show it.
 - A security of `DS-05` that moves to another item keeps its maturity in the
   first one, so a security due inside the plan must not be transferred.
 - Flows inside a month, premiums and discounts at issue, and exchange rate
@@ -345,7 +349,8 @@ These conventions hold for all of them, beside those of `CALC-02`:
   the 30-day outflows of month 36. An amount *at* a month is at its end.
 - Amounts are in the reporting currency and positive in the direction of their
   name. Rates, shares and haircuts are decimal fractions.
-- Nothing is rounded, and every comparison uses the unrounded value.
+- Nothing is rounded, and every comparison uses the unrounded value. The
+  [tolerances](#tolerances) say which comparisons allow a difference.
 - *Planned* is the bank's plan before any stress. *Before* and *after* refer to
   the emergency actions.
 - A ratio whose denominator is zero or negative has no value. Its status is
@@ -393,7 +398,7 @@ credit lines that are drawn, and margins to post.
 | 8 | The stressed balance and the maturities under stress take the place of the planned ones in step 3 of `CALC-02`. The maturities of month 37 come from `maturities_after_plan`, by step 5 | Management choice |
 | 9 | Extra drawings of a loan item, in each month of the acute phase = the lower of `extra_drawings` / `acute_months` and the undrawn lines available. They are added to its new business. What is not possible in a month is not moved to a later one | Management choice, [decision on the memo items](#decisions) |
 | 10 | Margins of the downgrade = `downgrade_notches` × `margin_per_notch`, in month 1 only: a positive cash change of `other_assets`, so cash leaves. They are not returned inside the plan | Management choice |
-| 11 | Haircut under stress = min(1, haircut + `extra_haircut`), in every month, for the reserve securities of `DS-07` and the collateral of `DS-13`. It is the haircut of step 17 of `CALC-02`. The haircuts of the liquidity buffer do not change | Management choice |
+| 11 | Haircut under stress = min(1, haircut + `extra_haircut`), in months 1 to 36, for the reserve securities of `DS-07` and the collateral of `DS-13`. It is the haircut of step 17 of `CALC-02`. Month 0 keeps the haircut of the plan, so the fall of the reserve shows in month 1. The haircuts of the liquidity buffer do not change | Management choice |
 
 For example, a stock of 120 stays at 120 in the plan, with 30 that falls due and
 is renewed each month. With a renewal of 50% in the acute phase:
@@ -426,6 +431,10 @@ unchanged, and with 0% the stock ends in month 4.
 
 - The run-off comes on top of the term deposits that are not renewed. The two
   rates must be set so that the same deposit is not lost twice.
+- A term deposit that is not renewed stays in the later planned maturities, so
+  the outflow is overstated when the renewal is below the planned one, most of
+  all for short deposits, which can end below zero. The inputs do not hold the
+  opening stock of term deposits, which a share kept as in step 5 would need.
 - The extra drawings are not repaid inside the plan.
 - The reserve securities pledged in the plan stay pledged when the repo that
   they back is not renewed: the cash leaves and the collateral does not come
@@ -446,7 +455,7 @@ unchanged, and with 0% the stock ends in month 4.
 | `INVALID INPUT` | The scenario is not in the list; the plan of a deposit item renews more than its new business; the planned maturities of a month exceed the planned balance before them, month 37 included |
 
 Deposits that leave faster than they exist give a negative balance, which the
-status of `CALC-02` reports: the rates are wrong together, and none is cut to
+status of `CALC-02` reports: the inputs do not fit together, and none is cut to
 hide it.
 
 **Validation:** the row of `CALC-03` in the
@@ -482,7 +491,7 @@ place in each month, and which assets the secured channels use.
 | 4 | Issuance asked for = 0 in months 1 to `closure_months`, and planned issuance × `access_after_reopening` afterwards | Management choice |
 | 5 | `covered_bonds` uses the pool `COVER POOL`, `asset_backed_securities` the pool `SECURITISATION` and `other_secured_debt` the pool `OTHER`. No other channel uses assets, and no asset is in two pools | [Decision on the channels](#decisions) |
 | 6 | Assets for each unit issued = (1 + `overcollateralisation`) / (1 − haircut under stress of the pool). When the haircut under stress is 1, the channel places and retains nothing | Management choice |
-| 7 | Free assets of a pool = `available_amount` × (1 − `capacity_cut` of its channel) + assets released − assets used by the issues placed and retained, all since month 1. A security that matures, or is called or bought back, releases its amount × the assets for each unit. The releases of a month come before its issues | Management choice |
+| 7 | Free assets of a pool = `available_amount` × (1 − `capacity_cut` of its channel) + assets released − assets used by the issues placed and retained, all since month 1. When a security matures, or is called or bought back, an issue of the plan releases the assets that it used, and a security of `DS-05` releases its amount × (1 + `overcollateralisation`) / (1 − `haircut` before the stress), or nothing when that haircut is 1. The releases of a month come before its issues. Free assets are never below zero | Management choice |
 | 8 | Issuance placed = the lowest of the issuance asked for, `largest_ticket`, the capacity left and, for a secured channel, free assets / assets for each unit. It is the new business of the item and brings cash. What is not placed is never recovered later | Management choice |
 | 9 | Retained issuance executed = the lower of `retained_issuance` and the free assets left after step 8 / assets for each unit. It uses the assets of the pool and changes no balance and no cash. It needs no investor, so steps 2 to 4 do not limit it, and it is renewed when it matures | `SRC-04`, §§47–49 |
 | 10 | Value of the retained issues = sum, over the pools whose `retained_eligible` is true, of the retained issuance executed since month 1 × (1 − min(1, `retained_haircut` + `extra_haircut`)). Only an action can turn it into cash | Management choice |
@@ -510,8 +519,8 @@ a haircut of 10% is worth 180 to a central bank, and nothing in cash.
   the year, not the number of its months with an issue.
 - The demand of the market does not react to the price, and one channel does not
   take demand from another.
-- An existing security releases assets at the ratio of a new one: the inputs do
-  not hold the assets behind each security.
+- An existing security releases assets at the ratio before the stress: the inputs
+  do not hold the assets behind each security.
 - The pools do not grow with new lending.
 - Planned calls and buybacks happen in every scenario, even if the market is
   closed.
@@ -670,9 +679,9 @@ balance gives. The LCR and the NSFR read the first.
 | Step | Rule | Source |
 | --- | --- | --- |
 | 1 | Undrawn lines of a loan item = undrawn lines of the month before + new lines + reopened lines − planned drawings − closed lines − extra drawings | Identity |
-| 2 | Undrawn lines available for the extra drawings = step 1 before its last term. It is never negative | [Decision on the memo items](#decisions) |
+| 2 | Undrawn lines available for the extra drawings of a month = the lowest undrawn lines of the plan alone, from that month to month 36 − the extra drawings of the months before. The plan alone is step 1 without its last term. A line that the plan draws or closes later is therefore not available | [Decision on the memo items](#decisions) |
 | 3 | Guaranteed deposits = sum, over the deposit items, of closing balance × `guaranteed_share`. Unguaranteed deposits = sum of the same balances − guaranteed deposits | `SRC-04`, §§22–44 |
-| 4 | Reference maturity of a security = its original maturity or, when earlier, the time from its issue to its first call date; an instrument without either is perpetual, and counts as longer than three years. Debt with a long original maturity = sum of the securities outstanding whose reference maturity is three years or more: those of `DS-05` until they mature or are repaid early, and the issues placed. Time never moves a security out of it | `SRC-04`, §§22–44 |
+| 4 | Reference maturity of a security = its original maturity or, when earlier, the time from its issue to its first call date; an instrument without either is perpetual, and counts as longer than three years. Debt with a long original maturity = sum of the securities outstanding whose reference maturity is three years or more: those of `DS-05` until they mature or are repaid early, and the issues placed. An issue has the original maturity of `DS-11` for the year in which it was placed. Time never moves a security out of it | `SRC-04`, §§22–44 |
 | 5 | A memo item enters no total, no aggregate and no balance check | [Decision on the memo items](#decisions) |
 
 **Outputs:**
@@ -690,9 +699,9 @@ understated. A security that moves to another item keeps its reference maturity.
 The loss allowance, the other memo item, is step 6 of `CALC-02`.
 
 **Failure behaviour:** `memo_items_status` holds `COMPLETE`, `INCOMPLETE DATA` when an
-input is missing, or `INVALID INPUT` when the undrawn lines available are
-negative, which rule `DV-07` of the [data contract](DATA_CONTRACT.md) already
-rejects at the import.
+input is missing, or `INVALID INPUT` when the undrawn lines of the plan
+alone are negative, which rule `DV-07` of the [data contract](DATA_CONTRACT.md)
+already rejects at the import.
 
 **Validation:** the row of `CALC-07` in the
 [validation matrix](VALIDATION_PLAN.md#validation-matrix) and the rows of its
@@ -726,7 +735,7 @@ reserve to the liquidity buffer. It does not replace the regulatory calculation.
 | Step | Rule | Source |
 | --- | --- | --- |
 | 1 | Cash in the buffer = max(0, cash position − cash outside the reserve). It is a level 1 asset. A cash shortfall enters neither the buffer nor the outflows | `SRC-02`, Article 10(1)(a)–(b) |
-| 2 | Amount of a class in the buffer = (market value − pledged market value, actions included) × (1 − `buffer_haircut`). A `buffer_haircut` of 1 leaves the class out | `SRC-02`, Articles 7(2) and 9 |
+| 2 | Amount of a class in the buffer = (market value − pledged market value, actions included) × (1 − `buffer_haircut`). The amount of `NOT HQLA` is zero whatever its haircut. The buffer admits a class other than `NOT HQLA` with a `buffer_haircut` below 1 | `SRC-02`, Articles 7(2) and 9 |
 | 3 | A = cash in the buffer + `LEVEL 1`; B = `LEVEL 1 COVERED BONDS`; C = `LEVEL 2A`; D = `LEVEL 2B`, each after step 2. Excess = A + B + C + D − the lowest of A + B + C + D, 100/30 × A, 100/60 × (A + B) and 100/85 × (A + B + C). Liquidity buffer = A + B + C + D − excess. The class `NOT HQLA` never enters | `SRC-02`, Article 17(1) and (3), and Annex I |
 | 4 | Outflow of a customer deposit item = its balance, less what the actions added, × (guaranteed share × its rate + operational share × its rate + the rest × `outflow_rate`). The operational share exists only for `other_financial_corporations_deposits`, whose rest starts from 100% | `SRC-02`, Articles 24, 25, 27, 28(1) and 31a(1) |
 | 5 | Outflow of an item with a planned balance = its maturities under stress of the next month × its rate; the rate of `central_bank_deposits` and `interbank_funding` is weighted by the guaranteed share as in step 4. A planned renewal does not reduce it | `SRC-02`, Articles 22(2)(b), 28(3) and 31a(1) |
@@ -885,12 +894,12 @@ month-end.
 | --- | --- | --- |
 | 1 | Loan to deposit = `customer_loans` / `customer_deposits` | Management choice |
 | 2 | Wholesale funding = sum of the funding items that are not in `customer_deposits`. Wholesale share = wholesale funding / sum of all the funding items. Equity, derivatives and other liabilities are not funding here | Management choice |
-| 3 | Encumbered assets = `other_encumbered_assets` + for each class, carrying amount × pledged market value / market value, actions included, and zero when the market value is zero + assets used by the issues placed and retained since month 1 − assets released + assets of the pool `OTHER` pledged by the actions + margins posted | Management choice |
+| 3 | Encumbered assets = `other_encumbered_assets` + for each class, carrying amount × pledged market value / market value, actions included, and zero when the market value is zero + assets used by the issues placed and retained since month 1 − assets released + assets of the pool `OTHER` pledged by the actions + margins posted since month 1 | Management choice |
 | 4 | Encumbrance = encumbered assets / total assets | Management choice |
 | 5 | Top 10 depositors = `top_10_share` × `corporate_deposits` / `customer_deposits` | Management choice |
 | 6 | Risk exposure = `trea` + (`customer_loans` − `customer_loans` at month 0) × `rwa_density` | Management choice |
-| 7 | A security counts in the eligible resources while its maturity date is at least one year after the month-end; a perpetual one always does | `SRC-09`, Article 72c(1) |
-| 8 | Eligible resources = `eligible_resources` − securities of `DS-05` with `mrel_eligible` that step 7 no longer counts or that are repaid early + issues placed × `mrel_eligible_share`, while step 7 counts them. A security that step 7 does not count at month 0 is not deducted: the opening amount leaves it out already | Management choice |
+| 7 | A security counts in the eligible resources while its maturity date is on or after the same day of the next year as the month-end, 28 February for a 29 February; a perpetual one always does | `SRC-09`, Article 72c(1) |
+| 8 | Eligible resources = `eligible_resources` − securities of `DS-05` with `mrel_eligible` that step 7 no longer counts or that are repaid early + issues placed × `mrel_eligible_share`, while step 7 counts them. The share and the maturity of an issue are those of `DS-11` for the year in which it was placed. A security that step 7 does not count at month 0 is not deducted: the opening amount leaves it out already | Management choice |
 | 9 | MREL on risk exposure = eligible resources / risk exposure. MREL margin = the ratio − `mrel_trea_target` | Management choice |
 
 **Outputs:**
