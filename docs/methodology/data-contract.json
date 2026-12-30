@@ -215,6 +215,9 @@
         {"name": "mrel_leverage_target", "type": "decimal", "unit": "Decimal fraction", "required": true, "allowed": {"min": 0, "max": 1},
          "eba": null, "origin": "bank", "aggregation": "fixed",
          "notes": "Target of the MREL on the leverage exposure"}
+      ],
+      "rules": [
+        {"kind": "one_row"}
       ]
     },
     {

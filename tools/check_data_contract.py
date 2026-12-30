@@ -83,6 +83,7 @@ AGGREGATIONS = {
 # A field whose EBA row is the one of the item, or of its flow or rate, in the EBA map.
 EBA_BY_ITEM = "item"
 RULE_KEYS: dict[str, frozenset[str]] = {
+    "one_row": frozenset(),
     "unique": frozenset({"fields"}),
     "complete": frozenset({"fields"}),
     "applies": frozenset({"fields", "when"}),
@@ -117,7 +118,7 @@ CODES: dict[str, str] = {
     "DC-RANGE": "A number is outside its field's range",
     "DC-CURRENCY": "An amount is given without a currency in its currency field",
     "DC-FILE": "A dataset of the set has no file, or a file belongs to no dataset",
-    "DC-DUPLICATE-KEY": "Two rows have the same key",
+    "DC-DUPLICATE-KEY": "Two rows have the same key, or a dataset of one row has more",
     "DC-INCOMPLETE": "A row that the dataset must have is missing",
     "DC-NOT-APPLICABLE": "A value is given in a row where its field has no meaning",
     "DC-ORDER": "Two values of a row are in the wrong order",
@@ -422,6 +423,8 @@ def parse_condition(data: object, fields: Mapping[str, Field], where: str,
 
 def rule_fields(data: Mapping[str, Any]) -> list[object]:
     """The fields that a rule concerns, in the order of Rule.fields."""
+    if data["kind"] == "one_row":
+        return []
     if "fields" in data:
         return list(data["fields"]) if isinstance(data["fields"], list) else []
     return [data["low"], data["high"]] if "low" in data else [data["field"]]
@@ -453,7 +456,7 @@ def parse_rule(data: object, fields: Mapping[str, Field], where: str, problems: 
         problems.append(f"{where}: {problem}")
         return None
     names, by = rule_fields(data), data.get("by", [])
-    if not names or not isinstance(by, list) or \
+    if not names and kind != "one_row" or not isinstance(by, list) or \
             not all(isinstance(name, str) and name in fields for name in [*names, *by]):
         problems.append(f"{where}: names a field that the dataset does not have")
         return None
@@ -664,6 +667,8 @@ def condition_text(when: Condition) -> str:
 
 def rule_text(rule: Rule) -> str:
     """A rule of a dataset as one sentence."""
+    if rule.kind == "one_row":
+        return "Exactly one row."
     names = [f"`{name}`" for name in rule.fields]
     fields = ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
     if rule.kind == "unique":
@@ -804,6 +809,13 @@ def key_findings(rule: Rule, dataset: Dataset, rows: Sequence[Row]) -> Iterator[
                                                      f"{', '.join(expected)!r}")
 
 
+def one_row_findings(rows: Sequence[Row]) -> Iterator[Finding]:
+    if not rows:
+        yield Finding("DC-INCOMPLETE", None, "the dataset needs one row and has none")
+    for line, _ in rows[1:]:
+        yield Finding("DC-DUPLICATE-KEY", line, "the dataset holds one row only")
+
+
 def order_findings(rule: Rule, dataset: Dataset, rows: Sequence[Row]) -> Iterator[Finding]:
     low, high = (next(field for field in dataset.fields if field.name == name)
                  for name in rule.fields)
@@ -842,6 +854,8 @@ def rule_findings(dataset: Dataset, rows: Sequence[Row]) -> list[Finding]:
     for rule in dataset.rules:
         if rule.when:
             findings += condition_findings(rule, rows)
+        elif rule.kind == "one_row":
+            findings += one_row_findings(rows)
         elif rule.kind in ("unique", "complete"):
             findings += key_findings(rule, dataset, rows)
         elif rule.kind == "order":

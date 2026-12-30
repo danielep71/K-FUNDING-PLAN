@@ -87,6 +87,13 @@ class ContractTest(unittest.TestCase):
                 self.assertIn(old, FILES[name])
                 self.assertIn(code, self.codes({**FILES, name: FILES[name].replace(old, new, 1)}))
 
+    def test_the_plan_settings_have_one_row(self) -> None:
+        header, settings = FILES["plan_settings.csv"].splitlines(keepends=True)
+        for text, code in ((header, "DC-INCOMPLETE"),
+                           (header + settings * 2, "DC-DUPLICATE-KEY")):
+            with self.subTest(code=code):
+                self.assertEqual(self.codes({**FILES, "plan_settings.csv": text}), {code})
+
     def test_every_kind_of_rule_has_a_corrupted_value(self) -> None:
         kinds = {rule.kind for dataset in self.datasets for rule in dataset.rules}
         self.assertEqual(kinds, set(check_data_contract.RULE_KEYS))

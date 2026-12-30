@@ -180,6 +180,10 @@ Read from `plan_settings.csv`, delimited text in `UTF-8`, with `,` between cells
 | `leverage_adjustment` | Decimal | Reporting currency | Yes | Any | — | Given by the bank | One value, not by month | Leverage exposure less total assets, at the reference date |
 | `mrel_leverage_target` | Decimal | Decimal fraction | Yes | 0 to 1 | — | Given by the bank | One value, not by month | Target of the MREL on the leverage exposure |
 
+Rules of the dataset:
+
+- Exactly one row.
+
 ### `DS-03` Opening balances and coefficients of each item
 
 Read from `balance_items.csv`, delimited text in `UTF-8`, with `,` between cells and `.` as the decimal separator.
@@ -589,6 +593,7 @@ also runs, checks the file itself.
 
 | Kind of rule | Keys | Holds when |
 | --- | --- | --- |
+| `one_row` | None | The dataset has one row, neither none nor more |
 | `unique` | `fields` | No two rows have the same values of the fields |
 | `complete` | `fields` | As `unique`, and every combination of the allowed values has its row |
 | `required_when` | `fields`, `when` | The fields are not empty in the rows that meet the condition |
@@ -652,7 +657,7 @@ gives to the same defect:
 | `DC-RANGE` | A number is outside its field's range | `INVALID INPUT` |
 | `DC-CURRENCY` | An amount is given without a currency in its currency field | `INCOMPLETE DATA` |
 | `DC-FILE` | A dataset of the set has no file, or a file belongs to no dataset | `INCOMPLETE DATA` |
-| `DC-DUPLICATE-KEY` | Two rows have the same key | `INVALID INPUT` |
+| `DC-DUPLICATE-KEY` | Two rows have the same key, or a dataset of one row has more | `INVALID INPUT` |
 | `DC-INCOMPLETE` | A row that the dataset must have is missing | `INCOMPLETE DATA` |
 | `DC-NOT-APPLICABLE` | A value is given in a row where its field has no meaning | `INVALID INPUT` |
 | `DC-ORDER` | Two values of a row are in the wrong order | `INVALID INPUT` |

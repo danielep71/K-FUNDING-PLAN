@@ -71,8 +71,11 @@ MEMBERS: dict[str, Any] = {**DATASET, "id": "DS-04", "description": "Members",
     field("member_id", "text", required=True), field("group", "text", required=True)],
     "rules": [{"kind": "unique", "fields": ["member_id"]},
               {"kind": "reference", "field": "group", "dataset": "DS-03", "to": "group"}]}
+SETTINGS: dict[str, Any] = {**DATASET, "id": "DS-05", "description": "Settings",
+                            "source": "settings.csv", "rules": [{"kind": "one_row"}],
+                            "fields": [field("name", "text", required=True)]}
 RULED: dict[str, Any] = {**CONTRACT, "lists": {"groups": ["A", "B"], "dated": ["B"]},
-                         "datasets": [GROUPS, MEMBERS]}
+                         "datasets": [GROUPS, MEMBERS, SETTINGS]}
 GROUPS_HEADER = "group,year,enabled,ceiling,floor,call,maturity,share\n"
 GROUPS_ROWS = ("A,1,false,,,,,0.25\n", "A,2,true,5,5,,,0.75\n",
                "B,1,true,,,2028-01-01,2028-01-02,0.4\n", "B,2,false,,,,2030-01-01,0.6\n")
@@ -207,9 +210,13 @@ class InvalidFileTest(unittest.TestCase):
 class SetTest(unittest.TestCase):
     """The rules of a dataset, and the files of a complete set."""
 
-    GOOD = {"groups.csv": GROUPS_HEADER + "".join(GROUPS_ROWS), "members.csv": MEMBERS_FILE}
+    GOOD = {"groups.csv": GROUPS_HEADER + "".join(GROUPS_ROWS), "members.csv": MEMBERS_FILE,
+            "settings.csv": "name\nplan\n"}
     # The text of a file that changes, what replaces it, and each finding with its file and line.
     PINNED: list[tuple[str, str, str, str, list[tuple[str, str, int | None]]]] = [
+        ("no settings", "settings.csv", "plan\n", "", [("settings.csv", "DC-INCOMPLETE", None)]),
+        ("settings twice", "settings.csv", "plan\n", "plan\nplan\n",
+         [("settings.csv", "DC-DUPLICATE-KEY", 3)]),
         ("repeated key", "members.csv", "M2,B", "M1,B",
          [("members.csv", "DC-DUPLICATE-KEY", 3)]),
         ("repeated integer key, written in another way", "groups.csv", "A,2,", "A,01,",
@@ -254,7 +261,8 @@ class SetTest(unittest.TestCase):
 
     def test_a_missing_and_an_unknown_file(self) -> None:
         self.assertEqual(self.findings({"groups.csv": self.GOOD["groups.csv"], "x.csv": ""}),
-                         [("x.csv", "DC-FILE", None), ("members.csv", "DC-FILE", None)])
+                         [("x.csv", "DC-FILE", None), ("members.csv", "DC-FILE", None),
+                          ("settings.csv", "DC-FILE", None)])
 
     def test_missing_data_and_wrong_data_have_their_outcome(self) -> None:
         missing = {code for code in check_data_contract.CODES
@@ -270,7 +278,7 @@ class SetTest(unittest.TestCase):
         def when(**changes: object) -> Edit:
             return rule(2, when={"field": "group", **changes})
         cases: list[tuple[Edit, str]] = [
-            (rule(0, kind="key"), "kind is not one of unique, complete"),
+            (rule(0, kind="key"), "kind is not one of one_row, unique"),
             (rule(0, other=1), "unknown other"),
             (rule(0, fields=["colour"]), "names a field that the dataset does not have"),
             (rule(0, fields=[]), "names a field that the dataset does not have"),
@@ -309,7 +317,8 @@ class SetTest(unittest.TestCase):
             "`call` is below `maturity`, when both are given.",
             "`share` adds up to 1 for each `group`.",
             "No two rows have the same `member_id`.",
-            "`group` is one of `DS-03.group`."])
+            "`group` is one of `DS-03.group`.",
+            "Exactly one row."])
 
 
 class ContractTest(unittest.TestCase):
