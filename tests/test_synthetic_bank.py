@@ -169,7 +169,10 @@ class BankTest(unittest.TestCase):
         balances, cash = dict(self.opening), self.opening["cash"]
         due: dict[tuple[str, int], Decimal] = defaultdict(Decimal)
         for row in rows("debt_securities.csv"):
-            if row["maturity_date"]:
+            if row["early_repayment_month"]:
+                due[row["item"], int(row["early_repayment_month"])] += amount(
+                    row, "carrying_amount")
+            elif row["maturity_date"]:
                 year, month, _ = map(int, row["maturity_date"].split("-"))
                 due[row["item"], (year - 2028) * 12 + month] += amount(row, "carrying_amount")
         flows: dict[int, Decimal] = defaultdict(Decimal)

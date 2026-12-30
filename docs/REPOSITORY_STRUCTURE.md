@@ -32,6 +32,7 @@ them are already set in `.gitattributes`, `.editorconfig` and `.gitignore`.
 | `tests/modules/` | VBA test modules: the [test harness](methodology/TEST_HARNESS.md), its example suite, relation tests, case runners and volume benchmarks | Present, with the harness, the example suite and the illustrative relation tests |
 | `tests/fixtures/`, `tests/expected/` | Synthetic inputs and expected results in the [test-case format](methodology/TEST_CASES.md) | Present, with one illustrative case of each form |
 | `tests/datasets/` | The [synthetic bank](methodology/DATA_CONTRACT.md#synthetic-data): one file for each dataset of the core engine, and the script that writes them | Present |
+| `tests/prototype/` | The [Python prototype](../tests/prototype/README.md) of the monthly balances and the liquidity, and an example of stress. It uses the standard library and the data contract check, and nothing in `src/` calls it | Present |
 | `tests/derivations/` | Scripts that compute expected values from the documented method ([derivation scripts](methodology/TEST_CASES.md#derivation-scripts)) | Present, with one illustrative script for each case |
 | `tests/accuracy/` | The [accuracy contracts](methodology/TEST_CASES.md#accuracy-contracts) of the calculations | Present, with the illustrative draft contract `ACC-01` |
 | `tests/independent/` | The adapters that run an [independent implementation](methodology/TEST_CASES.md#independent-implementations) on the test cases, and their registry `adapters.json` | Reserved |

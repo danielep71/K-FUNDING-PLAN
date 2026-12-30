@@ -217,10 +217,14 @@ Each field holds the plan of the bank, before the stress and the actions:
 | Items | Fields |
 | --- | --- |
 | Every item except those below | `DS-04`: `new_business`, `maturities`, `early_repayments`, `cash_changes`, and `non_cash_result` and `non_cash_equity` for the non-cash changes, as far as the item has them |
-| The nine long-term debt items | Maturities: `DS-05.carrying_amount` in the month of `DS-05.maturity_date`, and the issues placed when `DS-11.original_maturity_years` ends inside the plan. Issuance planned, calls and buybacks: `DS-04.new_business` and `DS-04.early_repayments` |
+| The nine long-term debt items | Maturities: `DS-05.carrying_amount` in the month of `DS-05.maturity_date`, and the issues placed when `DS-11.original_maturity_years` ends inside the plan, with a part of a month left out. Calls and buybacks: `DS-05.carrying_amount` in `DS-05.early_repayment_month`, and that security has no maturity afterwards; an issue of the plan is not called inside it. Issuance planned: `DS-04.new_business` |
 | `reserve_securities`, by class | `DS-07`: `purchases`, `redemptions`, `sales`, `transfers_market_value`, `transfers_carrying_amount`, `carrying_amount_result` and `carrying_amount_equity` |
 | `other_securities` | As the first row, with the opposite of `DS-07.transfers_carrying_amount` among the non-cash changes |
-| Items of a transfer without cash | `DS-10`: `from_item`, `to_item` and `amount` in its `month` |
+| Items of a transfer without cash | `DS-10`: `from_item`, `to_item` and `amount` in its `month`. Between two long-term debt items it is a maturity and new business, by step 4; any other is a non-cash change of both. The items with a planned balance have no transfer: their plan already holds it |
+
+The non-cash changes have the sign of the change of the balance. The effect on
+equity is the same for an asset, and the opposite for a liability: 5 more of
+accrued expenses are 5 less of equity.
 
 #### Items of the actions
 
@@ -287,6 +291,8 @@ The engine starts with `LIQUIDITY ONLY`. [#51](https://github.com/danielep71/K-F
   the result outside cash in a note, never in a row.
 - Credit stages, interest on impaired loans, and the staging of the loss
   allowance are not projected.
+- A security of `DS-05` that moves to another item keeps its maturity in the
+  first one, so a security due inside the plan must not be transferred.
 - Flows inside a month, premiums and discounts at issue, and exchange rate
   changes are not projected.
 - The undrawn part of credit lines is off the balance sheet, so it is not here.
@@ -335,3 +341,4 @@ come with [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16), [#51](h
 | 2026-12-24 | The cash flow mode decides where the cash of the result goes: `LIQUIDITY ONLY` keeps it in *result outside cash*, `SIMPLIFIED` brings it into cash, `INTEGRATED` projects it by month of payment. The first is transitional. This completes the decision of 2026-12-23 that keeps margin, costs and taxes out of the reserve, which holds for the first mode only | A reconciling line that grows for three years has no economic meaning of its own. The same quantity in cash or in the line shows exactly what the first mode leaves out | [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) |
 | 2026-12-24 | The opening tolerance follows the precision of the bank's figures. The monthly tolerance is 1 euro or its equivalent, and compares each month with the opening. The comparison with an EBA table has a tolerance of its own | A fixed amount rejects correct data in thousands or millions. The precision of the source must not loosen the checks of the engine | [#37](https://github.com/danielep71/K-FUNDING-PLAN/issues/37) |
 | 2026-12-29 | The loss allowance, the undrawn credit lines, the guaranteed deposits and the debt with an original maturity of three years or more are memo items. The drawings of a month never exceed the undrawn lines. Non-performing loans are not projected | They complete ten rows of the EBA templates without changing any total. The LCR needs the undrawn lines and the guaranteed part of the deposits. Non-performing loans need a model of default that the workbook does not have | [#75](https://github.com/danielep71/K-FUNDING-PLAN/issues/75) |
+| 2026-12-30 | A non-cash change has the sign of the change of the balance, for assets and liabilities | With the sign of the result, a rise of a liability would be a negative input, and a file read the other way would still balance | [#76](https://github.com/danielep71/K-FUNDING-PLAN/issues/76) |

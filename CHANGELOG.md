@@ -78,6 +78,13 @@ Use only the categories an entry needs.
   `python tools/check_data_contract.py --folder` checks them on a complete set.
   A synthetic bank in `tests/datasets/synthetic-bank/` fills every field
   ([#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12)).
+- The model gives its first numbers. `python tests/prototype/balances.py`
+  calculates the monthly balances, the cash position, the net liquidity reserve
+  and the uncovered need of the synthetic bank over 36 months, as `CALC-02`
+  says, and `--stress` adds the movements of a stress. It is a prototype in
+  Python, without the result, the emergency actions and the ratios, and it
+  validates no rule
+  ([#76](https://github.com/danielep71/K-FUNDING-PLAN/issues/76)).
 
 ### Changed
 
