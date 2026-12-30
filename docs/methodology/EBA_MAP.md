@@ -5,8 +5,8 @@ the model, and which rows the model does not cover. The import of the
 official plan ([#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45))
 and the annual tables by scenario
 ([#46](https://github.com/danielep71/K-FUNDING-PLAN/issues/46)) will read it,
-and the [data contract](DATA_CONTRACT.md) will cite its codes. Nothing reads
-it yet.
+and the [data contract](DATA_CONTRACT.md) cites its codes. No
+calculation reads it yet.
 
 The templates are Annex II of EBA/GL/2019/05
 ([`SRC-05`](SOURCES.md#register)), and the instructions are its Annex I
@@ -93,7 +93,9 @@ templates keep apart. Groups are made afterwards, in the
 total cannot be divided again.
 
 The rule covers instruments and types of counterparty. Breakdowns by country,
-company size, currency and restructuring are not projected. The official plan
+company size, currency and restructuring are not projected: where rows divide
+an item only by country, as those of the loss allowance do, the map holds their
+total. The official plan
 S00 still keeps those rows as the bank gave them ([#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45)): the map says what
 the engine projects, not what an import discards.
 
@@ -111,6 +113,38 @@ the engine projects, not what an import discards.
 leave out, and Annex I says that it is mainly senior preferred debt; the item
 has that name. An Additional Tier 1 instrument that the bank records in equity
 is in row `370`, not in row `191`: the balance sheet holds it once.
+
+### Memo items
+
+A memo item measures a part of other items, or an amount off the balance
+sheet. It enters no total, no [aggregate](#aggregates) and no balance check:
+
+| Item | Rows | Value at each month-end |
+| --- | --- | --- |
+| `household_loan_loss_allowance`, `corporate_loan_loss_allowance` | `P01.01` `041`, `092`, `097`; `111`, `162`, `168` | The loss allowance of the loan item, by step 6 of [`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection). The rows divide it by country and the model does not, so only their total is compared |
+| `undrawn_credit_lines` | `P01.01` `230` | Undrawn lines of the month before + new and reopened lines − drawings − lines cancelled or expired |
+| `guaranteed_deposits` | `P02.01` `010` | Sum, over the deposit items, of the closing balance × the guaranteed share of the item |
+| `unguaranteed_deposits` | `P02.01` `020` | Sum of the closing balances of the deposit items, less `guaranteed_deposits` |
+| `long_original_maturity_debt` | `P01.02` `350` | Balance of the securities whose original maturity or, when earlier, first call date at issuance is three years or more. Time never moves a security out of the row |
+
+- **Undrawn lines:** the drawings of a month never exceed the undrawn lines
+  available in that month. The LCR reads the undrawn amount too, because its
+  outflow is a percentage of what can be drawn (`SRC-02`, Article 31(2)–(8)).
+- **Guaranteed deposits:** the deposit items are those of rows `020` to `147`
+  of `P01.02`, because row `020` of `P02.01` holds every deposit outside row
+  `010` (`SRC-04`). Repurchase agreements are not deposits here. The guarantee
+  can lower the outflow rate: for a retail deposit from 10% to 5%, when the
+  relationship is established or the account transactional (`SRC-02`,
+  Articles 24(1) and 25(1)), and for a deposit of a non-financial customer or
+  a public body from 40% to 20% (`SRC-02`, Article 28(1)). The guaranteed
+  share alone therefore does not decide the rate.
+- The [data contract](DATA_CONTRACT.md) holds the inputs of these items, and
+  [`CALC-07`](CALCULATION_CONTRACTS.md#memo-items) the rules of the last
+  four rows of the table.
+
+`P01.01` `035` and `105` stay out. The model holds no credit stage and no
+default of a borrower, and a share of non-performing loans kept constant would
+look like a projection without being one.
 
 ### Outflow of the deposits of other financial corporations
 
@@ -172,8 +206,9 @@ unlimited capacity. The three secured channels never use the same asset twice.
 
 The prototype starts from the liquidity reserve, with three issuance channels,
 and not from a full balance sheet. Most of the model items are therefore new.
-[`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection) gives each one its roll-forward, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
-limits of its channel. A bank that does not use an instrument enters zero or
+[`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection) gives each one its roll-forward, the
+[data contract](DATA_CONTRACT.md) its inputs and
+[`CALC-04`](CALCULATION_CONTRACTS.md#issuance-channels) the limits of its channel. A bank that does not use an instrument enters zero or
 disables the channel: a missing value is not zero.
 
 ## Inputs of each funding item
@@ -202,6 +237,9 @@ returns *incomplete data*:
 | Composition of the reserve by class of asset: market value, pledged part, eligibility, haircut and days to cash | Liquidity reserve, LCR, survival days |
 | Central bank part of the repurchase agreements | 30-day outflows of the LCR, collateral |
 | Operational share of the deposits of financial counterparties | LCR |
+| Guaranteed share of each deposit item | LCR, `P02.01` by scenario |
+| Undrawn committed credit lines by type of borrower, with new, reopened, cancelled and expired lines | Limit of the drawings, LCR |
+| Original maturity, or first call date at issuance, of the securities outstanding and of those that each channel issues | `P01.02` `350` by scenario |
 | Available collateral, cover pool, assets available for securitisation, and pledged assets | Emergency actions, issuance limits, encumbrance |
 | Gross carrying amount and loss allowance of the loans, with charges, reversals and write-offs | Loans net of impairment, by month |
 | Depreciation, non-cash gains, and changes of accrued income and expenses | Cash of the result |
@@ -222,10 +260,10 @@ returns *incomplete data*:
 <!-- BEGIN generated: eba-map-templates -->
 | Template | Content | Applies to | Rows | Direct | Aggregated | Split | Not covered |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `P01.01` | Assets | Every institution | 41 | 11 | 1 | 1 | 28 |
-| `P01.02` | Liabilities | Every institution | 45 | 20 | 6 | 1 | 18 |
+| `P01.01` | Assets | Every institution | 41 | 12 | 7 | 1 | 21 |
+| `P01.02` | Liabilities | Every institution | 45 | 21 | 6 | 1 | 17 |
 | `P01.03` | Liquidity ratios | Every institution | 10 | 10 | 0 | 0 | 0 |
-| `P02.01` | Insured and uninsured deposits | Every institution | 3 | 0 | 0 | 0 | 3 |
+| `P02.01` | Insured and uninsured deposits | Every institution | 3 | 2 | 0 | 0 | 1 |
 | `P02.02` | Public sector and central bank funding | Every institution | 5 | 0 | 2 | 0 | 3 |
 | `P02.03` | Innovative funding structures | Every institution | 4 | 0 | 0 | 0 | 4 |
 | `P02.04` | Pricing of loans | Every institution | 18 | 6 | 0 | 0 | 12 |
@@ -236,7 +274,7 @@ returns *incomplete data*:
 | `P04.01` | Profit or loss | Institutions that are not small and non-complex | 32 | 3 | 16 | 2 | 11 |
 | `P04.02` | Profit or loss, small and non-complex institutions | Small and non-complex institutions | 18 | 3 | 8 | 2 | 5 |
 | `P05.00` | Issuances and redemptions of debt securities | Every institution | 26 | 21 | 5 | 0 | 0 |
-| **Total** | | | 292 | 90 | 41 | 6 | 155 |
+| **Total** | | | 292 | 94 | 47 | 6 | 145 |
 <!-- END generated: eba-map-templates -->
 
 ## Model items
@@ -283,6 +321,12 @@ for the same quantity.
 | `equity` | Stock | Accounting equity |
 | `other_liabilities` | Stock | Every other liability |
 | `central_bank_programmes` | Stock | Memo: funding under central bank programmes, whatever its legal form. It is part of central_bank_repo and central_bank_deposits, never added to them |
+| `household_loan_loss_allowance` | Stock | Memo: loss allowance of the loans to households, for the credit risk of loans at fair value too. household_loans is already net of it |
+| `corporate_loan_loss_allowance` | Stock | Memo: loss allowance of the loans to non-financial corporations, for the credit risk of loans at fair value too. corporate_loans is already net of it |
+| `undrawn_credit_lines` | Stock | Memo: nominal amount of the committed credit lines that customers have not drawn. It is off the balance sheet, never added to the assets |
+| `guaranteed_deposits` | Stock | Memo: part of the deposits covered by a deposit guarantee scheme. It is part of the deposit items, never added to them |
+| `unguaranteed_deposits` | Stock | Memo: rest of the deposits, the part above the limit of the guarantee included. It is part of the deposit items, never added to them |
+| `long_original_maturity_debt` | Stock | Memo: debt securities with an original maturity, or a first call date at issuance, of three years or more. It is part of the debt items, never added to them |
 | `available_stable_funding` | Stock | Numerator of the NSFR |
 | `required_stable_funding` | Stock | Denominator of the NSFR |
 | `nsfr` | Ratio | Available over required stable funding |
@@ -351,7 +395,7 @@ for the same quantity.
 
 The default groups of the calculations and the reports. A group never replaces
 its items, and changing a group does not change the map of the rows.
-[#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) makes them inputs, so that a report can group the items in another
+Dataset [`DS-19`](DATA_CONTRACT.md) makes them inputs, so that a report can group the items in another
 way; each calculation contract names the group that it uses.
 
 <!-- BEGIN generated: eba-map-aggregates -->
@@ -379,27 +423,27 @@ them too.
 | `010` | Cash and cash balances at central banks | Direct | `cash` | Amount, positive | Value at year end |  |
 | `020` | Reverse repurchase loans | Direct | `reverse_repo_loans` | Amount, positive | Value at year end |  |
 | `030` | Loans and advances to households (excl. reverse repurchase loans) | Direct | `household_loans` | Amount, positive | Value at year end |  |
-| `035` | o/w non-performing | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `035` | o/w non-performing | Not covered | — | Amount, positive | — | The model holds the gross carrying amount and the loss allowance of the loans, and does not project which loans are non-performing. |
 | `040` | Domestic activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
-| `041` | Accumulated impairment,accumulated negative changes in fair value due to credit risk for domestic activities (memo item) | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `041` | Accumulated impairment,accumulated negative changes in fair value due to credit risk for domestic activities (memo item) | Aggregated | `household_loan_loss_allowance` | Amount, positive | Value at year end |  |
 | `070` | o/w Loans collateralised by residential immovable property | Not covered | — | Amount, positive | — | The model does not divide loans by type of collateral. |
 | `091` | Other EEA countries activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
-| `092` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for other EEA countries activities (memo item) | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `092` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for other EEA countries activities (memo item) | Aggregated | `household_loan_loss_allowance` | Amount, positive | Value at year end |  |
 | `093` | o/w Loans collateralised by residential immovable property | Not covered | — | Amount, positive | — | The model does not divide loans by type of collateral. |
 | `096` | Non-EEA countries activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
-| `097` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for non-EEA countries activities (memo item) | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `097` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for non-EEA countries activities (memo item) | Aggregated | `household_loan_loss_allowance` | Amount, positive | Value at year end |  |
 | `100` | Loans and advances to non-financial corporations (excl. reverse repurchase loans) | Direct | `corporate_loans` | Amount, positive | Value at year end |  |
-| `105` | o/w non-performing | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `105` | o/w non-performing | Not covered | — | Amount, positive | — | The model holds the gross carrying amount and the loss allowance of the loans, and does not project which loans are non-performing. |
 | `110` | Domestic activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
-| `111` | Accumulated impairment,accumulated negative changes in fair value due to credit risk for domestic activities (memo item) | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `111` | Accumulated impairment,accumulated negative changes in fair value due to credit risk for domestic activities (memo item) | Aggregated | `corporate_loan_loss_allowance` | Amount, positive | Value at year end |  |
 | `140` | Small and Medium-sized Enterprises | Not covered | — | Amount, positive | — | The model does not divide companies by size. |
 | `150` | Non-financial corporations other than SMEs | Not covered | — | Amount, positive | — | The model does not divide companies by size. |
 | `161` | Other EEA countries activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
-| `162` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for other EEA countries activities (memo item) | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `162` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for other EEA countries activities (memo item) | Aggregated | `corporate_loan_loss_allowance` | Amount, positive | Value at year end |  |
 | `163` | Small and Medium-sized Enterprises | Not covered | — | Amount, positive | — | The model does not divide companies by size. |
 | `164` | Non-financial corporations other than SMEs | Not covered | — | Amount, positive | — | The model does not divide companies by size. |
 | `167` | Non-EEA countries activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
-| `168` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for non-EEA countries activities (memo item) | Not covered | — | Amount, positive | — | The model holds loans net of impairment, without non-performing exposures or accumulated impairment. |
+| `168` | Accumulated impairment, accumulated negative changes in fair value due to credit risk for non-EEA countries activities (memo item) | Aggregated | `corporate_loan_loss_allowance` | Amount, positive | Value at year end |  |
 | `180` | Loans and advances to credit institutions (excl. reverse repurchase loans) | Direct | `credit_institution_loans` | Amount, positive | Value at year end |  |
 | `181` | Domestic activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
 | `182` | Other EEA countries activities | Not covered | — | Amount, positive | — | The model has no breakdown by country. |
@@ -415,7 +459,7 @@ them too.
 | `207` | Equity instruments | Direct | `equity_instruments` | Amount, positive | Value at year end |  |
 | `211` | Other assets | Direct | `other_assets` | Amount, positive | Value at year end |  |
 | `220` | Total Assets | Aggregated | `cash` + `reverse_repo_loans` + `household_loans` + `corporate_loans` + `credit_institution_loans` + `other_financial_corporations_loans` + `central_bank_loans` + `government_loans` + `derivative_assets` + `reserve_securities` + `other_securities` + `equity_instruments` + `other_assets` | Amount, positive | Value at year end |  |
-| `230` | Undrawn committed credit lines | Not covered | — | Amount, positive | — | The model takes the drawdown of a scenario as an amount and does not project the undrawn lines. |
+| `230` | Undrawn committed credit lines | Direct | `undrawn_credit_lines` | Amount, positive | Value at year end |  |
 | `240` | Loans and advances to group entities not within the prudential scope of consolidation (excl. reverse repurchase loans) | Not covered | — | Amount, positive | — | The model has no breakdown by group entity. |
 
 ### `P01.02` Liabilities
@@ -461,7 +505,7 @@ them too.
 | `280` | Asset backed securities | Direct | `asset_backed_securities` | Amount, positive | Value at year end |  |
 | `310` | Other long-term secured debt securities | Direct | `other_secured_debt` | Amount, positive | Value at year end |  |
 | `340` | Total debt securities issued | Aggregated | `short_term_unsecured_debt` + `short_term_secured_debt` + `additional_tier_1` + `tier_2` + `other_subordinated_debt` + `senior_non_preferred` + `senior_holdco` + `senior_preferred` + `covered_bonds` + `asset_backed_securities` + `other_secured_debt` | Amount, positive | Value at year end |  |
-| `350` | o/w (original maturity >=3 year) | Not covered | — | Amount, positive | — | The model projects debt by its residual maturity, with no total by original maturity. |
+| `350` | o/w (original maturity >=3 year) | Direct | `long_original_maturity_debt` | Amount, positive | Value at year end |  |
 | `360` | Derivatives | Direct | `derivative_liabilities` | Amount, positive | Value at year end |  |
 | `370` | Total equity | Direct | `equity` | Amount, positive | Value at year end |  |
 | `381` | Other liabilities | Direct | `other_liabilities` | Amount, positive | Value at year end |  |
@@ -487,8 +531,8 @@ them too.
 
 | Row | Label | Coverage | Model items | Unit and sign | Annual value | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `010` | Deposits covered by a Deposit Guarantee Scheme according to Directive 2014/49/EU or an equivalent deposit guarantee scheme in a third country. | Not covered | — | Amount, positive | — | The model does not divide deposits by guarantee scheme. The rows can support the choice of the outflow rates. |
-| `020` | Deposits not covered by a Deposit Guarantee Scheme according to Directive 2014/49/EU or an equivalent deposit guarantee scheme in a third country. | Not covered | — | Amount, positive | — | The model does not divide deposits by guarantee scheme. The rows can support the choice of the outflow rates. |
+| `010` | Deposits covered by a Deposit Guarantee Scheme according to Directive 2014/49/EU or an equivalent deposit guarantee scheme in a third country. | Direct | `guaranteed_deposits` | Amount, positive | Value at year end |  |
+| `020` | Deposits not covered by a Deposit Guarantee Scheme according to Directive 2014/49/EU or an equivalent deposit guarantee scheme in a third country. | Direct | `unguaranteed_deposits` | Amount, positive | Value at year end |  |
 | `030` | Deposit-like financial instruments which are like deposits but not deposits and are sold to retail customers. | Not covered | — | Amount, positive | — | The model does not single out instruments sold to retail customers. |
 
 ### `P02.02` Public sector and central bank funding

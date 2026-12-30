@@ -52,10 +52,12 @@ liquidity reserve and its LCR and NSFR ratios move over 36 months, in a base
 case and under stress, before and after emergency funding actions.
 
 The workbook is not here yet. The repository holds no VBA source under `src/`,
-no workbook and no validated result. What exists for the model is on paper, in
-the [methodology guides](docs/methodology/README.md): the method decisions, the
-register of the official sources, the map of the EBA funding plan templates and
-the contract of the monthly balance projection, which no code implements yet.
+no workbook and no validated result. What exists for the model is the method, in
+the [methodology guides](docs/methodology/README.md): the decisions, the
+register of the official sources, the map of the EBA funding plan templates,
+the contract of the inputs and the contracts of the core calculations. A
+[Python prototype](tests/prototype/README.md) runs five stress scenarios of an
+invented bank, to test the contracts before the workbook is written.
 Entries marked *Illustrative* only show a format. The
 [milestones](https://github.com/danielep71/K-FUNDING-PLAN/milestones) say what
 comes next.
@@ -186,7 +188,7 @@ Each workflow runs on the events of its `on:` block:
 ```text
 .github/   workflows, issue forms, labels, Dependabot and the Excel evidence policy
 docs/      methodology, release records, governance, setup, house style, licenses
-tests/     VBA harness and example suite, test cases, accuracy contracts, Python tests
+tests/     VBA harness and example suite, test cases, accuracy contracts, Python tests and prototype
 tools/     static checks, workbook build and Excel run, release and setup
 src/       the workbook's VBA source and macro-free template (reserved: not here yet)
 ```

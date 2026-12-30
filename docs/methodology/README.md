@@ -31,15 +31,15 @@ dataset:
 
 | Feature | Status | Calculation or input | Notes |
 | --- | --- | --- | --- |
-| Choice of one of five scenarios: Base, Idiosincratico, Sistemico, Combinato, Personalizzato | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | One scenario at a time; its factors are entered |
+| Choice of one of five scenarios: Base, Idiosincratico, Sistemico, Combinato, Personalizzato | Supported | [`CALC-03`](CALCULATION_CONTRACTS.md#scenario-and-stress) | One scenario at a time; its factors are entered |
 | Import of a funding plan in the EBA structure, kept as the official plan S00 | Supported | [EBA map](EBA_MAP.md), [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) | Annual and frozen: the engine never simulates or changes it. The bank gives apart [what the templates do not hold](EBA_MAP.md#what-the-templates-do-not-hold) |
 | Monthly values from annual ones | Supported | [#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45) | Linear, contractual schedule or a profile given by the bank; an estimated profile is declared |
-| Flows, projected balances and funding gap for 36 months | Supported | [`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection), [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Every month of every scenario balances |
-| Issuance limits for each of nine debt channels: market closure, ticket, annual ceiling, market share, collateral | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | A channel can be disabled; a missing ceiling is never unlimited capacity. Retained issuance adds collateral and no cash |
-| Emergency actions, with shared collateral, maturity and repayment | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Additional repo, central bank, term deposits, institutional loan |
-| Liquidity reserve before and after the actions, and shortfall against the target | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Two separate measures: the capacity of the securities, and the net reserve. The cash of the income statement is excluded in the first cash flow mode; [#51](https://github.com/danielep71/K-FUNDING-PLAN/issues/51) and [#52](https://github.com/danielep71/K-FUNDING-PLAN/issues/52) bring it in |
-| LCR and NSFR, as management ratios | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Aggregated projections, before and after the actions; they do not replace the regulatory calculation |
-| Survival days, loan to deposit, wholesale share, encumbrance, top 10 depositors, MREL on TREA | Supported | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Management indicators |
+| Flows, projected balances and funding gap for 36 months | Supported | [`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection), [`CALC-06`](CALCULATION_CONTRACTS.md#reserve-and-shortfall) | Every month of every scenario balances |
+| Issuance limits for each of nine debt channels: market closure, ticket, annual ceiling, market share, collateral | Supported | [`CALC-04`](CALCULATION_CONTRACTS.md#issuance-channels) | A channel can be disabled; a missing ceiling is never unlimited capacity. Retained issuance adds collateral and no cash |
+| Emergency actions, with shared collateral, maturity and repayment | Supported | [`CALC-05`](CALCULATION_CONTRACTS.md#emergency-actions) | Additional repo, central bank, term deposits, institutional loan |
+| Liquidity reserve before and after the actions, and shortfall against the target | Supported | [`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection), [`CALC-06`](CALCULATION_CONTRACTS.md#reserve-and-shortfall) | Two separate measures: the capacity of the securities, and the net reserve. The cash of the income statement is excluded in the first cash flow mode; [#51](https://github.com/danielep71/K-FUNDING-PLAN/issues/51) and [#52](https://github.com/danielep71/K-FUNDING-PLAN/issues/52) bring it in |
+| LCR and NSFR, as management ratios | Supported | [`CALC-08`](CALCULATION_CONTRACTS.md#lcr), [`CALC-09`](CALCULATION_CONTRACTS.md#nsfr) | Aggregated projections, before and after the actions; they do not replace the regulatory calculation |
+| Survival days, loan to deposit, wholesale share, encumbrance, top 10 depositors, MREL on TREA | Supported | [`CALC-06`](CALCULATION_CONTRACTS.md#reserve-and-shortfall), [`CALC-10`](CALCULATION_CONTRACTS.md#other-indicators) | Management indicators |
 | Funding cost, FTP, NII, ΔNII, ΔEVE and result before tax | Supported | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) | ΔEVE is a linear estimate on two aggregates |
 | Ladder: daily for the first month, then month ends | Supported | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) | A peak inside a later month is not seen |
 | LCR and NSFR with prudential adjustments, CET1, MREL on TREA and on leverage | Supported | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) | The adjustments are entered |
@@ -50,10 +50,10 @@ dataset:
 | Dashboard with ten limits, and fourteen further checks | Supported | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | No weighted total score |
 | State of the opinion: draft, complete, or on another scenario | Supported | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | A complete form is neither a signature nor a check of the judgement |
 | Annual tables in the EBA structure by scenario, and differences from S00 | Supported | [#46](https://github.com/danielep71/K-FUNDING-PLAN/issues/46) | Labelled as simulated; a row that is not covered is shown as not available |
-| Opening balances, monthly plan, maturities and renewal rates | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | A missing value is reported and never read as zero |
-| Stress factors, coefficients, outflow rates, limits and warnings | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Management choices to calibrate, not regulatory coefficients, except a rate that cites a registered source |
-| Issuance capacity, market size and bank's market share | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Demand does not react to the price |
-| Amount, start, maturity, renewal and cost of each action | Entered by the user | Core datasets, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | The access to each line needs evidence outside the workbook |
+| Opening balances, monthly plan, maturities and renewal rates | Entered by the user | `DS-02` to `DS-10`, `DS-13` | A missing value is reported and never read as zero |
+| Stress factors, coefficients, outflow rates, limits and warnings | Entered by the user | `DS-02`, `DS-03`, `DS-06`, `DS-14` to `DS-16`, `DS-18` | Management choices to calibrate, not regulatory coefficients, except a rate that cites a registered source |
+| Issuance capacity, market size and bank's market share | Entered by the user | `DS-11`, `DS-12` | Demand does not react to the price |
+| Amount, start, maturity, renewal and cost of each action | Entered by the user | `DS-17` | The access to each line needs evidence outside the workbook |
 | Judgements, reasons and conditions of the opinion | Entered by the user | [#41](https://github.com/danielep71/K-FUNDING-PLAN/issues/41) | No macro fills them in |
 | Regulatory reporting, and import or export in the supervisory format | Not supported | — | The EBA tables are for analysis only |
 | Regulatory calculation of LCR, NSFR, own funds and MREL | Not supported | — | Eligibility, caps and filters stay in the bank's official systems |
@@ -85,9 +85,9 @@ stays until the issue that replaces it:
 
 | Illustrative entry | Where | Replaced in |
 | --- | --- | --- |
-| Source `SRC-01`, which `CALC-01` cites | [Sources](SOURCES.md#register) | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
-| Dataset `DS-01`, its fields and validation rule `DV-01` | [Data contract](DATA_CONTRACT.md) and `data-contract.json` | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) |
-| Calculation `CALC-01`, with its validation matrix and traceability rows | [Calculation contracts](CALCULATION_CONTRACTS.md#contract-template), [validation plan](VALIDATION_PLAN.md#validation-matrix) | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
+| Source `SRC-01`, which `CALC-01` cites | [Sources](SOURCES.md#register) | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
+| Dataset `DS-01`, its fields and validation rule `DV-01` | [Data contract](DATA_CONTRACT.md) and `data-contract.json` | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
+| Calculation `CALC-01`, with its validation matrix and traceability rows | [Calculation contracts](CALCULATION_CONTRACTS.md#contract-template), [validation plan](VALIDATION_PLAN.md#validation-matrix) | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
 | Cases `illustrative-format-example` and `illustrative-file-import-example`, with their derivation scripts | [Test cases](TEST_CASES.md) | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
 | Accuracy contract `ACC-01` and invariant `INV-01` | `tests/accuracy/contracts.json` | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |
 | `CaseIllustrativeResults` and the relation tests | `TEST_Examples.bas` and `TEST_Relations.bas` in `tests/modules/` | [#16](https://github.com/danielep71/K-FUNDING-PLAN/issues/16) |

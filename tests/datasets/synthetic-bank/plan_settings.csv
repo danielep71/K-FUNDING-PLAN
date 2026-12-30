@@ -1,0 +1,2 @@
+plan_id,reference_date,reporting_currency,amount_step,monthly_tolerance,cash_flow_mode,reserve_horizon_days,target_reserve,repo_return_months,inflow_cap,daily_absorption,other_encumbered_assets,floating_loan_share,asset_duration,funding_duration,liquidity_premium,tax_rate,trea,rwa_density,eligible_resources,mrel_trea_target,cet1,cet1_target,leverage_adjustment,mrel_leverage_target
+synthetic-bank,2027-12-31,EUR,1000,1,LIQUIDITY ONLY,30,1100000000,12,0.75,9000000,930000000,0.45,2.6,1.9,0.004,0.3,4600000000,0.5,1420000000,0.235,640000000,0.105,410000000,0.06
