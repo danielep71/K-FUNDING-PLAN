@@ -129,7 +129,8 @@ group have different inputs.
 Before step 1 the program checks the files with the
 [reference validator](../../docs/methodology/DATA_CONTRACT.md#reference-validator)
 and applies the import rules `DV-02` to `DV-06`, `DV-09`, `DV-12` and `DV-13`.
-`DV-07`, `DV-08`, `DV-10` and `DV-11` concern inputs that it does not read yet.
+The others concern inputs that only `engine.py` reads: it applies `DV-08`, `DV-11`
+and `DV-14` in `read`, `DV-07` in `draw_lines` and `DV-10` in `use_actions`.
 
 It works with `Decimal` and compares every bound exactly, without the tolerance
 that the contract gives to the same comparisons in `Double`.
