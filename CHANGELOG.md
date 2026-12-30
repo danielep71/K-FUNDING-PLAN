@@ -82,8 +82,7 @@ Use only the categories an entry needs.
   calculates the monthly balances, the cash position, the net liquidity reserve
   and the uncovered need of the synthetic bank over 36 months, as `CALC-02`
   says, and `--stress` adds the movements of a stress. It is a prototype in
-  Python, without the result, the emergency actions and the ratios, and it
-  validates no rule
+  Python, and it validates no rule
   ([#76](https://github.com/danielep71/K-FUNDING-PLAN/issues/76)).
 - The calculation contracts of the core engine are written, from `CALC-03` to
   `CALC-11`: the scenario and its stress, the nine issuance channels with their
@@ -92,12 +91,18 @@ Use only the categories an entry needs.
   the NSFR, the other indicators, and the checks with the outcome against each
   limit. Each rule names its source or says that it is a management choice, and
   a ratio without a denominator is never within its limit. The data contract
-  gains the use and the haircut of the issues that the bank keeps. No code
-  calculates these contracts yet, except the term deposits under stress in the
-  prototype. The bank gives its term deposits and the new ones of each month, so
-  that a deposit that is not renewed leaves once
+  gains the use and the haircut of the issues that the bank keeps. The bank gives
+  its term deposits and the new ones of each month, so that a deposit that is not
+  renewed leaves once
   ([#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13),
   [#89](https://github.com/danielep71/K-FUNDING-PLAN/issues/89)).
+- The prototype runs the five scenarios. `python tests/prototype/engine.py` gives
+  the reserve, the shortfall, the LCR, the NSFR and the survival days of the
+  synthetic bank, before and after the four emergency actions, with the outcome
+  against each limit. Its README says that the method holds, and what the VBA
+  engine must take into account. The outcome of the LCR is now a breach in every
+  month in which the bank has no cash, because the ratio does not show it
+  ([#77](https://github.com/danielep71/K-FUNDING-PLAN/issues/77)).
 
 ### Changed
 

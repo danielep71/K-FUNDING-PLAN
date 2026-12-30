@@ -799,6 +799,9 @@ The line of the caps is `buffer_excess`, with a minus sign.
 - The rate of a repo follows its counterparty and collateral, and is an input.
   `DS-03.collateral_is_hqla` and `DS-17.collateral_is_hqla` are shown beside it.
 - An issue of the bank itself is never in the buffer: Article 7(3) excludes it.
+- In a month with a cash shortfall the ratio describes a bank that has already
+  failed to pay, and must not be read alone: step 9 of
+  [`CALC-11`](#checks-and-outcomes) makes its outcome a breach.
 - The inflows do not change with the scenario or with the actions.
 
 **Failure behaviour:** `lcr_status` holds one of these texts:
@@ -956,7 +959,7 @@ breach is a result.
 
 | Input | Dataset and field | Unit |
 | --- | --- | --- |
-| Results of every contract above | Their outputs and status texts | As stated there |
+| Results of every contract above, the cash shortfall of `CALC-02` included | Their outputs and status texts | As stated there |
 | Limit, warning and direction of each indicator | `DS-18.limit`, `DS-18.warning`, `DS-18.direction` | Unit of `DS-18.unit` |
 | Monthly tolerance | `DS-02.monthly_tolerance` | Reporting currency |
 
@@ -972,7 +975,7 @@ breach is a result.
 | 6 | Credit lines: the undrawn lines are never negative | Identity |
 | 7 | An amount passes a check within the monthly tolerance. When a check fails, every result of the scenario is withdrawn | Management choice |
 | 8 | Outcome of an indicator in a month: for a `MINIMUM`, `BREACH` below the limit, `WARNING` from the limit to below the warning, `WITHIN LIMIT` from the warning up; for a `MAXIMUM`, the opposite. A value equal to the limit is not a breach, and one equal to the warning is within the limit | Management choice |
-| 9 | The outcome reads the value after the actions. When the LCR before the actions is below its limit, its outcome is at least `WARNING`, with a note that it depends on the actions | [Decision on the LCR](#decisions) |
+| 9 | The outcome reads the value after the actions. When the LCR before the actions is below its limit, its outcome is at least `WARNING`, with a note that it depends on the actions. In a month with a cash shortfall, the outcome of the LCR is `BREACH` whatever its value: after the actions that is its outcome, and before them it counts as a ratio below its limit | [Decisions on the LCR](#decisions) |
 | 10 | An indicator without a value has the outcome `NOT CALCULATED`, which never counts as within the limit. `LIQUIDITY RESERVE` is the net liquidity reserve, and `FUNDING COST` has no value until the contract of [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14) gives it one | Management choice |
 | 11 | Outcome of the plan, for each indicator = the worst of its months, in the order `BREACH`, `NOT CALCULATED`, `WARNING`, `WITHIN LIMIT`, with the first month that has it. No total score adds the indicators | Management choice |
 
@@ -984,6 +987,12 @@ breach is a result.
 | Distance from the limit | `limit_distance` | Unit of the indicator | Indicator, month; positive on the side allowed | None |
 | Months in breach | `months_in_breach` | Number | Indicator | None |
 | First month of the outcome of the plan | `first_outcome_month` | Month | Indicator | None |
+
+For example, a buffer of 300 and net outflows of 250 give an LCR of 120%. With a
+cash shortfall of 400 the bank has already failed to pay, and the ratio does not
+say so: neither its buffer nor its outflows hold the 400. The value stays 120%
+and the outcome is `BREACH`. An action that brings 100 of cash against 100 of the
+buffer then lowers the ratio to 80%, while the shortfall falls to 300.
 
 **Limits and non-goals:** the checks show that the results agree with each other
 and with their inputs, not that the inputs are right. The dashboard, its further
@@ -1030,3 +1039,4 @@ steps in the [traceability table](VALIDATION_PLAN.md#traceability).
 | 2026-12-30 | The LCR reads a buffer built by class of asset, with its haircuts and caps, and not the net liquidity reserve. A bridge explains the difference | The reserve holds assets that the buffer does not admit, and has no caps | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
 | 2026-12-30 | In the NSFR the cash of an action and the collateral that it pledges follow the residual maturity of the action. Every other item keeps one average factor | A 12-month loan is stable funding on its first day and not in its last six months. The inputs hold no residual maturity for the other items | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
 | 2026-12-30 | A ratio without a denominator has no value and is never within the limit | A blank or a zero can be read as a good result | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
+| 2026-12-30 | The outcome of the LCR is a breach in every month with a cash shortfall. The ratio itself does not change | The shortfall is in no ratio, so the LCR of a bank that cannot pay could be within its limit, and an action that lowers the shortfall could look like a loss of liquidity | [#77](https://github.com/danielep71/K-FUNDING-PLAN/issues/77) |

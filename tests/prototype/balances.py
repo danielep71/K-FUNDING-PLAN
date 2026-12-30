@@ -2,9 +2,10 @@
 """Project the monthly balances and the liquidity of a bank, as CALC-02 says.
 
 A prototype of docs/methodology/CALCULATION_CONTRACTS.md, CALC-02, in LIQUIDITY
-ONLY mode and before the emergency actions. The contract rules: a comment names
-the step that each part applies, and tests/prototype/README.md lists the steps
-and what is left out. It is not the product, whose engine is in VBA.
+ONLY mode. The contract rules: a comment names the step that each part applies,
+and tests/prototype/README.md lists the steps and what is left out. It is not
+the product, whose engine is in VBA. Run alone it projects the plan of the bank,
+with no scenario, no limit on the issuance and no action: engine.py adds them.
 
 It reads a folder with the files of the data contract, by default the synthetic
 bank, and, with --stress, a file of movements to add to the plan. It prints one
@@ -19,6 +20,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import datetime
 import io
@@ -85,6 +87,16 @@ class Movements:
     def cash(self) -> Decimal:
         """The movements that move cash, with the sign of the balance."""
         return self.new_business - self.maturities - self.early_repayments + self.cash_changes
+
+
+@dataclass(frozen=True)
+class Flow:
+    """What the emergency actions do to an item in a month (step 14)."""
+
+    collected: Decimal = ZERO
+    repaid: Decimal = ZERO
+    # The part of the opening balance that the actions brought.
+    held: Decimal = ZERO
 
 
 @dataclass
@@ -181,12 +193,18 @@ class Bank:
         tables = {name: [empty[name] | row
                          for row in csv.DictReader(io.StringIO(data.decode("utf-8")))]
                   for name, data in files.items()}
+        self.tables = tables
+        # What engine.py adds: the issuance placed, the effects of the actions by item and
+        # month, and the market value that they pledge by class and month.
+        self.issued: dict[tuple[str, int], Decimal] | None = None
+        self.flows: dict[tuple[str, int], Flow] = {}
+        self.pledged: dict[tuple[str, int], Decimal] = {}
         self.settings: Row = tables["plan_settings.csv"][0]
         self.items = {row["item"]: row for row in tables["balance_items.csv"]}
         self.plan = {(row["item"], int(row["month"])): dict(row)
                      for row in tables["item_plan.csv"]}
         self.classes = {row["asset_class"]: row for row in tables["reserve_classes.csv"]}
-        self.reserve = {(row["asset_class"], int(row["month"])): row
+        self.reserve = {(row["asset_class"], int(row["month"])): dict(row)
                         for row in tables["reserve_plan.csv"]}
         self.outside = {int(row["month"]): number(row, "cash_outside_reserve")
                         for row in tables["month_plan.csv"]}
@@ -198,6 +216,14 @@ class Bank:
         self.check_dates()
         self.check_securities()
         self.check_term_deposits()
+
+    def copy(self) -> Bank:
+        """The same bank, whose plan can change without a change of this one."""
+        twin = copy.copy(self)
+        twin.plan = {key: dict(row) for key, row in self.plan.items()}
+        twin.reserve = {key: dict(row) for key, row in self.reserve.items()}
+        twin.flows, twin.pledged = dict(self.flows), dict(self.pledged)
+        return twin
 
     def check_dates(self) -> None:
         """DV-03: the plan starts at the end of a month."""
@@ -271,12 +297,15 @@ class Bank:
 
     def placed(self, channel: str, month: int) -> Decimal:
         """The issuance of the plan, all placed; a disabled channel issues nothing (step 4)."""
+        if self.issued is not None:
+            return self.issued[channel, month]
         if self.channels[channel, (month - 1) // 12 + 1]["enabled"] == "false":
             return ZERO
         return number(self.plan[channel, month], "new_business")
 
-    def debt_flows(self) -> tuple[dict[tuple[str, int], Decimal], dict[tuple[str, int], Decimal]]:
-        """The maturities and the early repayments of long-term debt, by item and month."""
+    def security_flows(self) -> tuple[dict[tuple[str, int], Decimal],
+                                      dict[tuple[str, int], Decimal]]:
+        """The maturities and the early repayments of the securities of DS-05."""
         due: dict[tuple[str, int], Decimal] = defaultdict(Decimal)
         early: dict[tuple[str, int], Decimal] = defaultdict(Decimal)
         for row in self.securities:
@@ -286,6 +315,11 @@ class Bank:
             elif row["maturity_date"]:
                 due[row["item"], self.months_after_start(row["maturity_date"])] += number(
                     row, "carrying_amount")
+        return due, early
+
+    def debt_flows(self) -> tuple[dict[tuple[str, int], Decimal], dict[tuple[str, int], Decimal]]:
+        """Those of the securities, and the maturities of the issues of the plan."""
+        due, early = self.security_flows()
         for channel in DEBT:
             for month in range(1, MONTHS + 1):
                 years = self.channels[channel, (month - 1) // 12 + 1]["original_maturity_years"]
@@ -325,7 +359,7 @@ def reserve_classes(bank: Bank, month: int) -> dict[str, ReserveClass]:
     for name, row in bank.classes.items():
         plan = bank.reserve[name, month]
         in_time = plan["eligible"] == "true" and int(row["days_to_cash"]) <= horizon
-        pledged = number(plan, "pledged_market_value")
+        pledged = number(plan, "pledged_market_value") + bank.pledged.get((name, month), ZERO)
         held[name] = ReserveClass(number(plan, "market_value") - pledged, pledged,
                                   1 - number(plan, "haircut") if in_time else ZERO)
     return held
@@ -343,13 +377,18 @@ def item_movements(bank: Bank, before: Month, number_: int) -> dict[str, Movemen
                           number(row, "early_repayments"), number(row, "cash_changes"),
                           number(row, "non_cash_result"), number(row, "non_cash_equity"))
         if row["planned_balance"]:
-            # Step 3: what matures leaves, and the plan sets what comes back.
-            left = balance - moved.maturities
+            # Step 3: what matures leaves, and the plan sets what comes back. The balance is the
+            # one before the actions in both runs (step 14).
+            left = balance - bank.flows.get((item, number_), Flow()).held - moved.maturities
             moved.new_business = max(ZERO, number(row, "planned_balance") - left)
             moved.early_repayments = max(ZERO, left - number(row, "planned_balance"))
         if item in DEBT:
             moved.new_business = bank.placed(item, number_)
             moved.maturities, moved.early_repayments = due[item, number_], early[item, number_]
+        # Step 14: the cash of an action is new business, and its repayment a maturity.
+        flow = bank.flows.get((item, number_), Flow())
+        moved.new_business += flow.collected
+        moved.maturities += flow.repaid
         held[item] = moved
     for row in bank.transfers:
         if int(row["month"]) == number_:
@@ -519,6 +558,11 @@ def project(files: Mapping[str, bytes], stress: Sequence[Row] = ()) -> list[Mont
         raise ProjectionError("INCOMPLETE DATA" if mode == "SIMPLIFIED" else "INVALID INPUT",
                               f"the mode {mode} cannot run")
     bank.stress(stress)
+    return project_bank(bank)
+
+
+def project_bank(bank: Bank) -> list[Month]:
+    """The projection of a bank already read, with what engine.py has added to it."""
     months = [opening(bank)]
     for _ in range(MONTHS):
         months.append(next_month(bank, months[-1]))
