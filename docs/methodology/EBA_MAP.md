@@ -5,8 +5,8 @@ the model, and which rows the model does not cover. The import of the
 official plan ([#45](https://github.com/danielep71/K-FUNDING-PLAN/issues/45))
 and the annual tables by scenario
 ([#46](https://github.com/danielep71/K-FUNDING-PLAN/issues/46)) will read it,
-and the [data contract](DATA_CONTRACT.md) will cite its codes. Nothing reads
-it yet.
+and the [data contract](DATA_CONTRACT.md) cites its codes. No
+calculation reads it yet.
 
 The templates are Annex II of EBA/GL/2019/05
 ([`SRC-05`](SOURCES.md#register)), and the instructions are its Annex I
@@ -138,7 +138,8 @@ sheet. It enters no total, no [aggregate](#aggregates) and no balance check:
   Articles 24(1) and 25(1)), and for a deposit of a non-financial customer or
   a public body from 40% to 20% (`SRC-02`, Article 28(1)). The guaranteed
   share alone therefore does not decide the rate.
-- [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) defines the inputs of these items, and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the rules of the last
+- The [data contract](DATA_CONTRACT.md) holds the inputs of these items, and
+  [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) defines the rules of the last
   four rows of the table.
 
 `P01.01` `035` and `105` stay out. The model holds no credit stage and no
@@ -205,7 +206,8 @@ unlimited capacity. The three secured channels never use the same asset twice.
 
 The prototype starts from the liquidity reserve, with three issuance channels,
 and not from a full balance sheet. Most of the model items are therefore new.
-[`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection) gives each one its roll-forward, [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
+[`CALC-02`](CALCULATION_CONTRACTS.md#balance-projection) gives each one its roll-forward, the
+[data contract](DATA_CONTRACT.md) its inputs and [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) the
 limits of its channel. A bank that does not use an instrument enters zero or
 disables the channel: a missing value is not zero.
 
@@ -393,7 +395,7 @@ for the same quantity.
 
 The default groups of the calculations and the reports. A group never replaces
 its items, and changing a group does not change the map of the rows.
-[#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) makes them inputs, so that a report can group the items in another
+Dataset [`DS-19`](DATA_CONTRACT.md) makes them inputs, so that a report can group the items in another
 way; each calculation contract names the group that it uses.
 
 <!-- BEGIN generated: eba-map-aggregates -->

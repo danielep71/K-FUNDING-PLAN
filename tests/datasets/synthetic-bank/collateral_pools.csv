@@ -1,0 +1,4 @@
+pool,available_amount,haircut,overcollateralisation
+COVER POOL,1150000000,0.12,0.1
+SECURITISATION,400000000,0.2,0.15
+OTHER,260000000,0.35,0

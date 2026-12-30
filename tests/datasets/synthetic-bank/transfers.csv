@@ -1,0 +1,2 @@
+transfer_id,month,from_item,to_item,amount
+MOVE-01,7,equity_instruments,other_assets,4000000

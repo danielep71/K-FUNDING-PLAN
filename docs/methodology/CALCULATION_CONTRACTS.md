@@ -92,19 +92,19 @@ negative cash position is shown. A *result* is after tax unless stated.
 
 | Input | Dataset and field | Unit |
 | --- | --- | --- |
-| Opening balance of each item, except the loan items and `reserve_securities` | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Reporting currency |
-| Opening gross carrying amount and loss allowance of each loan item | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Reporting currency |
-| Reserve securities by class of asset: opening carrying amount, and market value and pledged market value by month | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12); actions and collateral from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Reporting currency |
-| Reserve securities by class of asset: eligible or not, and haircut, by month | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12); stress from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Yes or no; decimal fraction |
-| Reserve securities by class of asset: days needed to turn them into cash; reserve horizon, 30 by default | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Days |
-| Movements of each item and month, by the [terms below](#movements-of-each-item) | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12); stress, executed issuance and actions from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Reporting currency |
-| Planned balance of repo, interbank funding, central bank funding and short-term debt | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12); stress from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Reporting currency |
-| Annual rates of impairment charges and of impairment reversals of each loan item, and write-offs by month | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Decimal fraction; reporting currency |
-| Capital raised and distributions | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Reporting currency |
-| Cash outside the reserve, such as the minimum reserves held at the central bank | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Reporting currency |
-| Cash flow mode: `LIQUIDITY ONLY`, `SIMPLIFIED` or `INTEGRATED` | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | — |
+| Opening balance of each item, except the loan items and `reserve_securities` | `DS-03.opening_balance` | Reporting currency |
+| Opening gross carrying amount and loss allowance of each loan item | `DS-03.opening_gross_carrying_amount`, `DS-03.opening_loss_allowance` | Reporting currency |
+| Reserve securities by class of asset: opening carrying amount, and market value and pledged market value by month | `DS-06.opening_carrying_amount`, `DS-07.market_value`, `DS-07.pledged_market_value`; actions and collateral from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Reporting currency |
+| Reserve securities by class of asset: eligible or not, and haircut, by month | `DS-07.eligible`, `DS-07.haircut`; stress from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Yes or no; decimal fraction |
+| Reserve securities by class of asset: days needed to turn them into cash; reserve horizon, 30 by default | `DS-06.days_to_cash`, `DS-02.reserve_horizon_days` | Days |
+| Movements of each item and month, by the [terms below](#movements-of-each-item) | [Fields of the movements](#fields-of-the-movements); stress, executed issuance and actions from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Reporting currency |
+| Planned balance of repo, interbank funding, central bank funding and short-term debt | `DS-04.planned_balance`; stress from [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) | Reporting currency |
+| Annual rates of impairment charges and of impairment reversals of each loan item, and write-offs by month | `DS-03.annual_charge_rate`, `DS-03.annual_reversal_rate`, `DS-04.write_offs` | Decimal fraction; reporting currency |
+| Capital raised and distributions | `DS-04.new_business` and `DS-04.cash_changes` of `equity` | Reporting currency |
+| Cash outside the reserve, such as the minimum reserves held at the central bank | `DS-08.cash_outside_reserve` | Reporting currency |
+| Cash flow mode: `LIQUIDITY ONLY`, `SIMPLIFIED` or `INTEGRATED` | `DS-02.cash_flow_mode` | — |
 | Result by month, and its parts that need no cash in the month | [#14](https://github.com/danielep71/K-FUNDING-PLAN/issues/14), [#51](https://github.com/danielep71/K-FUNDING-PLAN/issues/51); required by `SIMPLIFIED` | Reporting currency |
-| Smallest step of the bank's figures, such as 0.01, 1,000 or 1,000,000, and monthly tolerance | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) | Reporting currency |
+| Smallest step of the bank's figures, such as 0.01, 1,000 or 1,000,000, and monthly tolerance | `DS-02.amount_step`, `DS-02.monthly_tolerance` | Reporting currency |
 
 **Rules:**
 
@@ -209,6 +209,18 @@ value:
   or loss of a sale is a non-cash change of the item, against equity.
 - Interest, fees, costs and taxes are not cash changes of any item: they are
   part of the result, and step 12 says whether their cash is counted.
+
+#### Fields of the movements
+
+Each field holds the plan of the bank, before the stress and the actions:
+
+| Items | Fields |
+| --- | --- |
+| Every item except those below | `DS-04`: `new_business`, `maturities`, `early_repayments`, `cash_changes`, and `non_cash_result` and `non_cash_equity` for the non-cash changes, as far as the item has them |
+| The nine long-term debt items | Maturities: `DS-05.carrying_amount` in the month of `DS-05.maturity_date`, and the issues placed when `DS-11.original_maturity_years` ends inside the plan. Issuance planned, calls and buybacks: `DS-04.new_business` and `DS-04.early_repayments` |
+| `reserve_securities`, by class | `DS-07`: `purchases`, `redemptions`, `sales`, `transfers_market_value`, `transfers_carrying_amount`, `carrying_amount_result` and `carrying_amount_equity` |
+| `other_securities` | As the first row, with the opposite of `DS-07.transfers_carrying_amount` among the non-cash changes |
+| Items of a transfer without cash | `DS-10`: `from_item`, `to_item` and `amount` in its `month` |
 
 #### Items of the actions
 

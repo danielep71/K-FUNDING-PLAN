@@ -69,6 +69,15 @@ Use only the categories an entry needs.
   bank plans its funding: the rules, the EBA templates, the steps, the limits
   and a worked example. It gives the context and is not a source of the model
   ([#80](https://github.com/danielep71/K-FUNDING-PLAN/issues/80)).
+- The data contract defines every input of the core engine in 18 datasets, from
+  the opening balance sheet to the scenarios, the actions and the limits. Each
+  field has its unit, its limits, its row in the EBA templates or none, its
+  origin and the rule that brings months to a year, and each invalid input has a
+  stated outcome. The rules between rows and files, such as a complete key or an
+  enabled channel without a ceiling, are part of the contract, and
+  `python tools/check_data_contract.py --folder` checks them on a complete set.
+  A synthetic bank in `tests/datasets/synthetic-bank/` fills every field
+  ([#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12)).
 
 ### Changed
 
