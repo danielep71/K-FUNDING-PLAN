@@ -44,6 +44,9 @@ class ContractTest(unittest.TestCase):
         ("balance_items.csv", "household_loans,,4200000000", "household_loans,,4.2e9", "DC-TYPE"),
         ("balance_items.csv", "household_loans,,4200000000,60000000",
          "household_loans,,4200000000,4200000001", "DC-ORDER"),
+        # More term deposits than deposits, and more new ones than new deposits.
+        ("balance_items.csv", "0.25,1300000000", "0.25,4700000001", "DC-ORDER"),
+        ("item_plan.csv", "0.009,110000000", "0.009,111600001", "DC-ORDER"),
         ("plan_settings.csv", "LIQUIDITY ONLY", "CASH ONLY", "DC-VALUE"),
         ("reserve_plan.csv", "LEVEL 1,0,985000000,210000000,true,0.03",
          "LEVEL 1,0,985000000,210000000,true,1.03",

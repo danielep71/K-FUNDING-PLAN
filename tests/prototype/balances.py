@@ -197,6 +197,7 @@ class Bank:
         self.tolerance = number(self.settings, "monthly_tolerance")
         self.check_dates()
         self.check_securities()
+        self.check_term_deposits()
 
     def check_dates(self) -> None:
         """DV-03: the plan starts at the end of a month."""
@@ -225,6 +226,23 @@ class Bank:
             if abs(difference) > (len(amounts) + 1) * number(self.settings, "amount_step") / 2:
                 raise ProjectionError("INVALID INPUT", f"the securities of {item} differ from "
                                                        f"its opening balance by {difference}")
+
+    def check_term_deposits(self) -> None:
+        """DV-12 and DV-13: no renewal above the new ones, no maturity above what there is."""
+        for item, row in self.items.items():
+            if not row["opening_term_deposits"]:
+                continue
+            held = number(row, "opening_term_deposits")
+            for month in range(1, MONTHS + 1):
+                plan = self.plan[item, month]
+                new, due = number(plan, "new_term_deposits"), number(plan, "maturities")
+                if due * number(plan, "planned_renewal_rate") > new:
+                    raise ProjectionError("INVALID INPUT", f"month {month}: {item} renews more "
+                                                           "than its new term deposits")
+                if due > held:
+                    raise ProjectionError("INVALID INPUT", f"month {month}: {due} of {item} fall "
+                                                           f"due, and the term deposits are {held}")
+                held += new - due
 
     def stress(self, movements: Sequence[Row]) -> None:
         """Add the movements of a stress to the plan of the items."""

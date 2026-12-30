@@ -207,6 +207,7 @@ Read from `balance_items.csv`, delimited text in `UTF-8`, with `,` between cells
 | `operational_outflow_rate` | Decimal | Decimal fraction | No | 0 to 1 | — | Assumption of the assessment | One value, not by month | 30-day outflow rate of the operational share |
 | `collateral_is_hqla` | `true` or `false` | — | No | Any | — | Given by the bank | One value, not by month | Whether the collateral of the existing stock qualifies as HQLA |
 | `rate_beta` | Decimal | Decimal fraction | No | 0 to 1 | — | Estimated | One value, not by month | Part of a rate shock that reaches the cost of the deposits |
+| `opening_term_deposits` | Decimal | Reporting currency | No | ≥ 0 | — | Given by the bank | Value at year end | Part of `opening_balance` with a maturity date |
 | `maturities_after_plan` | Decimal | Reporting currency | No | ≥ 0 | — | Contractual | One value, not by month | Maturities of the month after the plan, for the 30-day outflows of month 36 |
 
 Rules of the dataset:
@@ -219,9 +220,10 @@ Rules of the dataset:
 - `guaranteed_share` and `guaranteed_outflow_rate`: required when `item` is in the list `deposit_items`, and empty in every other row.
 - `operational_share` and `operational_outflow_rate`: required when `item` is `other_financial_corporations_deposits`, and empty in every other row.
 - `collateral_is_hqla`: required when `item` is `repo_funding` or `central_bank_repo`, and empty in every other row.
-- `rate_beta`: required when `item` is in the list `customer_deposit_items`, and empty in every other row.
+- `rate_beta` and `opening_term_deposits`: required when `item` is in the list `customer_deposit_items`, and empty in every other row.
 - `maturities_after_plan`: required when `item` is in the list `stressed_funding_items`, and empty in every other row.
 - `opening_loss_allowance` is not above `opening_gross_carrying_amount`, when both are given.
+- `opening_term_deposits` is not above `opening_balance`, when both are given.
 
 ### `DS-04` Monthly plan of each item
 
@@ -241,7 +243,8 @@ Read from `item_plan.csv`, delimited text in `UTF-8`, with `,` between cells and
 | `non_cash_equity` | Decimal | Reporting currency | No | Any | — | Estimated | Sum of the months of the year | Change of value recorded directly in equity, with the sign of the change of the balance |
 | `retained_issuance` | Decimal | Reporting currency | No | ≥ 0 | `P05.00 0200`, `P05.00 0230`, `P05.00 0260` | Given by the bank | Sum of the months of the year | Issued and kept: collateral, and no cash |
 | `annual_rate` | Decimal | Decimal fraction per year | No | -1 to 1 | Row of the item | Estimated | Average rate, weighted by the balances at year end | Average yield of a loan item or cost of a funding item. Repurchase agreements have no EBA row |
-| `planned_renewal_rate` | Decimal | Decimal fraction | No | 0 to 1 | — | Given by the bank | Used by month only | Share of the maturing term deposits that the plan renews, already in `new_business` |
+| `new_term_deposits` | Decimal | Reporting currency | No | ≥ 0 | — | Given by the bank | Sum of the months of the year | Term deposits taken in the month, renewals included, already in `new_business` |
+| `planned_renewal_rate` | Decimal | Decimal fraction | No | 0 to 1 | — | Given by the bank | Used by month only | Share of the maturing term deposits that the plan renews, already in `new_term_deposits` |
 | `estimated_renewal_rate` | Decimal | Decimal fraction | No | 0 to 1 | — | Assumption of the assessment | Used by month only | Share that the independent assessment expects to be renewed |
 
 Rules of the dataset:
@@ -256,7 +259,8 @@ Rules of the dataset:
 - `non_cash_result` and `non_cash_equity`: required when `item` is in the list `non_cash_change_items`, and empty in every other row.
 - `retained_issuance`: required when `item` is in the list `secured_channels`, and empty in every other row.
 - `annual_rate`: required when `item` is in the list `rated_items`, and empty in every other row.
-- `planned_renewal_rate` and `estimated_renewal_rate`: required when `item` is in the list `customer_deposit_items`, and empty in every other row.
+- `new_term_deposits`, `planned_renewal_rate` and `estimated_renewal_rate`: required when `item` is in the list `customer_deposit_items`, and empty in every other row.
+- `new_term_deposits` is not above `new_business`, when both are given.
 
 ### `DS-05` Long-term debt securities outstanding
 
@@ -686,9 +690,10 @@ workbook reports its own rule IDs, `DV-02` beside the code.
 | `DV-09` | A transfer of `DS-10` from an item to itself, between an asset and a liability, or between a long-term debt item and an item of another kind | `INVALID INPUT` |
 | `DV-10` | An action whose item is not one of [its items](CALCULATION_CONTRACTS.md#items-of-the-actions) | `INVALID INPUT` |
 | `DV-11` | A warning beyond its limit: below a minimum or above a maximum | `INVALID INPUT` |
-| `DV-12` | Term deposits that the plan renews, `maturities` × `planned_renewal_rate`, above `new_business` of the item in the month | `INVALID INPUT`, with the first item and month |
+| `DV-12` | Term deposits that the plan renews, `maturities` × `planned_renewal_rate`, above `new_term_deposits` of the item in the month | `INVALID INPUT`, with the first item and month |
+| `DV-13` | Maturities of the term deposits of an item, in a month, above the term deposits before them: `opening_term_deposits`, plus `new_term_deposits` and less `maturities` of the months before | `INVALID INPUT`, with the first item and month |
 
-- `DV-02` to `DV-12` stop the whole import. No row is left out, no value is
+- `DV-02` to `DV-13` stop the whole import. No row is left out, no value is
   corrected, and the workbook lists every finding.
 - An enabled channel without a ceiling is `INCOMPLETE DATA`, because its rule
   requires the ceiling. A disabled channel needs no value and issues nothing:
@@ -760,3 +765,4 @@ of a format, not a calibration.
 | 2026-12-29 | An action names one class of reserve securities, or the pool of the other collateral | The capacity falls by class, so the class must be known. An action with several classes is several actions | [#12](https://github.com/danielep71/K-FUNDING-PLAN/issues/12) |
 | 2026-12-30 | A call or buyback of long-term debt is a month of the security in `DS-05`, not an amount of its item in `DS-04` | An amount by item does not say which security ends, so the same debt could be repaid twice: once when called and once at maturity | [#76](https://github.com/danielep71/K-FUNDING-PLAN/issues/76) |
 | 2026-12-30 | Each pool says whether an issue that the bank keeps can be pledged, and at which haircut. An action can name those issues as its collateral | Without the two fields a retained issue had no use in the calculations, or an assumed one | [#13](https://github.com/danielep71/K-FUNDING-PLAN/issues/13) |
+| 2026-12-30 | The bank gives the term deposits inside the opening balance of each customer deposit item, and those that it takes in each month, apart from the net inflow of sight deposits | Without them the model does not know how much of a maturity has already left. An assumed share would hide the answer in a number that nobody gave | [#89](https://github.com/danielep71/K-FUNDING-PLAN/issues/89) |

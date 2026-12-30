@@ -128,6 +128,7 @@ def balance_items() -> Iterable[Row]:
             row["collateral_is_hqla"] = "true" if item == "repo_funding" else "false"
         if item in BETAS:
             row["rate_beta"] = BETAS[item]
+            row["opening_term_deposits"] = million(TERM_DEPOSITS[item])
         if item in MATURITIES:
             row["maturities_after_plan"] = million(MATURITIES[item])
         yield row
@@ -170,6 +171,9 @@ RATES = {
     "central_bank_repo": 0.0215, "central_bank_deposits": 0.0215, "interbank_funding": 0.024,
     "short_term_unsecured_debt": 0.027, "short_term_secured_debt": 0.025,
 }
+# The part of the opening balance with a maturity date.
+TERM_DEPOSITS = {"household_deposits": 1300, "corporate_deposits": 400, "government_deposits": 40,
+                 "other_financial_corporations_deposits": 120}
 RENEWALS = {"household_deposits": (0.86, 0.82), "corporate_deposits": (0.8, 0.72),
             "government_deposits": (0.9, 0.9),
             "other_financial_corporations_deposits": (0.7, 0.6)}
@@ -200,6 +204,10 @@ def movements(item: str, month: int) -> dict[str, object]:
         row["planned_balance"] = million(planned_balance(item, month))
     if item in NEW_BUSINESS:
         row["new_business"] = million(NEW_BUSINESS[item] * season)
+        if item in CUSTOMER_DEPOSITS:
+            # The term deposits stay level, unless the month takes less than what falls due.
+            row["new_term_deposits"] = million(min(NEW_BUSINESS[item] * season,
+                                                   MATURITIES[item]))
         row["early_repayments"] = million(EARLY_REPAYMENTS.get(item, 0))
     if item in CHANNELS:
         row["new_business"] = million(ISSUANCE.get((item, month), 0))
