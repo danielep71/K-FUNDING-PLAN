@@ -237,7 +237,7 @@ class RegistryTest(unittest.TestCase):
 
     def test_cases_must_fit_the_contract(self) -> None:
         cases: dict[str, dict[str, Any]] = {
-            "calculation CALC-09 is not declared": {"calculation": "CALC-09"},
+            "calculation CALC-99 is not declared": {"calculation": "CALC-99"},
             "case missing-case has no fixture": {"calibration_cases": ["missing-case"]},
             "case demo-illustrative-calibration tests CALC-03, not CALC-02":
                 {"calibration_cases": ["demo-illustrative-calibration"]},
@@ -750,8 +750,8 @@ class InvariantRegistryTest(unittest.TestCase):
 
     def test_an_unknown_calculation_case_or_quantity_is_a_finding(self) -> None:
         cases: list[tuple[dict[str, Any], str]] = [
-            ({**BOUNDS, "calculation": "CALC-09"},
-             "calculation CALC-09 is not declared by the calculation contracts"),
+            ({**BOUNDS, "calculation": "CALC-99"},
+             "calculation CALC-99 is not declared by the calculation contracts"),
             ({**BOUNDS, "cases": ["missing-case"]}, "case missing-case has no fixture"),
             ({**BOUNDS, "cases": ["demo-illustrative-calibration"]},
              "case demo-illustrative-calibration tests CALC-03, not CALC-02"),

@@ -367,11 +367,14 @@ def investor_shares() -> Iterable[Row]:
 
 
 def collateral_pools() -> Iterable[Row]:
-    for pool, amount, haircut, extra in (("COVER POOL", 1150, 0.12, 0.1),
-                                         ("SECURITISATION", 400, 0.2, 0.15),
-                                         ("OTHER", 260, 0.35, 0)):
+    # Free assets, haircut, overcollateralisation, and use and haircut of a retained issue.
+    for pool, amount, haircut, extra, eligible, retained in (
+            ("COVER POOL", 1150, 0.12, 0.1, "true", 0.1),
+            ("SECURITISATION", 400, 0.2, 0.15, "true", 0.18),
+            ("OTHER", 260, 0.35, 0, "false", 0)):
         yield {"pool": pool, "available_amount": million(amount), "haircut": haircut,
-               "overcollateralisation": extra}
+               "overcollateralisation": extra, "retained_eligible": eligible,
+               "retained_haircut": retained}
 
 
 # One value for each scenario, in the order of SCENARIOS.

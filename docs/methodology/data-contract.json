@@ -727,7 +727,13 @@
          "notes": "Haircut before the stress"},
         {"name": "overcollateralisation", "type": "decimal", "unit": "Decimal fraction", "required": true, "allowed": {"min": 0},
          "eba": null, "origin": "contractual", "aggregation": "fixed",
-         "notes": "Assets needed above the amount issued"}
+         "notes": "Assets needed above the amount issued"},
+        {"name": "retained_eligible", "type": "boolean", "unit": null, "required": true, "allowed": null,
+         "eba": null, "origin": "assumption", "aggregation": "fixed",
+         "notes": "Whether the actions can pledge an issue that the bank keeps"},
+        {"name": "retained_haircut", "type": "decimal", "unit": "Decimal fraction", "required": true, "allowed": {"min": 0, "max": 1},
+         "eba": null, "origin": "assumption", "aggregation": "fixed",
+         "notes": "Haircut of such an issue, before the stress"}
       ],
       "rules": [
         {"kind": "complete", "fields": ["pool"]}
@@ -848,7 +854,7 @@
          "notes": "Months without access to the market"},
         {"name": "access_after_reopening", "type": "decimal", "unit": "Decimal fraction", "required": true, "allowed": {"min": 0, "max": 1},
          "eba": null, "origin": "assumption", "aggregation": "fixed",
-         "notes": "Share of the capacity available after the closure"},
+         "notes": "Share of the planned issuance that the market takes after the closure"},
         {"name": "capacity_cut", "type": "decimal", "unit": "Decimal fraction", "required": true, "allowed": {"min": 0, "max": 1},
          "eba": null, "origin": "assumption", "aggregation": "fixed",
          "notes": "Part of the collateral capacity that is lost; 0 for an unsecured channel"},
@@ -903,15 +909,15 @@
         {"name": "outflow_rate", "type": "decimal", "unit": "Decimal fraction", "required": true, "allowed": {"min": 0, "max": 1},
          "eba": null, "origin": "assumption", "aggregation": "fixed",
          "notes": "30-day outflow rate when it falls due"},
-        {"name": "collateral_source", "type": "text", "unit": null, "required": false, "allowed": {"values": ["RESERVE", "OTHER"]},
+        {"name": "collateral_source", "type": "text", "unit": null, "required": false, "allowed": {"values": ["RESERVE", "OTHER", "RETAINED"]},
          "eba": null, "origin": "assumption", "aggregation": "fixed",
-         "notes": "Reserve securities, or the pool `OTHER` of `DS-13`"},
+         "notes": "Reserve securities, the pool `OTHER` of `DS-13`, or the issues that the bank keeps"},
         {"name": "asset_class", "type": "text", "unit": null, "required": false, "allowed": {"list": "asset_classes"},
          "eba": null, "origin": "assumption", "aggregation": "fixed",
          "notes": "Class of the reserve securities pledged"},
         {"name": "collateral_is_hqla", "type": "boolean", "unit": null, "required": false, "allowed": null,
          "eba": null, "origin": "assumption", "aggregation": "fixed",
-         "notes": "Whether the collateral qualifies as HQLA"}
+         "notes": "Whether the collateral qualifies as HQLA; an issue that the bank keeps never does"}
       ],
       "rules": [
         {"kind": "complete", "fields": ["action"]},
