@@ -936,7 +936,9 @@ month-end.
   renewed, as in [`CALC-03`](#scenario-and-stress).
 - The ten largest depositors do not leave faster than the others.
 
-**Failure behaviour:** `indicators_status` holds `COMPLETE` or `INCOMPLETE DATA`. Each
+**Failure behaviour:** `indicators_status` holds `COMPLETE` or `INCOMPLETE DATA`. A
+group of `DS-19` without a row is missing data, never a sum of zero: rule `DV-14`
+of the [data contract](DATA_CONTRACT.md) refuses it at the import. Each
 of `loan_to_deposit_status`, `wholesale_share_status`, `encumbrance_status`,
 `top_10_depositors_status` and `mrel_on_trea_status` holds `COMPLETE`, or
 `NO DENOMINATOR` when its denominator, step by step the customer deposits, the

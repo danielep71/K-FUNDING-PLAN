@@ -559,6 +559,32 @@ class RatioTest(unittest.TestCase):
         self.assertIsNone(found.after.results[1].survival_days)
         self.assertEqual(found.outcomes["SURVIVAL DAYS"].outcome, "NOT CALCULATED")
 
+    def test_a_missing_group_is_not_a_zero(self) -> None:
+        """DV-14: the wholesale share would be 100% without the customer deposits."""
+        header, *rows = FILES["aggregates.csv"].splitlines(keepends=True)
+
+        def without(*groups: str) -> Files:
+            kept = [row for row in rows if row.decode().split(",")[0] not in groups]
+            return {**FILES, "aggregates.csv": header + b"".join(kept)}
+        wrong, loan, everything = without("customer_deposits"), without(), {
+            **FILES, "aggregates.csv": header}
+        wrong["aggregates.csv"] += b"customer_loans,household_deposits\n"
+        loan["aggregates.csv"] += b"customer_deposits,household_loans\n"
+        for files, status, reason in (
+                (without("customer_loans"), "INCOMPLETE DATA", "group customer_loans has no"),
+                (without("customer_deposits"), "INCOMPLETE DATA",
+                 "group customer_deposits has no"),
+                (everything, "INCOMPLETE DATA", "group customer_loans has no"),
+                # When something is wrong and something else is missing, wrong comes first.
+                (wrong, "INVALID INPUT", "household_deposits cannot be in customer_loans"),
+                (loan, "INVALID INPUT", "household_loans cannot be in customer_deposits")):
+            with self.subTest(reason), self.assertRaises(ProjectionError) as caught:
+                engine.read(files)
+            self.assertEqual(caught.exception.status, status)
+            self.assertIn(reason, str(caught.exception))
+        # The other groups are for the reports, and a plan can leave them out.
+        engine.read(without("central_bank_funding"))
+
     def test_the_funding_gap(self) -> None:
         """The sum of the gaps is what the cash position has lost since month 0."""
         case = run(STRESS).before.case

@@ -103,6 +103,9 @@ Use only the categories an entry needs.
   engine must take into account. The outcome of the LCR is now a breach in every
   month in which the bank has no cash, because the ratio does not show it
   ([#77](https://github.com/danielep71/K-FUNDING-PLAN/issues/77)).
+- A plan without the groups of customer loans or customer deposits, which the
+  indicators read, is refused as incomplete: before, each missing group counted as
+  zero ([#93](https://github.com/danielep71/K-FUNDING-PLAN/issues/93)).
 
 ### Changed
 

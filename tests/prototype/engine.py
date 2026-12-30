@@ -29,6 +29,7 @@ import outcomes
 import scenario
 from balances import (
     BANK,
+    LOANS,
     ZERO,
     Bank,
     Month,
@@ -38,7 +39,7 @@ from balances import (
     project_bank,
     read_folder,
 )
-from ratios import Case, Ratios, funding_gap, ratios
+from ratios import FUNDING, Case, Ratios, funding_gap, ratios
 from scenario import RUN, Action
 
 
@@ -82,7 +83,22 @@ def read(files: Mapping[str, bytes]) -> Bank:
                 row, "limit"):
             raise ProjectionError("INVALID INPUT", f"the warning of {row['indicator']} is beyond "
                                                    "its limit")
+    check_groups(bank)
     return bank
+
+
+def check_groups(bank: Bank) -> None:
+    """DV-14: the groups that CALC-10 reads are there, with items of their kind."""
+    groups = {"customer_loans": LOANS, "customer_deposits": FUNDING}
+    held = {name: [row["item"] for row in bank.tables["aggregates.csv"]
+                   if row["aggregate"] == name] for name in groups}
+    for name, items in held.items():
+        wrong = [item for item in items if item not in groups[name]]
+        if wrong:
+            raise ProjectionError("INVALID INPUT", f"{wrong[0]} cannot be in {name}")
+    for name, items in held.items():
+        if not items:
+            raise ProjectionError("INCOMPLETE DATA", f"the group {name} has no item")
 
 
 def run(bank: Bank, name: str) -> Run:

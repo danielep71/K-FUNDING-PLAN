@@ -692,8 +692,9 @@ workbook reports its own rule IDs, `DV-02` beside the code.
 | `DV-11` | A warning beyond its limit: below a minimum or above a maximum | `INVALID INPUT` |
 | `DV-12` | Term deposits that the plan renews, `maturities` × `planned_renewal_rate`, above `new_term_deposits` of the item in the month | `INVALID INPUT`, with the first item and month |
 | `DV-13` | Maturities of the term deposits of an item, in a month, above the term deposits before them: `opening_term_deposits`, plus `new_term_deposits` and less `maturities` of the months before | `INVALID INPUT`, with the first item and month |
+| `DV-14` | A `DS-19` without the group `customer_loans` or the group `customer_deposits`, which `CALC-10` reads; an item of `customer_loans` that is not a loan, or one of `customer_deposits` that is not a funding item | `INCOMPLETE DATA` for a missing group, `INVALID INPUT` for a wrong item, with the group |
 
-- `DV-02` to `DV-13` stop the whole import. No row is left out, no value is
+- `DV-02` to `DV-14` stop the whole import. No row is left out, no value is
   corrected, and the workbook lists every finding.
 - An enabled channel without a ceiling is `INCOMPLETE DATA`, because its rule
   requires the ceiling. A disabled channel needs no value and issues nothing:
