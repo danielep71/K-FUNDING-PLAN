@@ -885,7 +885,7 @@ month-end.
 | --- | --- | --- |
 | 1 | Loan to deposit = `customer_loans` / `customer_deposits` | Management choice |
 | 2 | Wholesale funding = sum of the funding items that are not in `customer_deposits`. Wholesale share = wholesale funding / sum of all the funding items. Equity, derivatives and other liabilities are not funding here | Management choice |
-| 3 | Encumbered assets = `other_encumbered_assets` + for each class, carrying amount × pledged market value / market value, actions included + assets used by the issues placed and retained since month 1 − assets released + assets of the pool `OTHER` pledged by the actions + margins posted | Management choice |
+| 3 | Encumbered assets = `other_encumbered_assets` + for each class, carrying amount × pledged market value / market value, actions included, and zero when the market value is zero + assets used by the issues placed and retained since month 1 − assets released + assets of the pool `OTHER` pledged by the actions + margins posted | Management choice |
 | 4 | Encumbrance = encumbered assets / total assets | Management choice |
 | 5 | Top 10 depositors = `top_10_share` × `corporate_deposits` / `customer_deposits` | Management choice |
 | 6 | Risk exposure = `trea` + (`customer_loans` − `customer_loans` at month 0) × `rwa_density` | Management choice |
