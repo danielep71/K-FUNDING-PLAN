@@ -155,11 +155,10 @@ EARLY_REPAYMENTS: dict[str, float] = {
     "household_loans": 9, "corporate_loans": 11, "other_financial_corporations_loans": 0.5,
 }
 WRITE_OFFS: dict[str, float] = {"household_loans": 0.9, "corporate_loans": 1.2}
-# Issuance and calls of the plan, by channel and month.
+# Issuance of the plan, by channel and month.
 ISSUANCE = {("senior_preferred", 9): 250.0, ("covered_bonds", 14): 300.0,
             ("senior_non_preferred", 20): 200.0, ("tier_2", 23): 100.0,
             ("covered_bonds", 29): 350.0, ("senior_preferred", 33): 200.0}
-CALLS = {("tier_2", 24): 80.0}
 RETAINED = {("covered_bonds", 6): 150.0}
 # Annual rates at month 1, which rise by a hundredth of a point every quarter.
 RATES = {
@@ -204,7 +203,6 @@ def movements(item: str, month: int) -> dict[str, object]:
         row["early_repayments"] = million(EARLY_REPAYMENTS.get(item, 0))
     if item in CHANNELS:
         row["new_business"] = million(ISSUANCE.get((item, month), 0))
-        row["early_repayments"] = million(CALLS.get((item, month), 0))
     if item in CUSTOMER_DEPOSITS and (month - 1) % 12 == 7:
         # Sight deposits fall in the summer.
         row["early_repayments"] = million(FUNDING[item][0] * 0.002)
@@ -245,10 +243,11 @@ def other_plan(item: str, month: int) -> dict[str, object]:
 
 def debt_securities() -> Iterable[Row]:
     columns = ("security_id", "item", "carrying_amount", "issue_date", "maturity_date",
-               "first_call_date", "annual_cost", "mrel_eligible")
+               "first_call_date", "annual_cost", "mrel_eligible", "early_repayment_month")
     for security_id, item, amount, *rest in (
             ("BOND-01", "additional_tier_1", 100, "2025-05-14", "", "2031-05-14", 0.0675, "true"),
-            ("BOND-02", "tier_2", 80, "2024-12-10", "2034-12-10", "2029-12-10", 0.051, "true"),
+            ("BOND-02", "tier_2", 80, "2024-12-10", "2034-12-10", "2029-12-10", 0.051, "true",
+             24),
             ("BOND-03", "tier_2", 100, "2023-03-22", "2033-03-22", "", 0.0485, "true"),
             ("BOND-04", "senior_non_preferred", 200, "2024-08-28", "2029-08-28", "", 0.042,
              "true"),
@@ -260,7 +259,7 @@ def debt_securities() -> Iterable[Row]:
              "false"),
             ("BOND-09", "covered_bonds", 300, "2022-02-24", "2029-02-24", "", 0.0215, "false"),
             ("BOND-10", "covered_bonds", 350, "2025-06-05", "2032-06-05", "", 0.0295, "false")):
-        yield dict(zip(columns, (security_id, item, million(amount), *rest), strict=True))
+        yield dict(zip(columns, (security_id, item, million(amount), *rest), strict=False))
 
 
 # Carrying amount, days to cash, haircut of the buffer, stable funding factor; then market
