@@ -20,12 +20,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import io
 import sys
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,6 +51,8 @@ DEBT = ("additional_tier_1", "tier_2", "other_subordinated_debt", "senior_non_pr
         "other_secured_debt")
 # The fields of DS-04 that a stress can change.
 STRESSED = ("planned_balance", "new_business", "maturities", "early_repayments", "cash_changes")
+
+STRESS_COLUMNS = ("item", "month", "field", "change")
 
 
 class ProjectionError(Exception):
@@ -151,6 +154,13 @@ def number(row: Row, name: str) -> Decimal:
     return Decimal(row[name]) if row.get(name) else ZERO
 
 
+def is_amount(text: str) -> bool:
+    try:
+        return Decimal(text).is_finite()
+    except InvalidOperation:
+        return False
+
+
 class Bank:
     """The input files, read once and indexed by their keys."""
 
@@ -165,7 +175,11 @@ class Bank:
                 found[1].code) != "INVALID INPUT")
             name, finding = order[0]
             raise ProjectionError(check_data_contract.outcome(finding.code), f"{name}: {finding}")
-        tables = {name: list(csv.DictReader(io.StringIO(data.decode("utf-8"))))
+        # A file can leave out an optional column: its cells are then empty.
+        empty = {dataset.source: {field.name: "" for field in dataset.fields}
+                 for dataset in datasets}
+        tables = {name: [empty[name] | row
+                         for row in csv.DictReader(io.StringIO(data.decode("utf-8")))]
                   for name, data in files.items()}
         self.settings: Row = tables["plan_settings.csv"][0]
         self.items = {row["item"]: row for row in tables["balance_items.csv"]}
@@ -181,10 +195,45 @@ class Bank:
         self.transfers = tables["transfers.csv"]
         self.securities = tables["debt_securities.csv"]
         self.tolerance = number(self.settings, "monthly_tolerance")
+        self.check_dates()
+        self.check_securities()
+
+    def check_dates(self) -> None:
+        """DV-03: the plan starts at the end of a month."""
+        date = datetime.date.fromisoformat(self.settings["reference_date"])
+        if (date + datetime.timedelta(days=1)).day != 1:
+            raise ProjectionError("INVALID INPUT", f"the reference date {date} is not the last "
+                                                   "day of a month")
+
+    def check_securities(self) -> None:
+        """DV-06: the securities add up to their item, and end once and inside their life."""
+        start = self.settings["reference_date"]
+        held: dict[str, list[Decimal]] = {item: [] for item in DEBT}
+        for row in self.securities:
+            held[row["item"]].append(number(row, "carrying_amount"))
+            name, due, early = (row["security_id"], row["maturity_date"],
+                                row["early_repayment_month"])
+            if row["issue_date"] > start or (due and due <= start):
+                raise ProjectionError("INVALID INPUT", f"{name} of {row['item']} is not "
+                                                       f"outstanding on {start}")
+            if due and early and int(early) >= self.months_after_start(due):
+                raise ProjectionError("INVALID INPUT", f"{name} of {row['item']} has an early "
+                                      f"repayment in month {early}, not before its maturity on "
+                                      f"{due}")
+        for item, amounts in held.items():
+            difference = sum(amounts, ZERO) - number(self.items[item], "opening_balance")
+            if abs(difference) > (len(amounts) + 1) * number(self.settings, "amount_step") / 2:
+                raise ProjectionError("INVALID INPUT", f"the securities of {item} differ from "
+                                                       f"its opening balance by {difference}")
 
     def stress(self, movements: Sequence[Row]) -> None:
         """Add the movements of a stress to the plan of the items."""
         for row in movements:
+            if not all(row.get(name) for name in STRESS_COLUMNS) or not is_amount(row["change"]):
+                raise ProjectionError("INVALID INPUT", "stress: each row needs "
+                                      f"{', '.join(STRESS_COLUMNS)}, and change is a number")
+            if not row["month"].isdecimal():
+                raise ProjectionError("INVALID INPUT", f"stress: {row['month']} is not a month")
             item, name = row["item"], row["field"]
             planned = self.plan.get((item, int(row["month"])))
             if name not in STRESSED or planned is None or not planned[name]:

@@ -105,6 +105,17 @@ class PlanTest(PrototypeTest):
                 self.assertStatus("INVALID INPUT", reason, FILES, [{**row, **bad}])
 
 
+def without(name: str, *columns: str) -> dict[str, bytes]:
+    """The files of the bank, with a file that has not some of its columns."""
+    rows = list(csv.DictReader(io.StringIO(FILES[name].decode())))
+    out = io.StringIO()
+    writer = csv.DictWriter(out, [key for key in rows[0] if key not in columns],
+                            extrasaction="ignore", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return {**FILES, name: out.getvalue().encode()}
+
+
 class MovementTest(PrototypeTest):
     """One rule at a time, against the plan of the synthetic bank."""
 
@@ -220,6 +231,39 @@ class MovementTest(PrototypeTest):
 
 
 class StatusTest(PrototypeTest):
+    def test_an_optional_column_can_be_left_out(self) -> None:
+        # Without the column no security is called, so tier 2 keeps the 80 of month 24.
+        months = project(without("debt_securities.csv", "early_repayment_month",
+                                 "first_call_date"))
+        self.assertEqual(months[24].movements["tier_2"].early_repayments, 0)
+        self.assertMillions(months[36].balances["tier_2"], "280")
+
+    def test_a_security_ends_once_and_inside_its_life(self) -> None:
+        # BOND-09 falls due in month 14: a call is possible until month 13.
+        bond: dict[str, object] = {"security_id": "BOND-09"}
+        project(change("debt_securities.csv", bond, early_repayment_month=13))
+        for reason, values in (
+                ("not before its maturity", {"early_repayment_month": 14}),
+                ("not before its maturity", {"early_repayment_month": 30}),
+                ("is not outstanding", {"maturity_date": "2027-12-31"}),
+                ("is not outstanding", {"issue_date": "2028-01-01"}),
+                ("differ from its opening balance", {"carrying_amount": 299 * MILLION})):
+            with self.subTest(values=values):
+                self.assertStatus("INVALID INPUT", reason,
+                                  change("debt_securities.csv", bond, None, **values))
+
+    def test_the_plan_starts_at_the_end_of_a_month(self) -> None:
+        self.assertStatus("INVALID INPUT", "not the last day of a month",
+                          change("plan_settings.csv", {}, reference_date="2027-12-30"))
+
+    def test_a_stress_file_with_wrong_cells_is_refused(self) -> None:
+        row = {"item": "household_deposits", "month": "1", "field": "early_repayments",
+               "change": "1"}
+        for bad in ({"change": "many"}, {"change": "NaN"}, {"month": ""}, {"month": "one"}):
+            with self.subTest(bad=bad):
+                self.assertStatus("INVALID INPUT", "stress", FILES, [{**row, **bad}])
+        self.assertStatus("INVALID INPUT", "each row needs", FILES, [{"item": "cash"}])
+
     def test_each_status_names_its_reason(self) -> None:
         cases = (
             ("INCOMPLETE DATA", "DC-FILE", {name: data for name, data in FILES.items()

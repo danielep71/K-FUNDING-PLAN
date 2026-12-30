@@ -55,6 +55,11 @@ no package. The results are printed and never committed.
 | 19 | Yes | `reserve_changes` |
 | 20 | Yes | `check`, in every month |
 
+Before step 1 the program checks the files with the
+[reference validator](../../docs/methodology/DATA_CONTRACT.md#reference-validator)
+and applies the import rules `DV-02` to `DV-06` and `DV-09`. `DV-07`, `DV-08`,
+`DV-10` and `DV-11` concern inputs that it does not read yet.
+
 ## One month by hand
 
 Month 1 of the synthetic bank, in millions of euro and without the program.
